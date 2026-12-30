@@ -52,10 +52,6 @@
       padding: max(22px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
     }
 
-    /* ============================================================
-       1. DECORATIVE BACKGROUND LAYERS
-          Strictly non-blocking: pointer-events: none; position: fixed; inset: 0; z-index: 0;
-       ============================================================ */
     .bg-marble {
       position: fixed;
       inset: 0;
@@ -140,7 +136,6 @@
       pointer-events: none;
     }
 
-    /* Minimal audio toggle button */
     .audio-btn {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -167,9 +162,6 @@
       color: var(--blush);
     }
 
-    /* ============================================================
-       2. MAIN INTERACTIVE UI CONTAINER (z-index: 20, pointer-events: auto)
-       ============================================================ */
     .scene {
       position: relative;
       z-index: 20;
@@ -211,9 +203,6 @@
       padding-left: 0.26em;
     }
 
-    /* ============================================================
-       3. PHASE CONTAINERS
-       ============================================================ */
     .phase-wrapper {
       position: relative;
       width: 100%;
@@ -245,9 +234,6 @@
       transform: translateY(0) scale(1);
     }
 
-    /* ============================================================
-       4. PHASE 1: DUEL DES DEUX ENJEUX (Native <button> seals)
-       ============================================================ */
     .choice-subtitle {
       font-family: var(--font-serif);
       font-style: italic;
@@ -295,19 +281,15 @@
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
     }
 
-    .seal-btn:active {
-      transform: scale(0.95);
-    }
+    .seal-btn:active { transform: scale(0.95); }
 
     .seal-soleil {
-      background:
-        radial-gradient(circle at 34% 26%, #fff5d6 0%, #e4c272 34%, #a87c29 74%, #4f350a 100%);
+      background: radial-gradient(circle at 34% 26%, #fff5d6 0%, #e4c272 34%, #a87c29 74%, #4f350a 100%);
       color: #3d2605;
     }
 
     .seal-nuit {
-      background:
-        radial-gradient(circle at 34% 26%, #2a131a 0%, #0e0609 62%, #040203 100%);
+      background: radial-gradient(circle at 34% 26%, #2a131a 0%, #0e0609 62%, #040203 100%);
       color: var(--gold-ivory);
     }
 
@@ -320,24 +302,11 @@
         inset 0 2px 10px rgba(255, 250, 232, 0.45);
     }
 
-    .seal-btn.dimmed {
-      opacity: 0.36;
-      transform: scale(0.94);
-    }
+    .seal-btn.dimmed { opacity: 0.36; transform: scale(0.94); }
 
-    .seal-emblem {
-      width: 54%;
-      height: 54%;
-      pointer-events: none;
-    }
-
-    .seal-soleil .seal-emblem {
-      filter: drop-shadow(0 1px 1px rgba(255, 250, 232, 0.72));
-    }
-
-    .seal-nuit .seal-emblem {
-      filter: drop-shadow(0 0 8px rgba(240, 215, 153, 0.45));
-    }
+    .seal-emblem { width: 54%; height: 54%; pointer-events: none; }
+    .seal-soleil .seal-emblem { filter: drop-shadow(0 1px 1px rgba(255, 250, 232, 0.72)); }
+    .seal-nuit .seal-emblem { filter: drop-shadow(0 0 8px rgba(240, 215, 153, 0.45)); }
 
     .seal-label {
       font-family: var(--font-display);
@@ -348,9 +317,6 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       5. PHASE 2: Bo5 BADGES, VELVET CUSHION & 3D COIN
-       ============================================================ */
     .assignments-bar {
       width: 100%;
       display: flex;
@@ -378,25 +344,18 @@
       transition: border-color 0.4s ease, box-shadow 0.4s ease, color 0.4s ease;
     }
 
-    .badge-pips {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .badge-pips { display: flex; align-items: center; gap: 6px; }
     .pip {
       font-size: 0.72rem;
       line-height: 1;
       color: rgba(201, 162, 75, 0.35);
       transition: color 0.35s ease, text-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     .pip.filled {
       color: var(--gold-ivory);
       text-shadow: 0 0 10px rgba(240, 215, 153, 0.85), 0 0 4px rgba(201, 162, 75, 0.9);
       transform: scale(1.18);
     }
-
     .player-badge.winner-badge {
       border-color: var(--gold-ivory);
       color: var(--gold-ivory);
@@ -500,9 +459,7 @@
       transition: opacity 0.65s ease;
       z-index: 1;
     }
-    .coin-halo.lit {
-      opacity: 1;
-    }
+    .coin-halo.lit { opacity: 1; }
 
     .coin-lift {
       position: relative;
@@ -540,7 +497,6 @@
         0 8px 22px rgba(0, 0, 0, 0.85);
     }
 
-    /* Front face (0 mod 360): SOLEIL */
     .face-soleil {
       background: radial-gradient(circle at 32% 28%, #fff6da 0%, #e9c97b 36%, #b88b32 76%, #5c3f0e 100%);
       border: 3.5px solid var(--gold-ivory);
@@ -548,11 +504,7 @@
       outline-offset: -8px;
       color: #462e08;
     }
-    .face-soleil .coin-emblem {
-      width: 54%;
-      height: 54%;
-      filter: drop-shadow(0 1px 1px rgba(255, 250, 232, 0.72));
-    }
+    .face-soleil .coin-emblem { width: 54%; height: 54%; filter: drop-shadow(0 1px 1px rgba(255, 250, 232, 0.72)); }
     .face-soleil .coin-label {
       font-family: var(--font-display);
       font-size: clamp(0.66rem, 2.7vw, 0.82rem);
@@ -562,7 +514,6 @@
       padding-left: 0.22em;
     }
 
-    /* Back face (180 mod 360): NUIT */
     .face-nuit {
       transform: rotateX(180deg);
       background: radial-gradient(circle at 32% 28%, #26141a 0%, #0d0608 62%, #040203 100%);
@@ -571,11 +522,7 @@
       outline-offset: -8px;
       color: var(--gold-ivory);
     }
-    .face-nuit .coin-emblem {
-      width: 52%;
-      height: 52%;
-      filter: drop-shadow(0 0 8px rgba(240, 215, 153, 0.48));
-    }
+    .face-nuit .coin-emblem { width: 52%; height: 52%; filter: drop-shadow(0 0 8px rgba(240, 215, 153, 0.48)); }
     .face-nuit .coin-label {
       font-family: var(--font-display);
       font-size: clamp(0.66rem, 2.7vw, 0.82rem);
@@ -594,9 +541,6 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       6. ENGRAVED BRASS VERDICT PLAQUE & ACTION BUTTON
-       ============================================================ */
     .controls {
       position: relative;
       z-index: 40;
@@ -671,9 +615,7 @@
       opacity: 0.92;
       display: none;
     }
-    .plaque-score.visible {
-      display: block;
-    }
+    .plaque-score.visible { display: block; }
 
     .btn-action {
       position: relative;
@@ -700,13 +642,11 @@
   </style>
 </head>
 <body>
-  <!-- Decorative non-blocking background layers (pointer-events: none; position: fixed; inset: 0; z-index: 0) -->
   <div class="bg-marble"></div>
   <div class="bg-drapes"></div>
   <div class="candle-glow"></div>
   <canvas id="dustCanvas"></canvas>
 
-  <!-- Minimal audio toggle button -->
   <button class="audio-btn" id="audioBtn" type="button" aria-label="Audio">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -721,7 +661,6 @@
     </header>
 
     <div class="phase-wrapper">
-      <!-- PHASE 1: DUEL DES DEUX ENJEUX (Choice) -->
       <section class="phase active" id="phaseChoice">
         <div class="choice-subtitle" id="choiceSubtitle">Joueur 1 choisit sa face</div>
 
@@ -756,7 +695,6 @@
         </div>
       </section>
 
-      <!-- PHASE 2: VELVET CUSHION & 3D SOVEREIGN COIN FLIP (Bo5) -->
       <section class="phase" id="phaseFlip">
         <div class="assignments-bar">
           <div class="player-badge" id="p1Badge">
@@ -784,7 +722,6 @@
               <div class="coin-shadow" id="coinShadow"></div>
               <div class="coin-lift" id="coinLift">
                 <div class="coin-3d" id="coin3d">
-                  <!-- Front face (0 mod 360): SOLEIL -->
                   <div class="coin-face face-soleil">
                     <svg class="coin-emblem" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
                       <circle cx="32" cy="32" r="11" fill="currentColor" fill-opacity="0.22" />
@@ -802,7 +739,6 @@
 
                   <div class="coin-edge"></div>
 
-                  <!-- Back face (180 mod 360): NUIT -->
                   <div class="coin-face face-nuit">
                     <svg class="coin-emblem" viewBox="0 0 64 64" fill="none">
                       <path
@@ -834,9 +770,12 @@
   </main>
 
   <script>
-    const PLAYER_1_NAME = 'Joueur 1';
-    const PLAYER_2_NAME = 'Joueur 2';
+    const DOOR_NUM = 'VI';
+    const PACT_KEY = 'le_salon_prive_pact_v1';
     const WINS_REQUIRED = 3;
+
+    let player1Name = 'Joueur 1';
+    let player2Name = 'Joueur 2';
 
     const phaseChoice = document.getElementById('phaseChoice');
     const phaseFlip = document.getElementById('phaseFlip');
@@ -862,15 +801,39 @@
     const actionBtn = document.getElementById('actionBtn');
     const audioBtn = document.getElementById('audioBtn');
 
-    choiceSubtitle.textContent = `${PLAYER_1_NAME} choisit sa face`;
+    function applyPactNames(players) {
+      if (Array.isArray(players)) {
+        if (players[0] && players[0].name) player1Name = String(players[0].name).trim();
+        if (players[1] && players[1].name) player2Name = String(players[1].name).trim();
+      }
+      if (p1Side === null) {
+        choiceSubtitle.textContent = `${player1Name} choisit sa face`;
+      } else {
+        p1BadgeLabel.textContent = `${player1Name} · ${p1Side}`;
+        p2BadgeLabel.textContent = `${player2Name} · ${p2Side}`;
+      }
+    }
 
-    let p1Side = null; // 'SOLEIL' | 'NUIT'
-    let p2Side = null; // 'SOLEIL' | 'NUIT'
+    try {
+      const rawP = localStorage.getItem(PACT_KEY);
+      if (rawP) applyPactNames(JSON.parse(rawP));
+    } catch (_) {}
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'GAME_MASTER_CONFIG') return;
+      if (data.players) applyPactNames(data.players);
+    });
+
+    choiceSubtitle.textContent = `${player1Name} choisit sa face`;
+
+    let p1Side = null;
+    let p2Side = null;
     let scores = { p1: 0, p2: 0 };
     let isFlipping = false;
     let isRoundDone = false;
     let isMatchDone = false;
-    let currentAngle = 0; // cumulative degrees: 0 mod 360 = SOLEIL, 180 mod 360 = NUIT
+    let currentAngle = 0;
 
     function renderPips() {
       Array.from(p1Pips.children).forEach((el, idx) => {
@@ -885,24 +848,17 @@
       });
     }
 
-    /* ============================================================
-       1. CRYPTOGRAPHICALLY FAIR 50/50 COIN TOSS
-       ============================================================ */
     function fairCoinFlip() {
       try {
         if (window.crypto && window.crypto.getRandomValues) {
           const arr = new Uint8Array(1);
           window.crypto.getRandomValues(arr);
-          return (arr[0] & 1) === 0; // true = SOLEIL, false = NUIT
+          return (arr[0] & 1) === 0;
         }
       } catch (e) {}
       return Math.random() < 0.5;
     }
 
-    /* ============================================================
-       2. CUSTOM WEB AUDIO API: ORGANIC VELVET & WOOD ENGINE
-          Eager iOS Safari unlock with 1-sample silent buffer.
-       ============================================================ */
     let audioEnabled = true;
     let audioCtx = null;
     let audioUnlocked = false;
@@ -915,9 +871,7 @@
           if (!AudioContext) return null;
           audioCtx = new AudioContext();
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         if (!audioUnlocked) {
           const silent = audioCtx.createBuffer(1, 1, 22050);
           const src = audioCtx.createBufferSource();
@@ -927,9 +881,7 @@
           audioUnlocked = true;
         }
         return audioCtx;
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function createBrownNoiseBuffer(ctx, durationSec) {
@@ -1055,9 +1007,7 @@
     }
 
     function vibrate(pattern) {
-      try {
-        if (navigator.vibrate) navigator.vibrate(pattern);
-      } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
     }
 
     document.addEventListener('pointerdown', unlockAudio, { passive: true });
@@ -1069,9 +1019,6 @@
       audioBtn.classList.toggle('muted', !audioEnabled);
     });
 
-    /* ============================================================
-       3. PHASE 1 -> PHASE 2 TRANSITION & SILENT RESETS
-       ============================================================ */
     function selectSeal(side) {
       if (p1Side !== null) return;
       unlockAudio();
@@ -1089,8 +1036,8 @@
       sealNuit.classList.toggle('chosen', side === 'NUIT');
       sealNuit.classList.toggle('dimmed', side !== 'NUIT');
 
-      p1BadgeLabel.textContent = `${PLAYER_1_NAME} · ${p1Side}`;
-      p2BadgeLabel.textContent = `${PLAYER_2_NAME} · ${p2Side}`;
+      p1BadgeLabel.textContent = `${player1Name} · ${p1Side}`;
+      p2BadgeLabel.textContent = `${player2Name} · ${p2Side}`;
       p1Badge.classList.remove('winner-badge');
       p2Badge.classList.remove('winner-badge');
       renderPips();
@@ -1132,6 +1079,7 @@
       isRoundDone = false;
       isMatchDone = false;
 
+      choiceSubtitle.textContent = `${player1Name} choisit sa face`;
       sealSoleil.classList.remove('chosen', 'dimmed');
       sealNuit.classList.remove('chosen', 'dimmed');
       p1Badge.classList.remove('winner-badge');
@@ -1149,9 +1097,6 @@
     sealSoleil.addEventListener('click', () => selectSeal('SOLEIL'));
     sealNuit.addEventListener('click', () => selectSeal('NUIT'));
 
-    /* ============================================================
-       4. PHASE 2: 3D COIN FLIP PHYSICS (~2.2s)
-       ============================================================ */
     function flipCoin() {
       if (isFlipping || isRoundDone || isMatchDone || !p1Side) return;
       unlockAudio();
@@ -1167,7 +1112,7 @@
       const isSoleil = fairCoinFlip();
       const outcome = isSoleil ? 'SOLEIL' : 'NUIT';
       const p1Wins = outcome === p1Side;
-      const winnerName = p1Wins ? PLAYER_1_NAME : PLAYER_2_NAME;
+      const winnerName = p1Wins ? player1Name : player2Name;
 
       const baseTurns = 6;
       const currentMod = ((currentAngle % 360) + 360) % 360;
@@ -1188,24 +1133,14 @@
       vibrate(10);
 
       function heightCurve(t) {
-        if (t < 0.58) {
-          const u = t / 0.58;
-          return 4 * u * (1 - u);
-        } else if (t < 0.78) {
-          const u = (t - 0.58) / 0.20;
-          return 4 * u * (1 - u) * 0.28;
-        } else if (t < 0.92) {
-          const u = (t - 0.78) / 0.14;
-          return 4 * u * (1 - u) * 0.10;
-        } else {
-          const u = (t - 0.92) / 0.08;
-          return 4 * u * (1 - u) * 0.025;
-        }
+        if (t < 0.58) { const u = t / 0.58; return 4 * u * (1 - u); }
+        if (t < 0.78) { const u = (t - 0.58) / 0.20; return 4 * u * (1 - u) * 0.28; }
+        if (t < 0.92) { const u = (t - 0.78) / 0.14; return 4 * u * (1 - u) * 0.10; }
+        const u = (t - 0.92) / 0.08;
+        return 4 * u * (1 - u) * 0.025;
       }
 
-      function easeOutCubic(t) {
-        return 1 - Math.pow(1 - t, 3);
-      }
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 
       function animate(now) {
         try {
@@ -1225,21 +1160,9 @@
           coinShadow.style.transform = `translateY(${(10 + h * 26).toFixed(1)}px) scale(${shadowScale.toFixed(3)})`;
           coinShadow.style.opacity = shadowOpacity.toFixed(2);
 
-          if (progress >= 0.58 && !bounce1Played) {
-            bounce1Played = true;
-            playVelvetImpact(1.0);
-            vibrate(24);
-          }
-          if (progress >= 0.78 && !bounce2Played) {
-            bounce2Played = true;
-            playVelvetImpact(0.54);
-            vibrate(14);
-          }
-          if (progress >= 0.92 && !bounce3Played) {
-            bounce3Played = true;
-            playVelvetImpact(0.25);
-            vibrate(8);
-          }
+          if (progress >= 0.58 && !bounce1Played) { bounce1Played = true; playVelvetImpact(1.0); vibrate(24); }
+          if (progress >= 0.78 && !bounce2Played) { bounce2Played = true; playVelvetImpact(0.54); vibrate(14); }
+          if (progress >= 0.92 && !bounce3Played) { bounce3Played = true; playVelvetImpact(0.25); vibrate(8); }
 
           if (progress < 1) {
             requestAnimationFrame(animate);
@@ -1249,11 +1172,8 @@
             coinShadow.style.transform = 'translateY(10px) scale(1)';
             coinShadow.style.opacity = '0.88';
 
-            if (p1Wins) {
-              scores.p1 += 1;
-            } else {
-              scores.p2 += 1;
-            }
+            if (p1Wins) scores.p1 += 1;
+            else scores.p2 += 1;
             renderPips();
 
             coinHalo.classList.add('lit');
@@ -1271,6 +1191,14 @@
               plaqueScore.textContent = `${WINS_REQUIRED} — ${loserScore}`;
               plaqueScore.classList.add('visible');
               actionBtn.textContent = 'Nouveau duel';
+              try {
+                window.parent.postMessage({
+                  type: 'SALON_DOOR_COMPLETE',
+                  doorNum: DOOR_NUM,
+                  outsidePath: true,
+                  winner: winnerName
+                }, '*');
+              } catch (_) {}
             } else {
               plaqueWinner.textContent = `${winnerName.toUpperCase()} GAGNE LA MANCHE`;
               plaqueScore.textContent = '';
@@ -1295,18 +1223,11 @@
     });
 
     actionBtn.addEventListener('click', () => {
-      if (isMatchDone) {
-        resetToPhase1();
-      } else if (isRoundDone) {
-        prepareNextRound();
-      } else {
-        flipCoin();
-      }
+      if (isMatchDone) resetToPhase1();
+      else if (isRoundDone) prepareNextRound();
+      else flipCoin();
     });
 
-    /* ============================================================
-       5. FLOATING GOLD DUST CANVAS (pointer-events: none; z-index: 0)
-       ============================================================ */
     function initDustCanvas() {
       const canvas = document.getElementById('dustCanvas');
       if (!canvas) return;
@@ -1334,10 +1255,7 @@
         motes.forEach(m => {
           m.y += m.vy;
           m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
-          if (m.y < -10) {
-            m.y = height + 10;
-            m.x = Math.random() * width;
-          }
+          if (m.y < -10) { m.y = height + 10; m.x = Math.random() * width; }
           const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
