@@ -273,7 +273,7 @@
     .gm-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 640px) { .gm-grid-2 { grid-template-columns: 1fr 1fr; } }
     .gm-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .gm-door-item { display: grid; grid-template-columns: 42px 1fr 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .gm-door-item { display: grid; grid-template-columns: 42px 1fr 1fr 76px auto; gap: 8px; align-items: center; margin-bottom: 8px; }
     .gm-door-num { text-align: center; font-size: 13px; color: var(--gold-champagne); border: 1px solid rgba(201,162,75,0.3); border-radius: 8px; padding: 9px 4px; }
     .gm-door-item input { width: 100%; background: rgba(8,4,6,0.92); border: 1px solid rgba(201,162,75,0.3); border-radius: 8px; color: var(--gold-ivory); font-family: var(--font-serif); font-size: 13px; padding: 8px 10px; }
     .gm-open-btn { background: rgba(84,15,33,0.65); border: 1px solid rgba(201,162,75,0.48); color: var(--gold-ivory); font-family: var(--font-serif); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 8px 11px; border-radius: 8px; cursor: pointer; }
@@ -386,7 +386,7 @@
       <div class="pact-ornament">Contrôle absolu du Salon</div>
       <h2 class="pact-title" style="font-size:24px;">Settings &amp; Game Master</h2>
       <p class="pact-sub" style="margin-bottom:10px;">
-        Sauvegarde locale + export/import JSON, progression du chemin, accès direct aux mini-jeux et édition des textes.
+        Sauvegarde locale + export/import JSON, seuils de validation, progression du chemin et édition des textes.
       </p>
 
       <div class="gm-section">
@@ -401,7 +401,11 @@
       </div>
 
       <div class="gm-section">
-        <h3>⚖ Lecture du Pacte (Game Master)</h3>
+        <h3>⚖ Seuils de validation &amp; Lecture du Pacte</h3>
+        <div class="field" style="max-width:260px; margin:0 auto 12px;">
+          <label for="gmDefaultThreshold">Seuil standard (lancers / manches / tours)</label>
+          <input id="gmDefaultThreshold" type="number" min="1" max="20" step="1" value="3" />
+        </div>
         <label class="gm-check">
           <input id="gmGmOverride" type="checkbox" />
           Dérogation GM : autoriser l’ouverture des portes hors ordre
@@ -446,7 +450,7 @@
       </div>
 
       <div class="gm-section">
-        <h3>🗝 Game Master — Portes (Tarot anglais) &amp; Accès direct</h3>
+        <h3>🗝 Game Master — Portes (Tarot anglais) &amp; Seuils</h3>
         <div id="gmDoorsList"></div>
       </div>
 
@@ -514,6 +518,9 @@
     const AUDIO_KEY = 'le_salon_prive_audio_v1';
     const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
     const PATH_PROGRESS_KEY = 'le_salon_prive_path_progress_v1';
+    const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
+
+    const DEFAULT_ROUND_THRESHOLD = 3;
 
     const SINS = [
       { id: 'wrath',    sinName: 'Colère',     dominance: 7, roleTitle: 'L’Étincelle',      roleHint: 'Une rupture sèche qui coupe le souffle.', place: 'La Forge en Clair-Obscur', placeHint: 'Braises et métal au cœur de la nuit.', trigger: 'Un claquement sec', triggerHint: 'L’instant où la parole s’arrête.', doorBias: ['I', 'IV', 'X'] },
@@ -559,6 +566,10 @@
     let doors = DEFAULT_DOORS.map(d => ({ ...d }));
     let customTexts = JSON.parse(JSON.stringify(DEFAULT_TEXTS));
     let pathProgress = { currentIndex: 0, completed: [], gmOverride: false, signature: '' };
+    let thresholds = {
+      defaultThreshold: DEFAULT_ROUND_THRESHOLD,
+      perDoor: Object.fromEntries(DEFAULT_DOORS.map(d => [d.num, DEFAULT_ROUND_THRESHOLD]))
+    };
     let pactStep = 0;
     let activeDoorNum = null;
 
@@ -571,6 +582,22 @@
     const btnSettings = document.getElementById('btnSettings');
     const btnAudioQuick = document.getElementById('btnAudioQuick');
     const ambientAudio = document.getElementById('ambientAudio');
+
+    function clampThreshold(val, fallback = DEFAULT_ROUND_THRESHOLD) {
+      const n = parseInt(val, 10);
+      if (Number.isNaN(n)) return fallback;
+      return Math.max(1, Math.min(20, n));
+    }
+
+    function normalizeThresholds(raw) {
+      const def = clampThreshold(raw && raw.defaultThreshold, DEFAULT_ROUND_THRESHOLD);
+      const perDoor = {};
+      DEFAULT_DOORS.forEach(d => {
+        const rawVal = raw && raw.perDoor ? raw.perDoor[d.num] : def;
+        perDoor[d.num] = clampThreshold(rawVal, def);
+      });
+      return { defaultThreshold: def, perDoor };
+    }
 
     function populateSinSelects() {
       const selectIds = ['pRole', 'pScene', 'pTrigger', 'gmP1Role', 'gmP1Scene', 'gmP1Trigger', 'gmP2Role', 'gmP2Scene', 'gmP2Trigger'];
@@ -727,6 +754,10 @@
           const t = JSON.parse(rawT);
           if (t && typeof t === 'object') customTexts = { ...JSON.parse(JSON.stringify(DEFAULT_TEXTS)), ...t };
         }
+        const rawTh = localStorage.getItem(THRESHOLDS_KEY);
+        if (rawTh) {
+          thresholds = normalizeThresholds(JSON.parse(rawTh));
+        }
         const rawProg = localStorage.getItem(PATH_PROGRESS_KEY);
         if (rawProg) {
           const pr = JSON.parse(rawProg);
@@ -756,10 +787,12 @@
     function saveAll() {
       const engine = computePactEngine();
       syncPathProgressWithEngine(engine);
+      thresholds = normalizeThresholds(thresholds);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
         localStorage.setItem(DOORS_KEY, JSON.stringify(doors));
         localStorage.setItem(CUSTOM_TEXTS_KEY, JSON.stringify(customTexts));
+        localStorage.setItem(THRESHOLDS_KEY, JSON.stringify(thresholds));
       } catch (_) {}
       savePathProgress();
       postConfigToFrame();
@@ -775,6 +808,8 @@
             players,
             pactEngine: computePactEngine(),
             pathProgress,
+            thresholds,
+            activeDoorNum,
             customTexts,
             doors
           }, '*');
@@ -783,18 +818,22 @@
     }
     gameFrame.addEventListener('load', postConfigToFrame);
 
-    window.addEventListener('message', (event) => {
-      const data = event && event.data;
-      if (!data || data.type !== 'SALON_DOOR_COMPLETE') return;
+    function markDoorComplete(doorNum) {
+      if (!doorNum) return;
       const engine = computePactEngine();
       syncPathProgressWithEngine(engine);
-      const targetNum = data.doorNum || activeDoorNum;
-      const idx = engine.order.indexOf(targetNum);
+      const idx = engine.order.indexOf(doorNum);
       if (idx !== -1) {
-        if (!pathProgress.completed.includes(targetNum)) pathProgress.completed.push(targetNum);
+        if (!pathProgress.completed.includes(doorNum)) pathProgress.completed.push(doorNum);
         if (idx >= pathProgress.currentIndex) pathProgress.currentIndex = Math.min(engine.order.length, idx + 1);
         savePathProgress();
       }
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event && event.data;
+      if (!data || data.type !== 'SALON_DOOR_COMPLETE') return;
+      markDoorComplete(data.doorNum || activeDoorNum);
     });
 
     function updateAudioBtn() { btnAudioQuick.classList.toggle('playing', !ambientAudio.paused && Boolean(ambientAudio.src)); }
@@ -882,15 +921,8 @@
         showView(players[0] && players[1] ? 'portal' : 'pact');
         return;
       }
-      if (activeDoorNum) {
-        const engine = computePactEngine();
-        syncPathProgressWithEngine(engine);
-        const idx = engine.order.indexOf(activeDoorNum);
-        if (idx !== -1) {
-          if (!pathProgress.completed.includes(activeDoorNum)) pathProgress.completed.push(activeDoorNum);
-          if (idx >= pathProgress.currentIndex) pathProgress.currentIndex = Math.min(engine.order.length, idx + 1);
-          savePathProgress();
-        }
+      if (activeDoorNum && pathProgress.gmOverride) {
+        markDoorComplete(activeDoorNum);
       }
       showView('portal');
     };
@@ -950,10 +982,21 @@
       players[0] = normalizePlayer({ name: document.getElementById('gmP1Name').value.trim() || 'Simon', roleSinId: document.getElementById('gmP1Role').value, placeSinId: document.getElementById('gmP1Scene').value, triggerSinId: document.getElementById('gmP1Trigger').value }, 'Simon');
       players[1] = normalizePlayer({ name: document.getElementById('gmP2Name').value.trim() || 'Stéphanie', roleSinId: document.getElementById('gmP2Role').value, placeSinId: document.getElementById('gmP2Scene').value, triggerSinId: document.getElementById('gmP2Trigger').value }, 'Stéphanie');
       pathProgress.gmOverride = Boolean(document.getElementById('gmGmOverride').checked);
-      document.querySelectorAll('#gmDoorsList input').forEach(inp => {
+
+      const defThreshold = clampThreshold(document.getElementById('gmDefaultThreshold').value, DEFAULT_ROUND_THRESHOLD);
+      const nextPerDoor = {};
+      DEFAULT_DOORS.forEach(d => { nextPerDoor[d.num] = defThreshold; });
+
+      document.querySelectorAll('#gmDoorsList input[data-field]').forEach(inp => {
         const idx = parseInt(inp.dataset.di, 10);
         if (!Number.isNaN(idx) && doors[idx]) doors[idx][inp.dataset.field] = inp.value.trim();
       });
+      document.querySelectorAll('#gmDoorsList input[data-threshold-num]').forEach(inp => {
+        const num = inp.dataset.thresholdNum;
+        nextPerDoor[num] = clampThreshold(inp.value, defThreshold);
+      });
+      thresholds = { defaultThreshold: defThreshold, perDoor: nextPerDoor };
+
       customTexts = {
         diceActions: parseLines('gmDiceActions', DEFAULT_TEXTS.diceActions),
         diceZones: parseLines('gmDiceZones', DEFAULT_TEXTS.diceZones),
@@ -980,13 +1023,14 @@
       document.getElementById('gmP2Role').value = p2.roleSinId;
       document.getElementById('gmP2Scene').value = p2.placeSinId;
       document.getElementById('gmP2Trigger').value = p2.triggerSinId;
+      document.getElementById('gmDefaultThreshold').value = thresholds.defaultThreshold;
       document.getElementById('gmGmOverride').checked = Boolean(pathProgress.gmOverride);
 
       const engine = computePactEngine();
       document.getElementById('gmEngineSummary').innerHTML = `
         <strong>Scénario :</strong> ${engine.scenarioName} (Δ = ${engine.delta >= 0 ? '+' : ''}${engine.delta})<br>
         <strong>Ordre secret :</strong> ${engine.order.join(' → ')}<br>
-        <strong>Progression :</strong> ${pathProgress.completed.length}/${engine.order.length}
+        <strong>Seuil standard :</strong> ${thresholds.defaultThreshold} tours/manches · <strong>Progression :</strong> ${pathProgress.completed.length}/${engine.order.length}
       `;
 
       const list = document.getElementById('gmDoorsList');
@@ -995,10 +1039,12 @@
         const row = document.createElement('div');
         row.className = 'gm-door-item';
         const safeFile = String(d.file || '').replace(/'/g, "\\'");
+        const tVal = clampThreshold(thresholds.perDoor[d.num], thresholds.defaultThreshold);
         row.innerHTML = `
           <div class="gm-door-num">${d.num}</div>
           <input type="text" data-di="${i}" data-field="arcana" value="${String(d.arcana || '').replace(/"/g, '&quot;')}" />
           <input type="text" data-di="${i}" data-field="sub" value="${String(d.sub || '').replace(/"/g, '&quot;')}" />
+          <input type="number" min="1" max="20" step="1" title="Seuil de validation" data-threshold-num="${d.num}" value="${tVal}" />
           <button type="button" class="gm-open-btn" ${d.file ? '' : 'disabled'} onclick="openGame('${safeFile}', null, true)">Ouvrir</button>
         `;
         list.appendChild(row);
@@ -1026,7 +1072,7 @@
 
     document.getElementById('gmExportJson').onclick = () => {
       collectGMState();
-      const payload = { version: 4, exportedAt: new Date().toISOString(), players, pactEngine: computePactEngine(), pathProgress, doors, customTexts, audio: { url: document.getElementById('gmAudioUrl').value.trim(), volume: ambientAudio.volume } };
+      const payload = { version: 5, exportedAt: new Date().toISOString(), players, pactEngine: computePactEngine(), pathProgress, thresholds, doors, customTexts, audio: { url: document.getElementById('gmAudioUrl').value.trim(), volume: ambientAudio.volume } };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1045,6 +1091,7 @@
           if (Array.isArray(data.players) && data.players.length === 2) players = [normalizePlayer(data.players[0], 'Simon'), normalizePlayer(data.players[1], 'Stéphanie')];
           if (Array.isArray(data.doors) && data.doors.length === DEFAULT_DOORS.length) doors = data.doors.map((item, i) => ({ ...DEFAULT_DOORS[i], ...item }));
           if (data.customTexts && typeof data.customTexts === 'object') customTexts = { ...JSON.parse(JSON.stringify(DEFAULT_TEXTS)), ...data.customTexts };
+          if (data.thresholds && typeof data.thresholds === 'object') thresholds = normalizeThresholds(data.thresholds);
           if (data.pathProgress && typeof data.pathProgress === 'object') {
             pathProgress = {
               currentIndex: Number.isInteger(data.pathProgress.currentIndex) ? data.pathProgress.currentIndex : 0,
@@ -1069,10 +1116,11 @@
     document.getElementById('gmSaveBtn').onclick = () => { collectGMState(); showView('portal'); };
     document.getElementById('gmResetAllBtn').onclick = () => {
       if (!confirm('Effacer toutes les sauvegardes locales ?')) return;
-      [STORAGE_KEY, DOORS_KEY, AUDIO_KEY, CUSTOM_TEXTS_KEY, PATH_PROGRESS_KEY].forEach(k => localStorage.removeItem(k));
+      [STORAGE_KEY, DOORS_KEY, AUDIO_KEY, CUSTOM_TEXTS_KEY, PATH_PROGRESS_KEY, THRESHOLDS_KEY].forEach(k => localStorage.removeItem(k));
       players = [null, null];
       doors = DEFAULT_DOORS.map(d => ({ ...d }));
       customTexts = JSON.parse(JSON.stringify(DEFAULT_TEXTS));
+      thresholds = { defaultThreshold: DEFAULT_ROUND_THRESHOLD, perDoor: Object.fromEntries(DEFAULT_DOORS.map(d => [d.num, DEFAULT_ROUND_THRESHOLD])) };
       pathProgress = { currentIndex: 0, completed: [], gmOverride: false, signature: '' };
       ambientAudio.pause();
       ambientAudio.removeAttribute('src');
