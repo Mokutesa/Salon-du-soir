@@ -36,9 +36,6 @@
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       1. VENETIAN CHIAROSCURO ATMOSPHERE (Eyes Wide Shut)
-       ============================================================ */
     body {
       position: relative;
       display: flex;
@@ -53,7 +50,6 @@
         linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 52%, var(--bg-void) 100%);
     }
 
-    /* Crimson velvet drapery in shadows */
     .drapery {
       position: fixed;
       top: 0;
@@ -89,7 +85,6 @@
       -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
     }
 
-    /* Flickering warm candlelight glow */
     .candle-glow {
       position: fixed;
       inset: 0;
@@ -109,7 +104,6 @@
       100% { opacity: 0.76; }
     }
 
-    /* Floating subtle gold dust particles */
     #dustCanvas {
       position: fixed;
       inset: 0;
@@ -119,7 +113,6 @@
       z-index: 1;
     }
 
-    /* Minimal mute/unmute icon button */
     .audio-btn {
       position: fixed;
       top: 14px;
@@ -144,9 +137,6 @@
       color: var(--blush);
     }
 
-    /* ============================================================
-       2. STRICT MINIMALIST HEADER (II / WHEEL OF FORTUNE)
-       ============================================================ */
     .scene {
       position: relative;
       z-index: 5;
@@ -184,9 +174,6 @@
       padding-left: 0.24em;
     }
 
-    /* ============================================================
-       3. THE 3D LUXURY WHEEL ASSEMBLY
-       ============================================================ */
     .wheel-stage {
       position: relative;
       width: min(94vw, 410px);
@@ -197,7 +184,6 @@
       z-index: 10;
     }
 
-    /* Grounding shadow beneath the wheel */
     .wheel-stage::after {
       content: "";
       position: absolute;
@@ -211,7 +197,6 @@
       z-index: -1;
     }
 
-    /* Heavy outer rim in brushed champagne gold & obsidian lacquer */
     .wheel-outer-rim {
       position: relative;
       width: 100%;
@@ -254,7 +239,6 @@
       overflow: hidden;
     }
 
-    /* Rotating wheel canvas */
     #wheelCanvas {
       width: 100%;
       height: 100%;
@@ -263,7 +247,6 @@
       will-change: transform;
     }
 
-    /* Glossy domed glass reflection overlay */
     .glass-dome {
       position: absolute;
       inset: 16px;
@@ -276,7 +259,6 @@
       z-index: 6;
     }
 
-    /* Articulated brushed-brass pointer flapper at 12 o'clock */
     .pointer-assembly {
       position: absolute;
       top: -12px;
@@ -314,7 +296,6 @@
       z-index: 1;
     }
 
-    /* Sculpted central gold & obsidian hub / medallion */
     .wheel-hub {
       position: absolute;
       width: 68px;
@@ -334,9 +315,8 @@
       touch-action: manipulation;
       transition: transform 0.14s ease, filter 0.2s ease;
     }
-    .wheel-hub:active {
-      transform: scale(0.94);
-    }
+    .wheel-hub:active { transform: scale(0.94); }
+    .wheel-hub:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .hub-core {
       width: 100%;
@@ -357,9 +337,6 @@
       filter: drop-shadow(0 0 6px rgba(240, 215, 153, 0.55));
     }
 
-    /* ============================================================
-       4. BLACK MARBLE TABLE VEINED WITH GOLD
-       ============================================================ */
     .marble-table {
       position: relative;
       width: 118vw;
@@ -380,9 +357,6 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       5. ENGRAVED RESULT PLAQUE & MINIMAL SPIN BUTTON
-       ============================================================ */
     .controls {
       position: relative;
       z-index: 20;
@@ -454,13 +428,11 @@
   </style>
 </head>
 <body>
-  <!-- Venetian chiaroscuro background layers -->
   <div class="drapery left"></div>
   <div class="drapery right"></div>
   <div class="candle-glow"></div>
   <canvas id="dustCanvas"></canvas>
 
-  <!-- Minimal mute/unmute icon button -->
   <button class="audio-btn" id="audioBtn" type="button" aria-label="Audio">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -474,9 +446,7 @@
       <h1>Wheel of Fortune</h1>
     </header>
 
-    <!-- The 3D Luxury Wheel Assembly -->
     <div class="wheel-stage">
-      <!-- Articulated Brushed-Brass Pointer Flapper at 12 o'clock -->
       <div class="pointer-assembly">
         <div class="pointer-mount"></div>
         <svg class="pointer-flapper" id="pointerFlapper" viewBox="0 0 24 42" fill="none">
@@ -501,7 +471,6 @@
 
       <div class="glass-dome"></div>
 
-      <!-- Sculpted Central Hub / Medallion (tappable to spin) -->
       <button class="wheel-hub" id="hubBtn" type="button" aria-label="Tourner">
         <span class="hub-core">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
@@ -512,10 +481,8 @@
       </button>
     </div>
 
-    <!-- Black Marble Table Veined with Gold -->
     <div class="marble-table"></div>
 
-    <!-- Result Plaque & Minimal Spin Button -->
     <div class="controls">
       <div class="result-plaque" id="resultPlaque">✦ · ✦</div>
       <button class="btn-spin" id="spinBtn" type="button">Tourner</button>
@@ -523,7 +490,11 @@
   </main>
 
   <script>
-    const DARES = [
+    const DOOR_NUM = 'II';
+    const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
+    const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
+
+    const DEFAULT_DARES = [
       'Effeuillage',
       'Baiser interdit',
       'Les yeux bandés',
@@ -538,8 +509,9 @@
       'Carte blanche'
     ];
 
-    const SEGMENTS = DARES.length;
-    const ARC = (Math.PI * 2) / SEGMENTS;
+    let dares = DEFAULT_DARES.slice();
+    let SEGMENTS = dares.length;
+    let ARC = (Math.PI * 2) / SEGMENTS;
 
     const wheelCanvas = document.getElementById('wheelCanvas');
     const wCtx = wheelCanvas.getContext('2d');
@@ -548,20 +520,79 @@
     const hubBtn = document.getElementById('hubBtn');
     const resultPlaque = document.getElementById('resultPlaque');
 
-    let currentRotation = 0; // radians
+    let salonConfig = {
+      thresholds: { defaultThreshold: 3, perDoor: {} }
+    };
+    let spinsDone = 0;
+    let doorCompletedSent = false;
+    let doorSealed = false;
+
+    let currentRotation = 0;
     let isSpinning = false;
     let lastPegIndex = -1;
     let lastVibrateTime = 0;
 
-    /* Real spring-damper physics state for the brass pointer flapper */
-    let flapperAngle = 0;     // degrees (negative = kicked back by peg)
-    let flapperVelocity = 0;  // degrees / second
+    let flapperAngle = 0;
+    let flapperVelocity = 0;
     let physicsRunning = false;
     let lastPhysicsTime = 0;
 
-    /* ============================================================
-       HIGH-DPI WHEEL RENDERING (Obsidian, Crimson Velvet & Brass)
-       ============================================================ */
+    try {
+      const rawTh = localStorage.getItem(THRESHOLDS_KEY);
+      if (rawTh) {
+        const parsed = JSON.parse(rawTh);
+        if (parsed && typeof parsed === 'object') salonConfig.thresholds = parsed;
+      }
+      const rawTx = localStorage.getItem(CUSTOM_TEXTS_KEY);
+      if (rawTx) {
+        const parsedTx = JSON.parse(rawTx);
+        if (Array.isArray(parsedTx?.wheelDares) && parsedTx.wheelDares.length >= 2) {
+          dares = parsedTx.wheelDares.slice();
+          SEGMENTS = dares.length;
+          ARC = (Math.PI * 2) / SEGMENTS;
+        }
+      }
+    } catch (_) {}
+
+    function getTargetRounds() {
+      const perDoor = salonConfig?.thresholds?.perDoor?.[DOOR_NUM];
+      const def = salonConfig?.thresholds?.defaultThreshold;
+      const n = Number.parseInt(perDoor ?? def ?? 3, 10);
+      return Number.isNaN(n) ? 3 : Math.max(1, Math.min(20, n));
+    }
+
+    function notifyDoorComplete() {
+      if (doorCompletedSent) return;
+      doorCompletedSent = true;
+      doorSealed = true;
+      spinBtn.disabled = true;
+      hubBtn.disabled = true;
+      spinBtn.textContent = 'Scellée';
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          doorNum: DOOR_NUM,
+          roundsDone: spinsDone,
+          targetRounds: getTargetRounds()
+        }, '*');
+      } catch (_) {}
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'GAME_MASTER_CONFIG') return;
+      salonConfig = { ...salonConfig, ...data };
+      if (Array.isArray(data.customTexts?.wheelDares) && data.customTexts.wheelDares.length >= 2) {
+        dares = data.customTexts.wheelDares.slice();
+        SEGMENTS = dares.length;
+        ARC = (Math.PI * 2) / SEGMENTS;
+        drawWheel();
+      }
+      if (spinsDone >= getTargetRounds()) {
+        notifyDoorComplete();
+      }
+    });
+
     function drawWheel() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const size = 400;
@@ -579,7 +610,6 @@
       wCtx.clearRect(0, 0, size, size);
 
       for (let i = 0; i < SEGMENTS; i++) {
-        // Align segment 0 centered at 12 o'clock (-Math.PI / 2)
         const startAngle = -Math.PI / 2 - ARC / 2 + i * ARC;
         const endAngle = startAngle + ARC;
 
@@ -588,7 +618,6 @@
         wCtx.arc(cx, cy, outerR, startAngle, endAngle);
         wCtx.closePath();
 
-        // Alternating obsidian lacquer and plush crimson velvet
         const grad = wCtx.createRadialGradient(cx, cy, 28, cx, cy, outerR);
         if (i % 2 === 0) {
           grad.addColorStop(0, '#140408');
@@ -602,12 +631,10 @@
         wCtx.fillStyle = grad;
         wCtx.fill();
 
-        // Fine brushed-gold divider line
         wCtx.strokeStyle = 'rgba(201, 162, 75, 0.72)';
         wCtx.lineWidth = 1.25;
         wCtx.stroke();
 
-        // Larger, high-contrast radial serif dare label positioned in the widest outer portion
         wCtx.save();
         wCtx.translate(cx, cy);
         wCtx.rotate(startAngle + ARC / 2);
@@ -619,11 +646,10 @@
         wCtx.shadowBlur = 5;
         wCtx.shadowOffsetX = 0;
         wCtx.shadowOffsetY = 1;
-        wCtx.fillText(DARES[i], textR, 0);
+        wCtx.fillText(dares[i], textR, 0);
         wCtx.restore();
       }
 
-      // 12 raised brass studs / pegs around the perimeter at segment dividers
       for (let i = 0; i < SEGMENTS; i++) {
         const pegAngle = -Math.PI / 2 - ARC / 2 + i * ARC;
         const px = cx + Math.cos(pegAngle) * pegR;
@@ -643,7 +669,6 @@
         wCtx.shadowBlur = 0;
       }
 
-      // Subtle inner gold filigree ring
       wCtx.beginPath();
       wCtx.arc(cx, cy, 58, 0, Math.PI * 2);
       wCtx.strokeStyle = 'rgba(201, 162, 75, 0.45)';
@@ -653,10 +678,6 @@
       wCtx.restore();
     }
 
-    /* ============================================================
-       SOBER, LUXURY WEB AUDIO API: WATCHMAKER TICK & WOOD SETTLE
-       No sine-wave sweeps ("puit, puit"), no cheesy ending chime.
-       ============================================================ */
     let audioEnabled = true;
     let audioCtx = null;
 
@@ -695,7 +716,6 @@
       return buffer;
     }
 
-    /* Ultra-short (~10ms), heavily damped matte brass-and-lacquer watchmaker tick */
     function playTick(velocityRatio = 1) {
       try {
         const ctx = ensureAudio();
@@ -724,7 +744,6 @@
       } catch (e) {}
     }
 
-    /* Very soft, deep, muffled wooden settle resonance (~180ms) */
     function playWoodSettle() {
       try {
         const ctx = ensureAudio();
@@ -763,7 +782,6 @@
       document.getElementById('audioBtn').classList.toggle('muted', !audioEnabled);
     });
 
-    /* Continuous spring-damper physics loop for the heavy brass pointer */
     function startFlapperPhysics() {
       if (physicsRunning) return;
       physicsRunning = true;
@@ -773,15 +791,13 @@
         const dt = Math.min((now - lastPhysicsTime) / 1000, 0.045);
         lastPhysicsTime = now;
 
-        // Heavy brass return torque + lower fluid damping for pronounced multi-bounce oscillation
-        const springK = 165;   // restoring stiffness (heavy gravity + leaf spring)
-        const dampingC = 6.2;  // lower damping = richer, heavier wobble & settle
+        const springK = 165;
+        const dampingC = 6.2;
 
         const accel = (-springK * flapperAngle) - (dampingC * flapperVelocity);
         flapperVelocity += accel * dt;
         flapperAngle += flapperVelocity * dt;
 
-        // Soft mechanical limits with subtle bounce back off the mount stops
         if (flapperAngle < -52) {
           flapperAngle = -52;
           flapperVelocity *= -0.26;
@@ -806,7 +822,6 @@
     }
 
     function strikeFlapper(speedRatio) {
-      // Stronger angular velocity impulse for a more visceral brass deflection
       const impulse = -(420 + speedRatio * 680);
       flapperVelocity = Math.min(flapperVelocity + impulse * 0.62, impulse * 0.92);
       if (flapperAngle > -14) {
@@ -815,11 +830,8 @@
       startFlapperPhysics();
     }
 
-    /* ============================================================
-       MAJESTIC ANGULAR DECELERATION PHYSICS (~9.0 SECONDS)
-       ============================================================ */
     function spinWheel() {
-      if (isSpinning) return;
+      if (isSpinning || doorSealed) return;
       isSpinning = true;
 
       spinBtn.disabled = true;
@@ -835,7 +847,7 @@
 
       const startRotation = currentRotation;
       const totalDelta = extraTurns * Math.PI * 2 + deltaMod;
-      const duration = 8600 + Math.random() * 800; // ~8.6 - 9.4s
+      const duration = 8600 + Math.random() * 800;
       const startTime = performance.now();
 
       lastPegIndex = Math.floor(((startRotation + ARC / 2) % (Math.PI * 2)) / ARC);
@@ -854,7 +866,6 @@
 
           wheelCanvas.style.transform = `rotate(${angle}rad)`;
 
-          // Detect peg crossing at 12 o'clock
           const pegIndex = Math.floor(((angle + ARC / 2) % (Math.PI * 2)) / ARC);
           if (pegIndex !== lastPegIndex) {
             lastPegIndex = pegIndex;
@@ -872,22 +883,30 @@
             requestAnimationFrame(animate);
           } else {
             currentRotation = angle;
-            // Pronounced final weighted settle bounce on the winning wedge
             flapperVelocity = -240;
             startFlapperPhysics();
 
-            resultPlaque.textContent = DARES[targetIndex];
+            resultPlaque.textContent = dares[targetIndex];
             resultPlaque.classList.add('revealed');
             playWoodSettle();
             vibrate([16, 40, 10]);
-            spinBtn.disabled = false;
-            hubBtn.disabled = false;
+
+            spinsDone += 1;
             isSpinning = false;
+
+            if (spinsDone >= getTargetRounds()) {
+              notifyDoorComplete();
+            } else {
+              spinBtn.disabled = false;
+              hubBtn.disabled = false;
+            }
           }
         } catch (err) {
-          spinBtn.disabled = false;
-          hubBtn.disabled = false;
           isSpinning = false;
+          if (!doorSealed) {
+            spinBtn.disabled = false;
+            hubBtn.disabled = false;
+          }
         }
       }
 
@@ -897,7 +916,6 @@
     spinBtn.addEventListener('click', spinWheel);
     hubBtn.addEventListener('click', spinWheel);
 
-    /* Subtle floating gold dust particles */
     function initDustCanvas() {
       const canvas = document.getElementById('dustCanvas');
       if (!canvas) return;
