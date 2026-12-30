@@ -201,14 +201,6 @@
     .path-banner-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .path-title { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-ivory); }
     .path-meta { font-size: 12px; font-style: italic; color: rgba(240,215,153,0.78); }
-    .path-sequence { display: flex; flex-wrap: wrap; gap: 6px; }
-    .path-chip {
-      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px;
-      border: 1px solid rgba(201,162,75,0.45);
-      background: rgba(84,15,33,0.35); color: var(--gold-bright);
-    }
-    .path-chip.lead { border-color: var(--gold-ivory); background: rgba(201,162,75,0.22); color: var(--gold-ivory); }
 
     .quick-bar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 10px 0 22px; }
     .quick-btn {
@@ -218,11 +210,18 @@
       padding: 10px 18px; border-radius: 999px; cursor: pointer; box-shadow: 0 8px 22px rgba(0,0,0,0.75);
     }
 
-    .doors-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px; width: 100%; }
-    @media (min-width: 780px) { .doors-grid { grid-template-columns: repeat(5, 1fr); gap: 26px 18px; } }
+    .doors-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px;
+      width: 100%; max-width: 820px;
+    }
+    @media (min-width: 780px) { .doors-grid { grid-template-columns: repeat(4, 1fr); gap: 24px 18px; } }
     .door-slot { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-    .door-slot.recommended .door-arch-frame {
-      box-shadow: 0 18px 34px rgba(0,0,0,0.94), 0 0 24px rgba(255, 243, 207, 0.28);
+    .door-slot.locked { cursor: not-allowed; opacity: 0.56; }
+    .door-slot.completed .door-arch-frame {
+      box-shadow: 0 18px 34px rgba(0,0,0,0.94), 0 0 18px rgba(201, 162, 75, 0.35);
+    }
+    .door-slot.active-door .door-arch-frame {
+      box-shadow: 0 18px 34px rgba(0,0,0,0.94), 0 0 26px rgba(255, 243, 207, 0.34);
       border-color: var(--gold-ivory);
     }
     .door-arch-frame {
@@ -251,11 +250,13 @@
     }
     .plate-num { display: block; font-size: 0.72rem; letter-spacing: 0.26em; color: var(--gold-champagne); margin-bottom: 3px; }
     .plate-arcana { display: block; font-size: 0.76rem; color: var(--gold-ivory); line-height: 1.22; }
-    .door-step-badge {
+    .door-state-pill {
       margin-top: 6px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--gold-ivory); background: rgba(84,15,33,0.75); border: 1px solid rgba(201,162,75,0.5);
       border-radius: 999px; padding: 2px 9px;
     }
+    .door-slot.locked .door-state-pill { background: rgba(14, 6, 9, 0.85); color: rgba(240,215,153,0.55); border-color: rgba(201,162,75,0.25); }
+    .door-slot.completed .door-state-pill { background: rgba(201,162,75,0.22); color: var(--gold-ivory); border-color: var(--gold-ivory); }
 
     #frameView { position: fixed; inset: 0; z-index: 80; background: #050203; }
     #gameFrame { width: 100%; height: 100%; border: none; display: block; }
@@ -282,6 +283,7 @@
     .gm-text-title { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); }
     .gm-status { font-size: 12px; color: var(--gold-ivory); min-height: 18px; margin-top: 8px; }
     .gm-engine-box { background: rgba(8,4,6,0.78); border: 1px solid rgba(201,162,75,0.3); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.55; color: var(--gold-bright); }
+    .gm-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gold-ivory); cursor: pointer; margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -362,14 +364,13 @@
 
     <div class="path-banner" id="pathBanner">
       <div class="path-banner-top">
-        <span class="path-title" id="pathTitle">Chemin d’actions</span>
+        <span class="path-title" id="pathTitle">Chemin scellé</span>
         <span class="path-meta" id="pathMeta"></span>
       </div>
-      <div class="path-sequence" id="pathSequence"></div>
     </div>
 
     <div class="quick-bar">
-      <button class="quick-btn" type="button" onclick="openGame('Le_Salon_Privé___VI___The_Chariot.html')">
+      <button class="quick-btn" type="button" onclick="openGame('Le_Salon_Privé___VI___The_Chariot.html', null, true)">
         ☀ / ☾ Hors-porte · Pile ou Face (Bo5)
       </button>
     </div>
@@ -386,7 +387,7 @@
       <div class="pact-ornament">Contrôle absolu du Salon</div>
       <h2 class="pact-title" style="font-size:24px;">Settings &amp; Game Master</h2>
       <p class="pact-sub" style="margin-bottom:10px;">
-        Sauvegarde locale + export/import JSON, matrice des 7 péchés, accès direct aux mini-jeux et édition des textes.
+        Sauvegarde locale + export/import JSON, progression du chemin à 7 portes, accès direct aux mini-jeux et édition des textes.
       </p>
 
       <div class="gm-section">
@@ -395,12 +396,17 @@
           <button id="gmExportJson" class="topbar-btn" type="button">Exporter la config (.json)</button>
           <label class="topbar-btn" for="gmImportJsonFile" style="cursor:pointer;">Importer un JSON</label>
           <input id="gmImportJsonFile" type="file" accept="application/json,.json" class="hidden" />
+          <button id="gmResetPathBtn" class="topbar-btn" type="button">Réinitialiser le chemin</button>
         </div>
         <div id="gmSaveStatus" class="gm-status"></div>
       </div>
 
       <div class="gm-section">
-        <h3>⚖ Lecture du Pacte (Échelle Dom / Sub · 343 profils/joueur)</h3>
+        <h3>⚖ Lecture du Pacte (Interne · Chemin 7 portes)</h3>
+        <label class="gm-check">
+          <input id="gmGmOverride" type="checkbox" />
+          Dérogation GM : autoriser l’ouverture des portes hors ordre
+        </label>
         <div id="gmEngineSummary" class="gm-engine-box"></div>
       </div>
 
@@ -450,7 +456,7 @@
         <div class="gm-text-card">
           <div class="gm-text-header">
             <span class="gm-text-title">I · The Magician — Les Dés</span>
-            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___I___The_Magician.html')">Ouvrir</button>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___I___The_Magician.html', null, true)">Ouvrir</button>
           </div>
           <div class="field" style="margin-bottom:8px;"><label for="gmDiceActions">Actions du dé 1</label><textarea id="gmDiceActions"></textarea></div>
           <div class="field" style="margin-bottom:0;"><label for="gmDiceZones">Zones du dé 2</label><textarea id="gmDiceZones"></textarea></div>
@@ -459,7 +465,7 @@
         <div class="gm-text-card">
           <div class="gm-text-header">
             <span class="gm-text-title">II · Wheel of Fortune — La Roue</span>
-            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___II___Wheel_of_Fortune.html')">Ouvrir</button>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___II___Wheel_of_Fortune.html', null, true)">Ouvrir</button>
           </div>
           <div class="field" style="margin-bottom:0;"><label for="gmWheelDares">Segments de la roue</label><textarea id="gmWheelDares"></textarea></div>
         </div>
@@ -467,7 +473,7 @@
         <div class="gm-text-card">
           <div class="gm-text-header">
             <span class="gm-text-title">IV · The Devil — Machine à sous 3D</span>
-            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___Édition_Clair-Obscur.html')">Ouvrir</button>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___Édition_Clair-Obscur.html', null, true)">Ouvrir</button>
           </div>
           <div class="field" style="margin-bottom:8px;"><label for="gmSlotsR1">Rouleau 1 — Verbes</label><textarea id="gmSlotsR1"></textarea></div>
           <div class="field" style="margin-bottom:8px;"><label for="gmSlotsR2">Rouleau 2 — Zones</label><textarea id="gmSlotsR2"></textarea></div>
@@ -477,7 +483,7 @@
         <div class="gm-text-card">
           <div class="gm-text-header">
             <span class="gm-text-title">VIII · The Moon — Confessions</span>
-            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___VIII___La_Lune.html')">Ouvrir</button>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___VIII___La_Lune.html', null, true)">Ouvrir</button>
           </div>
           <div class="field" style="margin-bottom:8px;"><label for="gmMoonDouce">Douce</label><textarea id="gmMoonDouce"></textarea></div>
           <div class="field" style="margin-bottom:8px;"><label for="gmMoonTroublante">Troublante</label><textarea id="gmMoonTroublante"></textarea></div>
@@ -487,7 +493,7 @@
         <div class="gm-text-card" style="margin-bottom:0;">
           <div class="gm-text-header">
             <span class="gm-text-title">X · Judgement — Le Calice</span>
-            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___X___Le_Calice.html')">Ouvrir</button>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___X___Le_Calice.html', null, true)">Ouvrir</button>
           </div>
           <div class="field" style="margin-bottom:0;"><label for="gmCaliceWhispers">Murmures progressifs</label><textarea id="gmCaliceWhispers"></textarea></div>
         </div>
@@ -508,6 +514,7 @@
     const DOORS_KEY = 'le_salon_prive_doors_v2';
     const AUDIO_KEY = 'le_salon_prive_audio_v1';
     const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
+    const PATH_PROGRESS_KEY = 'le_salon_prive_path_progress_v1';
 
     const SINS = [
       { id: 'wrath',    label: 'Colère',     dominance: 7, roleTitle: 'L’Étincelle',      roleHint: 'Intensité sèche, rupture de rythme, provocation courte.', place: 'La Forge en Clair-Obscur', placeHint: 'Braises, métal, chocs secs et cadence vive.', trigger: 'Un claquement sec (doigts ou paume) + ordre bref', triggerHint: 'Décharge sèche qui coupe la parole.', doorBias: ['I', 'IV', 'X'] },
@@ -550,7 +557,9 @@
     let players = [null, null];
     let doors = DEFAULT_DOORS.map(d => ({ ...d }));
     let customTexts = JSON.parse(JSON.stringify(DEFAULT_TEXTS));
+    let pathProgress = { currentIndex: 0, completed: [], gmOverride: false, signature: '' };
     let pactStep = 0;
+    let activeDoorNum = null;
 
     const viewPact = document.getElementById('viewPact');
     const viewPortal = document.getElementById('viewPortal');
@@ -655,36 +664,75 @@
       };
     }
 
+    function seededShuffle(arr, seedStr) {
+      let h = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+        const j = Math.abs(h) % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function computePactEngine() {
       const p1 = normalizePlayer(players[0], 'Simon');
       const p2 = normalizePlayer(players[1], 'Stéphanie');
       const delta = p1.dominanceScore - p2.dominanceScore;
       const absDelta = Math.abs(delta);
-      let mode = 'mirror', modeLabel = 'Miroir & Friction', dominantPlayer = null, order = ['VIII', 'IX', 'I', 'IV', 'X'];
+      let mode = 'mirror', modeLabel = 'Miroir & Friction', dominantPlayer = null;
+      let order = ['VIII', 'IX', 'I', 'V', 'IV', 'II', 'X'];
+
       if (absDelta >= 2) {
         mode = 'asymmetric';
         dominantPlayer = delta > 0 ? p1.name : p2.name;
         modeLabel = `Asymétrie marquée (${dominantPlayer} mène)`;
-        order = ['I', 'IV', 'II', 'IX', 'X'];
+        order = ['I', 'IV', 'II', 'V', 'IX', 'VII', 'X'];
       } else if (absDelta === 1) {
         mode = 'tension';
         dominantPlayer = delta > 0 ? p1.name : p2.name;
-        modeLabel = `Tension subtile (léger avantage ${dominantPlayer})`;
-        order = ['VIII', 'I', 'V', 'II', 'X'];
+        modeLabel = `Tension subtile (${dominantPlayer})`;
+        order = ['VIII', 'I', 'V', 'II', 'VII', 'IV', 'X'];
+      } else {
+        order = ['VIII', 'IX', 'I', 'VII', 'IV', 'V', 'X'];
       }
+
+      const signature = `${p1.roleSinId}-${p1.placeSinId}-${p1.triggerSinId}|${p2.roleSinId}-${p2.placeSinId}-${p2.triggerSinId}`;
+      const displayOrder = seededShuffle(order, signature);
+
       const pace = (p1.placeSinId === 'sloth' || p2.placeSinId === 'sloth') ? 'slow-burn' : (p1.placeSinId === 'wrath' || p2.placeSinId === 'wrath') ? 'fast-cut' : 'balanced';
       const echoWeights = {};
       DEFAULT_DOORS.forEach(d => { echoWeights[d.num] = 1; });
       [p1, p2].forEach(p => (SIN_MAP[p.roleSinId]?.doorBias || []).forEach(num => { echoWeights[num] = +(echoWeights[num] + 0.35).toFixed(2); }));
+
       return {
         scale: Object.fromEntries(SINS.map(s => [s.id, s.dominance])),
         scores: { p1: p1.dominanceScore, p2: p2.dominanceScore },
-        delta, mode, modeLabel, dominantPlayer, pace, order, echoWeights,
+        delta, mode, modeLabel, dominantPlayer, pace,
+        order,
+        displayOrder,
+        signature,
+        echoWeights,
         activeTriggers: [
           { player: p1.name, sinId: p1.triggerSinId, label: SIN_MAP[p1.triggerSinId].trigger },
           { player: p2.name, sinId: p2.triggerSinId, label: SIN_MAP[p2.triggerSinId].trigger }
         ]
       };
+    }
+
+    function syncPathProgressWithEngine(engine) {
+      if (pathProgress.signature !== engine.signature) {
+        pathProgress = { currentIndex: 0, completed: [], gmOverride: pathProgress.gmOverride || false, signature: engine.signature };
+        savePathProgress();
+      }
+    }
+
+    function savePathProgress() {
+      try { localStorage.setItem(PATH_PROGRESS_KEY, JSON.stringify(pathProgress)); } catch (_) {}
     }
 
     function setStatus(msg) { const el = document.getElementById('gmSaveStatus'); if (el) el.textContent = msg; }
@@ -706,6 +754,18 @@
           const t = JSON.parse(rawT);
           if (t && typeof t === 'object') customTexts = { ...JSON.parse(JSON.stringify(DEFAULT_TEXTS)), ...t };
         }
+        const rawProg = localStorage.getItem(PATH_PROGRESS_KEY);
+        if (rawProg) {
+          const pr = JSON.parse(rawProg);
+          if (pr && typeof pr === 'object') {
+            pathProgress = {
+              currentIndex: Number.isInteger(pr.currentIndex) ? pr.currentIndex : 0,
+              completed: Array.isArray(pr.completed) ? pr.completed : [],
+              gmOverride: Boolean(pr.gmOverride),
+              signature: String(pr.signature || '')
+            };
+          }
+        }
         const rawA = localStorage.getItem(AUDIO_KEY);
         if (rawA) {
           const a = JSON.parse(rawA);
@@ -721,11 +781,14 @@
     }
 
     function saveAll() {
+      const engine = computePactEngine();
+      syncPathProgressWithEngine(engine);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
         localStorage.setItem(DOORS_KEY, JSON.stringify(doors));
         localStorage.setItem(CUSTOM_TEXTS_KEY, JSON.stringify(customTexts));
       } catch (_) {}
+      savePathProgress();
       postConfigToFrame();
     }
 
@@ -734,11 +797,32 @@
     function postConfigToFrame() {
       try {
         if (gameFrame.contentWindow && gameFrame.src && !gameFrame.src.endsWith('about:blank')) {
-          gameFrame.contentWindow.postMessage({ type: 'GAME_MASTER_CONFIG', players, pactEngine: computePactEngine(), customTexts, doors }, '*');
+          gameFrame.contentWindow.postMessage({
+            type: 'GAME_MASTER_CONFIG',
+            players,
+            pactEngine: computePactEngine(),
+            pathProgress,
+            customTexts,
+            doors
+          }, '*');
         }
       } catch (_) {}
     }
     gameFrame.addEventListener('load', postConfigToFrame);
+
+    window.addEventListener('message', (event) => {
+      const data = event && event.data;
+      if (!data || data.type !== 'SALON_DOOR_COMPLETE') return;
+      const engine = computePactEngine();
+      syncPathProgressWithEngine(engine);
+      const targetNum = data.doorNum || activeDoorNum;
+      const idx = engine.order.indexOf(targetNum);
+      if (idx !== -1) {
+        if (!pathProgress.completed.includes(targetNum)) pathProgress.completed.push(targetNum);
+        if (idx >= pathProgress.currentIndex) pathProgress.currentIndex = Math.min(engine.order.length, idx + 1);
+        savePathProgress();
+      }
+    });
 
     function updateAudioBtn() { btnAudioQuick.classList.toggle('playing', !ambientAudio.paused && Boolean(ambientAudio.src)); }
 
@@ -773,14 +857,13 @@
 
     function renderPathBanner() {
       const engine = computePactEngine();
+      syncPathProgressWithEngine(engine);
       const p1 = normalizePlayer(players[0], 'Simon');
       const p2 = normalizePlayer(players[1], 'Stéphanie');
-      document.getElementById('pathTitle').textContent = `Chemin · ${engine.modeLabel}`;
-      document.getElementById('pathMeta').textContent = `${p1.name} (${SIN_MAP[p1.roleSinId].label} ${p1.dominanceScore}/7) · ${p2.name} (${SIN_MAP[p2.roleSinId].label} ${p2.dominanceScore}/7) · Cadence : ${engine.pace}`;
-      const doorMap = Object.fromEntries(doors.map(d => [d.num, d.arcana]));
-      document.getElementById('pathSequence').innerHTML = engine.order.map((num, idx) =>
-        `<span class="path-chip ${idx === 0 ? 'lead' : ''}">${idx + 1}. ${num} · ${doorMap[num] || ''}</span>`
-      ).join('');
+      const doneCount = pathProgress.completed.length;
+      const total = engine.order.length;
+      document.getElementById('pathTitle').textContent = `Chemin scellé · ${engine.modeLabel}`;
+      document.getElementById('pathMeta').textContent = `${p1.name} & ${p2.name} · Cadence : ${engine.pace} · ${doneCount}/${total} scellées`;
     }
 
     function showView(name) {
@@ -797,12 +880,49 @@
         renderPathBanner();
         renderDoors();
         gameFrame.src = 'about:blank';
+        activeDoorNum = null;
       }
     }
 
     window.openSettings = function() { showView('settings'); window.scrollTo(0, 0); populateGMForm(); };
-    window.openGame = function(file) { if (!file) { alert('Aucune fiche HTML rattachée à cette porte pour l’instant.'); return; } gameFrame.src = file; showView('game'); };
-    btnBack.onclick = () => showView(!viewSettings.classList.contains('hidden') ? (players[0] && players[1] ? 'portal' : 'pact') : 'portal');
+
+    window.openGame = function(file, doorNum = null, bypassLock = false) {
+      if (!file) { alert('Aucune fiche HTML rattachée à cette porte pour l’instant.'); return; }
+      const engine = computePactEngine();
+      syncPathProgressWithEngine(engine);
+
+      if (doorNum && !bypassLock && !pathProgress.gmOverride) {
+        const orderIndex = engine.order.indexOf(doorNum);
+        const isCompleted = pathProgress.completed.includes(doorNum);
+        if (orderIndex > pathProgress.currentIndex && !isCompleted) {
+          alert('Cette porte est encore scellée. Suivez le chemin dans l’ordre.');
+          return;
+        }
+      }
+
+      activeDoorNum = doorNum;
+      gameFrame.src = file;
+      showView('game');
+    };
+
+    btnBack.onclick = () => {
+      if (!viewSettings.classList.contains('hidden')) {
+        showView(players[0] && players[1] ? 'portal' : 'pact');
+        return;
+      }
+      if (activeDoorNum) {
+        const engine = computePactEngine();
+        syncPathProgressWithEngine(engine);
+        const idx = engine.order.indexOf(activeDoorNum);
+        if (idx !== -1) {
+          if (!pathProgress.completed.includes(activeDoorNum)) pathProgress.completed.push(activeDoorNum);
+          if (idx >= pathProgress.currentIndex) pathProgress.currentIndex = Math.min(engine.order.length, idx + 1);
+          savePathProgress();
+        }
+      }
+      showView('portal');
+    };
+
     document.getElementById('gmBackPactBtn').onclick = () => {
       pactStep = 0;
       document.getElementById('pactForm').classList.remove('hidden');
@@ -857,6 +977,7 @@
     function collectGMState() {
       players[0] = normalizePlayer({ name: document.getElementById('gmP1Name').value.trim() || 'Simon', roleSinId: document.getElementById('gmP1Role').value, placeSinId: document.getElementById('gmP1Scene').value, triggerSinId: document.getElementById('gmP1Trigger').value }, 'Simon');
       players[1] = normalizePlayer({ name: document.getElementById('gmP2Name').value.trim() || 'Stéphanie', roleSinId: document.getElementById('gmP2Role').value, placeSinId: document.getElementById('gmP2Scene').value, triggerSinId: document.getElementById('gmP2Trigger').value }, 'Stéphanie');
+      pathProgress.gmOverride = Boolean(document.getElementById('gmGmOverride').checked);
       document.querySelectorAll('#gmDoorsList input').forEach(inp => {
         const idx = parseInt(inp.dataset.di, 10);
         if (!Number.isNaN(idx) && doors[idx]) doors[idx][inp.dataset.field] = inp.value.trim();
@@ -887,12 +1008,13 @@
       document.getElementById('gmP2Role').value = p2.roleSinId;
       document.getElementById('gmP2Scene').value = p2.placeSinId;
       document.getElementById('gmP2Trigger').value = p2.triggerSinId;
+      document.getElementById('gmGmOverride').checked = Boolean(pathProgress.gmOverride);
 
       const engine = computePactEngine();
       document.getElementById('gmEngineSummary').innerHTML = `
         <strong>Dynamique :</strong> ${engine.modeLabel} (Δ = ${engine.delta >= 0 ? '+' : ''}${engine.delta})<br>
-        <strong>Ordre conseillé :</strong> ${engine.order.join(' → ')} · <strong>Cadence :</strong> ${engine.pace}<br>
-        <strong>Déclencheurs actifs :</strong> ${engine.activeTriggers.map(t => `${t.player} (${t.label})`).join(' / ')}
+        <strong>Ordre secret (7 portes) :</strong> ${engine.order.join(' → ')}<br>
+        <strong>Progression :</strong> ${pathProgress.completed.length}/${engine.order.length} · <strong>Cadence :</strong> ${engine.pace}
       `;
 
       const list = document.getElementById('gmDoorsList');
@@ -905,7 +1027,7 @@
           <div class="gm-door-num">${d.num}</div>
           <input type="text" data-di="${i}" data-field="arcana" value="${String(d.arcana || '').replace(/"/g, '&quot;')}" />
           <input type="text" data-di="${i}" data-field="sub" value="${String(d.sub || '').replace(/"/g, '&quot;')}" />
-          <button type="button" class="gm-open-btn" ${d.file ? '' : 'disabled'} onclick="openGame('${safeFile}')">Ouvrir</button>
+          <button type="button" class="gm-open-btn" ${d.file ? '' : 'disabled'} onclick="openGame('${safeFile}', null, true)">Ouvrir</button>
         `;
         list.appendChild(row);
       });
@@ -922,9 +1044,17 @@
       document.getElementById('gmCaliceWhispers').value = customTexts.caliceWhispers.join('\n');
     }
 
+    document.getElementById('gmResetPathBtn').onclick = () => {
+      const engine = computePactEngine();
+      pathProgress = { currentIndex: 0, completed: [], gmOverride: pathProgress.gmOverride, signature: engine.signature };
+      savePathProgress();
+      populateGMForm();
+      setStatus('Progression du chemin réinitialisée.');
+    };
+
     document.getElementById('gmExportJson').onclick = () => {
       collectGMState();
-      const payload = { version: 2, exportedAt: new Date().toISOString(), players, pactEngine: computePactEngine(), doors, customTexts, audio: { url: document.getElementById('gmAudioUrl').value.trim(), volume: ambientAudio.volume } };
+      const payload = { version: 3, exportedAt: new Date().toISOString(), players, pactEngine: computePactEngine(), pathProgress, doors, customTexts, audio: { url: document.getElementById('gmAudioUrl').value.trim(), volume: ambientAudio.volume } };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -943,6 +1073,14 @@
           if (Array.isArray(data.players) && data.players.length === 2) players = [normalizePlayer(data.players[0], 'Simon'), normalizePlayer(data.players[1], 'Stéphanie')];
           if (Array.isArray(data.doors) && data.doors.length === DEFAULT_DOORS.length) doors = data.doors.map((item, i) => ({ ...DEFAULT_DOORS[i], ...item }));
           if (data.customTexts && typeof data.customTexts === 'object') customTexts = { ...JSON.parse(JSON.stringify(DEFAULT_TEXTS)), ...data.customTexts };
+          if (data.pathProgress && typeof data.pathProgress === 'object') {
+            pathProgress = {
+              currentIndex: Number.isInteger(data.pathProgress.currentIndex) ? data.pathProgress.currentIndex : 0,
+              completed: Array.isArray(data.pathProgress.completed) ? data.pathProgress.completed : [],
+              gmOverride: Boolean(data.pathProgress.gmOverride),
+              signature: String(data.pathProgress.signature || '')
+            };
+          }
           if (data.audio) {
             if (typeof data.audio.volume === 'number') ambientAudio.volume = data.audio.volume;
             if (data.audio.url) { document.getElementById('gmAudioUrl').value = data.audio.url; ambientAudio.src = data.audio.url; }
@@ -959,10 +1097,11 @@
     document.getElementById('gmSaveBtn').onclick = () => { collectGMState(); showView('portal'); };
     document.getElementById('gmResetAllBtn').onclick = () => {
       if (!confirm('Effacer toutes les sauvegardes locales ?')) return;
-      [STORAGE_KEY, DOORS_KEY, AUDIO_KEY, CUSTOM_TEXTS_KEY].forEach(k => localStorage.removeItem(k));
+      [STORAGE_KEY, DOORS_KEY, AUDIO_KEY, CUSTOM_TEXTS_KEY, PATH_PROGRESS_KEY].forEach(k => localStorage.removeItem(k));
       players = [null, null];
       doors = DEFAULT_DOORS.map(d => ({ ...d }));
       customTexts = JSON.parse(JSON.stringify(DEFAULT_TEXTS));
+      pathProgress = { currentIndex: 0, completed: [], gmOverride: false, signature: '' };
       ambientAudio.pause();
       ambientAudio.removeAttribute('src');
       updateAudioBtn();
@@ -973,13 +1112,22 @@
 
     function renderDoors() {
       const engine = computePactEngine();
-      const orderRank = Object.fromEntries(engine.order.map((num, idx) => [num, idx + 1]));
+      syncPathProgressWithEngine(engine);
+      const doorMap = Object.fromEntries(doors.map(d => [d.num, d]));
       const grid = document.getElementById('doorsGrid');
       grid.innerHTML = '';
-      doors.forEach(d => {
-        const rank = orderRank[d.num];
+
+      engine.displayOrder.forEach(num => {
+        const d = doorMap[num];
+        if (!d) return;
+        const orderIndex = engine.order.indexOf(num);
+        const isCompleted = pathProgress.completed.includes(num);
+        const isUnlocked = pathProgress.gmOverride || isCompleted || orderIndex <= pathProgress.currentIndex;
+        const isActive = !isCompleted && orderIndex === pathProgress.currentIndex;
+
+        const stateLabel = isCompleted ? 'Scellée' : (isUnlocked ? 'Ouverte' : 'Verrouillée');
         const slot = document.createElement('div');
-        slot.className = `door-slot ${rank ? 'recommended' : ''}`;
+        slot.className = `door-slot ${isCompleted ? 'completed' : ''} ${isActive ? 'active-door' : ''} ${!isUnlocked ? 'locked' : ''}`;
         slot.innerHTML = `
           <div class="door-arch-frame">
             <div class="door-cavity">
@@ -991,8 +1139,8 @@
               </div>
             </div>
           </div>
-          ${rank ? `<div class="door-step-badge">Étape ${rank}</div>` : ''}`;
-        slot.onclick = () => openGame(d.file);
+          <div class="door-state-pill">${stateLabel}</div>`;
+        slot.onclick = () => openGame(d.file, d.num, false);
         grid.appendChild(slot);
       });
     }
