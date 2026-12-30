@@ -45,7 +45,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: max(22px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+      padding: max(20px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
     }
 
     .bg-marble {
@@ -161,7 +161,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     header {
@@ -171,7 +171,7 @@
     .arcana-num {
       display: block;
       font-family: var(--font-serif);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       letter-spacing: 0.52em;
       color: var(--gold-mid);
       margin-bottom: 2px;
@@ -180,7 +180,7 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(1.36rem, 5.2vw, 1.92rem);
+      font-size: clamp(1.34rem, 5.2vw, 1.9rem);
       font-weight: 400;
       letter-spacing: 0.32em;
       text-transform: uppercase;
@@ -192,20 +192,64 @@
       padding-left: 0.32em;
     }
 
+    .ritual-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 75, 0.42);
+      background: rgba(14, 4, 8, 0.82);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-ivory);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-offer {
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 207, 138, 0.68);
+      background: linear-gradient(135deg, rgba(181, 31, 51, 0.32), rgba(24, 7, 12, 0.88));
+      color: var(--gold-ivory);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.25s ease, border-color 0.25s ease;
+    }
+    .btn-offer:active { transform: scale(0.95); }
+    .btn-offer.armed {
+      border-color: #ff99a8;
+      box-shadow: 0 0 18px rgba(224, 79, 100, 0.55);
+    }
+    .btn-offer:disabled {
+      opacity: 0.38;
+      cursor: default;
+      pointer-events: none;
+    }
+
     .ritual-ring {
       position: relative;
-      width: min(92vw, 410px);
+      width: min(92vw, 405px);
       aspect-ratio: 1 / 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 4px 0;
+      margin: 2px 0;
     }
 
     .center-medallion {
       position: relative;
       z-index: 15;
-      width: 33%;
+      width: 35%;
       aspect-ratio: 1 / 1;
       border-radius: 50%;
       background:
@@ -240,7 +284,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .center-medallion.sealed {
@@ -261,13 +305,12 @@
 
     .medallion-prob {
       font-family: var(--font-serif);
-      font-size: clamp(1.38rem, 5.2vw, 1.82rem);
+      font-size: clamp(1.36rem, 5.2vw, 1.78rem);
       font-weight: 500;
       letter-spacing: 0.14em;
       padding-left: 0.14em;
       color: var(--gold-ivory);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(232, 207, 138, 0.32);
-      transition: opacity 0.35s ease;
     }
 
     .medallion-hairline {
@@ -282,16 +325,15 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      max-width: 92%;
+      max-width: 94%;
     }
     .medallion-verdict-title {
-      font-family: var(--font-display);
-      font-size: clamp(0.46rem, 1.7vw, 0.56rem);
-      letter-spacing: 0.14em;
-      padding-left: 0.14em;
-      color: #ffdce2;
-      line-height: 1.3;
-      text-transform: uppercase;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.56rem, 1.85vw, 0.68rem);
+      letter-spacing: 0.04em;
+      color: #ffe4e9;
+      line-height: 1.25;
       text-wrap: balance;
     }
 
@@ -359,26 +401,11 @@
       animation: suspensePulse 1.6s ease-in-out forwards;
     }
     @keyframes suspensePulse {
-      0% {
-        transform: translate(-50%, -50%) translateY(-4px) scale(1.04);
-        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 12px rgba(232, 207, 138, 0.35));
-      }
-      28% {
-        transform: translate(-50%, -50%) translateY(-10px) scale(1.12);
-        filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 28px rgba(255, 232, 165, 0.72));
-      }
-      50% {
-        transform: translate(-50%, -50%) translateY(-7px) scale(1.07);
-        filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.94)) drop-shadow(0 0 16px rgba(232, 207, 138, 0.42));
-      }
-      76% {
-        transform: translate(-50%, -50%) translateY(-11px) scale(1.14);
-        filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 32px rgba(255, 238, 182, 0.82));
-      }
-      100% {
-        transform: translate(-50%, -50%) translateY(-9px) scale(1.1);
-        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 24px rgba(232, 207, 138, 0.6));
-      }
+      0%   { transform: translate(-50%, -50%) translateY(-4px) scale(1.04); }
+      28%  { transform: translate(-50%, -50%) translateY(-10px) scale(1.12); filter: drop-shadow(0 0 28px rgba(255, 232, 165, 0.72)); }
+      50%  { transform: translate(-50%, -50%) translateY(-7px) scale(1.07); }
+      76%  { transform: translate(-50%, -50%) translateY(-11px) scale(1.14); filter: drop-shadow(0 0 32px rgba(255, 238, 182, 0.82)); }
+      100% { transform: translate(-50%, -50%) translateY(-9px) scale(1.1); }
     }
 
     .chalice-btn.dimmed {
@@ -392,10 +419,7 @@
       opacity: 0.38;
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.85)) saturate(0.45);
     }
-    .chalice-btn.safe .liquid-layer {
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
+    .chalice-btn.safe .liquid-layer { opacity: 0; transition: opacity 0.45s ease; }
 
     .chalice-btn.poisoned {
       cursor: default;
@@ -408,10 +432,7 @@
     .chalice-btn.poisoned .liquid-layer { opacity: 1; }
     .chalice-btn.poisoned .liquid-fill { fill: url(#rubyElixirGrad); }
     .chalice-btn.poisoned .liquid-meniscus { fill: #ff7b8e; opacity: 0.75; }
-    .chalice-btn.poisoned .poison-aura {
-      opacity: 0.95;
-      animation: elixirPulse 2s infinite ease-in-out;
-    }
+    .chalice-btn.poisoned .poison-aura { opacity: 0.95; animation: elixirPulse 2s infinite ease-in-out; }
     @keyframes elixirPulse {
       0%, 100% { opacity: 0.65; }
       50%      { opacity: 1; }
@@ -425,23 +446,23 @@
 
     .footer-area {
       width: 100%;
-      max-width: 340px;
+      max-width: 380px;
       min-height: 92px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      gap: 14px;
+      gap: 10px;
     }
 
     .whisper {
       margin: 0;
-      min-height: 24px;
+      min-height: 28px;
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 1.06rem;
-      letter-spacing: 0.05em;
-      color: rgba(232, 207, 138, 0.9);
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+      color: rgba(232, 207, 138, 0.94);
       text-align: center;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
       opacity: 0;
@@ -449,19 +470,16 @@
       transition: opacity 0.45s ease, transform 0.45s ease;
       pointer-events: none;
     }
-    .whisper.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .whisper.visible { opacity: 1; transform: translateY(0); }
 
     .btn-reshuffle {
-      padding: 13px 32px;
+      padding: 12px 30px;
       border-radius: 999px;
       border: 1px solid var(--gold-champagne);
       background: linear-gradient(135deg, rgba(232, 207, 138, 0.18), rgba(84, 15, 33, 0.52));
       color: var(--gold-ivory);
       font-family: var(--font-display);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
@@ -472,20 +490,8 @@
       pointer-events: none;
       transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
-    .btn-reshuffle.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .btn-reshuffle:disabled {
-      opacity: 0.48;
-      cursor: default;
-      pointer-events: none;
-    }
-    .btn-reshuffle:active {
-      transform: scale(0.95);
-      border-color: var(--gold-ivory);
-    }
+    .btn-reshuffle.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .btn-reshuffle:disabled { opacity: 0.48; cursor: default; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -501,7 +507,6 @@
         <stop offset="93%"  stop-color="#c39a44"/>
         <stop offset="100%" stop-color="#3a2409"/>
       </linearGradient>
-
       <linearGradient id="goldRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%"   stop-color="#5d3f12"/>
         <stop offset="25%"  stop-color="#fff9e2"/>
@@ -509,37 +514,31 @@
         <stop offset="78%"  stop-color="#432b0a"/>
         <stop offset="100%" stop-color="#dfba68"/>
       </linearGradient>
-
       <radialGradient id="innerBowlGrad" cx="50%" cy="68%" r="60%">
         <stop offset="0%"   stop-color="#240b10"/>
         <stop offset="58%"  stop-color="#0b0406"/>
         <stop offset="100%" stop-color="#020102"/>
       </radialGradient>
-
       <radialGradient id="darkElixirGrad" cx="46%" cy="35%" r="68%">
         <stop offset="0%"   stop-color="#7a152a"/>
         <stop offset="55%"  stop-color="#350610"/>
         <stop offset="100%" stop-color="#140105"/>
       </radialGradient>
-
       <radialGradient id="rubyElixirGrad" cx="48%" cy="38%" r="66%">
         <stop offset="0%"   stop-color="#ff6b81"/>
         <stop offset="45%"  stop-color="#c41932"/>
         <stop offset="100%" stop-color="#4d040f"/>
       </radialGradient>
-
       <radialGradient id="poisonAuraGrad" cx="50%" cy="65%" r="55%">
         <stop offset="0%"   stop-color="rgba(224,79,100,0.72)"/>
         <stop offset="55%"  stop-color="rgba(181,31,51,0.34)"/>
         <stop offset="100%" stop-color="rgba(181,31,51,0)"/>
       </radialGradient>
-
       <radialGradient id="contactShadowGrad" cx="50%" cy="50%" r="50%">
         <stop offset="0%"   stop-color="rgba(0,0,0,0.92)"/>
         <stop offset="60%"  stop-color="rgba(0,0,0,0.52)"/>
         <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
       </radialGradient>
-
       <linearGradient id="medallionBrassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%"   stop-color="#fff4cf"/>
         <stop offset="28%"  stop-color="#cfa850"/>
@@ -547,14 +546,12 @@
         <stop offset="82%"  stop-color="#e8cf8a"/>
         <stop offset="100%" stop-color="#5d3e11"/>
       </linearGradient>
-
       <linearGradient id="medallionRubyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%"   stop-color="#ff99a8"/>
         <stop offset="40%"  stop-color="#c93247"/>
         <stop offset="75%"  stop-color="#6b101e"/>
         <stop offset="100%" stop-color="#e04f64"/>
       </linearGradient>
-
       <radialGradient id="medallionGlassGrad" cx="38%" cy="30%" r="68%">
         <stop offset="0%"   stop-color="rgba(255, 232, 178, 0.18)"/>
         <stop offset="42%"  stop-color="rgba(26, 11, 14, 0.88)"/>
@@ -575,6 +572,12 @@
       <h1>Le Calice</h1>
     </header>
 
+    <div class="ritual-meta">
+      <span class="meta-pill" id="remainingPill">3 restantes</span>
+      <span class="meta-pill" id="chargePill">Charge : 0</span>
+      <button class="btn-offer" id="offerBtn" type="button">Offrir le calice</button>
+    </div>
+
     <section class="ritual-ring" id="ritualRing" aria-label="Cercle des six calices">
       <div class="center-medallion" id="centerMedallion" aria-live="polite">
         <svg class="medallion-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -582,34 +585,13 @@
           <circle class="medallion-ring-stroke" cx="80" cy="80" r="76" stroke="url(#medallionBrassGrad)" stroke-width="2.2"/>
           <circle class="medallion-ring-stroke" cx="80" cy="80" r="70" stroke="url(#medallionBrassGrad)" stroke-width="0.9" opacity="0.72"/>
           <circle cx="80" cy="80" r="61" stroke="rgba(232,207,138,0.28)" stroke-width="0.7" stroke-dasharray="2 3"/>
-          <circle class="medallion-ring-stroke" cx="80" cy="80" r="54" stroke="url(#medallionBrassGrad)" stroke-width="0.8" opacity="0.58"/>
-          <g stroke="#e8cf8a" stroke-linecap="round" opacity="0.78">
-            <line x1="80" y1="7"  x2="80" y2="17" stroke-width="1.3"/>
-            <line x1="80" y1="143" x2="80" y2="153" stroke-width="1.3"/>
-            <line x1="7"  y1="80" x2="17" y2="80" stroke-width="1.3"/>
-            <line x1="143" y1="80" x2="153" y2="80" stroke-width="1.3"/>
-            <line x1="116.5" y1="16.8" x2="112" y2="24.6" stroke-width="0.9"/>
-            <line x1="48" y1="135.4" x2="43.5" y2="143.2" stroke-width="0.9"/>
-            <line x1="143.2" y1="43.5" x2="135.4" y2="48" stroke-width="0.9"/>
-            <line x1="24.6" y1="112" x2="16.8" y2="116.5" stroke-width="0.9"/>
-            <line x1="143.2" y1="116.5" x2="135.4" y2="112" stroke-width="0.9"/>
-            <line x1="24.6" y1="48" x2="16.8" y2="43.5" stroke-width="0.9"/>
-            <line x1="116.5" y1="143.2" x2="112" y2="135.4" stroke-width="0.9"/>
-            <line x1="48" y1="24.6" x2="43.5" y2="16.8" stroke-width="0.9"/>
-          </g>
-          <g fill="#fff4cf" opacity="0.88">
-            <path d="M80 18 L83 22 L80 26 L77 22 Z"/>
-            <path d="M80 134 L83 138 L80 142 L77 138 Z"/>
-            <path d="M18 80 L22 77 L26 80 L22 83 Z"/>
-            <path d="M134 80 L138 77 L142 80 L138 83 Z"/>
-          </g>
-          <path d="M36 44 A56 56 0 0 1 116 36" stroke="rgba(255,246,220,0.22)" stroke-width="1.2" stroke-linecap="round"/>
         </svg>
 
         <div class="medallion-content">
           <span class="medallion-prob" id="medallionProb">VI</span>
+          <div class="medallion-hairline"></div>
           <div class="medallion-verdict">
-            <span class="medallion-verdict-title">Pour qui sonne le glas</span>
+            <span class="medallion-verdict-title" id="glasSentence">Pour qui sonne le glas</span>
           </div>
         </div>
       </div>
@@ -624,16 +606,18 @@
   <script>
     const DOOR_NUM = 'X';
     const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
-    const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
-
     const TOTAL_CHALICES = 6;
     const RING_RADIUS_PCT = 38.5;
+    const SUSPENSE_DURATION_MS = 1600;
+    const ROMAN_NUMERALS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
 
-    const ritualRing = document.getElementById('ritualRing');
-    const centerMedallion = document.getElementById('centerMedallion');
-    const medallionProb = document.getElementById('medallionProb');
-    const whisperEl = document.getElementById('whisper');
-    const reshuffleBtn = document.getElementById('reshuffleBtn');
+    const RITUAL_CHARGES = [
+      'Contrainte I : aucun détournement de regard jusqu’au prochain tirage.',
+      'Contrainte II : chuchotements obligatoires, la voix pleine est proscrite.',
+      'Contrainte III : l’autre impose la posture de la prochaine gorgée.',
+      'Contrainte IV : la prochaine main se joue sans hésitation.',
+      'Contrainte V : la dette du salon est à son comble.'
+    ];
 
     const CHALICE_SVG = [
       '<svg viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">',
@@ -643,52 +627,40 @@
       '  <path d="M22 102.5 C22 98, 30 94, 40 94 C50 94, 58 98, 58 102.5 C58 105, 50 106.5, 40 106.5 C30 106.5, 22 105, 22 102.5 Z" fill="url(#goldRimGrad)" stroke="#4c320d" stroke-width="0.5"/>',
       '  <ellipse cx="40" cy="94" rx="11.5" ry="3.2" fill="url(#goldBodyGrad)"/>',
       '  <path d="M35.5 94 C36.5 84, 34 78, 33 74 C32 70, 35 66, 36.5 62 L43.5 62 C45 66, 48 70, 47 74 C46 78, 43.5 84, 44.5 94 Z" fill="url(#goldBodyGrad)"/>',
-      '  <ellipse cx="40" cy="83" rx="6.2" ry="2.2" fill="url(#goldRimGrad)" stroke="#3c2608" stroke-width="0.4"/>',
       '  <ellipse cx="40" cy="70.5" rx="9.5" ry="5" fill="url(#goldBodyGrad)" stroke="#3c2608" stroke-width="0.5"/>',
-      '  <path d="M32 70.5 Q40 73.5, 48 70.5" stroke="#fff3c7" stroke-width="0.8" opacity="0.65"/>',
-      '  <ellipse cx="40" cy="60.5" rx="8.2" ry="2.6" fill="url(#goldRimGrad)" stroke="#3c2608" stroke-width="0.4"/>',
       '  <path d="M14 21 C14 44, 24 58, 40 60 C56 58, 66 44, 66 21 Z" fill="url(#goldBodyGrad)" stroke="#3d2608" stroke-width="0.65"/>',
-      '  <path d="M15.6 29 Q40 36, 64.4 29" stroke="#3c2508" stroke-width="0.9" opacity="0.55"/>',
-      '  <path d="M16.2 31.8 Q40 38.8, 63.8 31.8" stroke="#fff2c2" stroke-width="0.65" opacity="0.45"/>',
-      '  <path d="M23.5 28 C23.5 41, 28 50, 34 55" stroke="#fff9e6" stroke-width="2.2" stroke-linecap="round" opacity="0.52"/>',
-      '  <path d="M27.2 29.5 C27.2 39, 30.5 47, 35 52" stroke="#fff6dc" stroke-width="0.9" stroke-linecap="round" opacity="0.4"/>',
       '  <ellipse cx="40" cy="21" rx="26" ry="8.2" fill="url(#goldRimGrad)" stroke="#3f2709" stroke-width="0.6"/>',
       '  <ellipse cx="40" cy="21.4" rx="23.4" ry="6.4" fill="url(#innerBowlGrad)"/>',
       '  <g class="liquid-layer">',
       '    <ellipse class="liquid-fill" cx="40" cy="22.8" rx="21.2" ry="5.1" fill="url(#darkElixirGrad)"/>',
       '    <path class="liquid-meniscus" d="M22.5 22.6 Q32 19.6, 44 20.6" stroke="#ffcfda" stroke-width="0.9" stroke-linecap="round" opacity="0.48"/>',
-      '    <ellipse cx="32" cy="22.2" rx="4.5" ry="1.1" fill="rgba(255,246,220,0.22)"/>',
       '  </g>',
       '  <path d="M15.5 22.2 Q40 29.4, 64.5 22.2" stroke="#fff8e1" stroke-width="1.05" opacity="0.72"/>',
       '</svg>'
     ].join('');
 
-    let salonConfig = { thresholds: { defaultThreshold: 3, perDoor: {} } };
-    let sipsDone = 0;
-    let doorCompletedSent = false;
-    let doorSealed = false;
+    const ritualRing = document.getElementById('ritualRing');
+    const centerMedallion = document.getElementById('centerMedallion');
+    const medallionProb = document.getElementById('medallionProb');
+    const glasSentenceEl = document.getElementById('glasSentence');
+    const remainingPill = document.getElementById('remainingPill');
+    const chargePill = document.getElementById('chargePill');
+    const offerBtn = document.getElementById('offerBtn');
+    const whisperEl = document.getElementById('whisper');
+    const reshuffleBtn = document.getElementById('reshuffleBtn');
 
-    const DEFAULT_WHISPERS = [
-      'Pur — les regards se font plus lourds.',
-      'Pur — le souffle s’accélère.',
-      'Pur — les corps se rapprochent.',
-      'Pur — la peau s’éveille déjà.',
-      'Pur — plus rien ne vous sépare.'
-    ];
-    let safeWhispers = DEFAULT_WHISPERS.slice();
+    let salonConfig = { thresholds: { defaultThreshold: 3, perDoor: {} } };
+    let chaliceBtns = [], poisonIndex = 0, remainingCount = TOTAL_CHALICES;
+    let activeChargeIndex = 0, cupOfferedUsed = false, cupOfferedArmed = false;
+    let sipsDone = 0, gameOver = false, isAnimating = false;
+    let doorCompletedSent = false, doorSealed = false;
+    let whisperTimer = null, revealTimer = null, drinkAudioCtx = null;
 
     try {
       const rawTh = localStorage.getItem(THRESHOLDS_KEY);
       if (rawTh) {
         const parsed = JSON.parse(rawTh);
         if (parsed && typeof parsed === 'object') salonConfig.thresholds = parsed;
-      }
-      const rawTx = localStorage.getItem(CUSTOM_TEXTS_KEY);
-      if (rawTx) {
-        const tx = JSON.parse(rawTx);
-        if (Array.isArray(tx?.caliceWhispers) && tx.caliceWhispers.length) {
-          safeWhispers = tx.caliceWhispers.slice();
-        }
       }
     } catch (_) {}
 
@@ -699,11 +671,27 @@
       return Number.isNaN(n) ? 3 : Math.max(1, Math.min(20, n));
     }
 
+    function updateMeta() {
+      const rem = Math.max(0, getTargetRounds() - sipsDone);
+      remainingPill.textContent = doorSealed ? 'Scellée' : `${rem} restante${rem > 1 ? 's' : ''}`;
+      chargePill.textContent = `Charge : ${activeChargeIndex}`;
+      offerBtn.disabled = cupOfferedUsed || gameOver || doorSealed || isAnimating;
+      offerBtn.classList.toggle('armed', cupOfferedArmed);
+    }
+
+    function buildGlasSentence(chargesCount) {
+      if (chargesCount >= 3) {
+        return 'Le glas scelle la table : toutes les contraintes accumulées pèsent sur toi — tu cèdes l’initiative du prochain chapitre.';
+      }
+      return 'Le glas résonne : le calice rubis est tien — livre l’aveu que tu as retenu avant de quitter la pièce.';
+    }
+
     function notifyDoorComplete() {
       if (doorCompletedSent) return;
       doorCompletedSent = true;
       doorSealed = true;
       chaliceBtns.forEach((b) => { b.disabled = true; });
+      updateMeta();
       reshuffleBtn.disabled = true;
       reshuffleBtn.textContent = 'Scellée';
       reshuffleBtn.classList.add('visible');
@@ -712,7 +700,9 @@
           type: 'SALON_DOOR_COMPLETE',
           doorNum: DOOR_NUM,
           roundsDone: sipsDone,
-          targetRounds: getTargetRounds()
+          targetRounds: getTargetRounds(),
+          chargesAccumulated: activeChargeIndex,
+          cupOfferedUsed
         }, '*');
       } catch (_) {}
     }
@@ -721,202 +711,57 @@
       const data = event?.data;
       if (!data || data.type !== 'GAME_MASTER_CONFIG') return;
       salonConfig = { ...salonConfig, ...data };
-      if (Array.isArray(data.customTexts?.caliceWhispers) && data.customTexts.caliceWhispers.length) {
-        safeWhispers = data.customTexts.caliceWhispers.slice();
-      }
-      if (sipsDone >= getTargetRounds() || gameOver) {
-        notifyDoorComplete();
-      }
+      updateMeta();
+      if (sipsDone >= getTargetRounds() || gameOver) notifyDoorComplete();
     });
 
     function secureRandomIndex(max) {
       try {
         if (window.crypto && window.crypto.getRandomValues) {
-          const buf = new Uint8Array(1);
-          const limit = 256 - (256 % max);
+          const buf = new Uint8Array(1), limit = 256 - (256 % max);
           let val;
-          do {
-            window.crypto.getRandomValues(buf);
-            val = buf[0];
-          } while (val >= limit);
+          do { window.crypto.getRandomValues(buf); val = buf[0]; } while (val >= limit);
           return val % max;
         }
-      } catch (e) {}
+      } catch (_) {}
       return Math.floor(Math.random() * max);
-    }
-
-    let drinkAudioCtx = null;
-
-    function scheduleCrystalDroplet(ctx, startTime, duration, fStart, fEnd, peakGain) {
-      const osc = ctx.createOscillator();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(fStart, startTime);
-      osc.frequency.exponentialRampToValueAtTime(fEnd, startTime + duration * 0.72);
-
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.0001, startTime);
-      gain.gain.linearRampToValueAtTime(peakGain, startTime + Math.min(0.012, duration * 0.25));
-      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(startTime);
-      osc.stop(startTime + duration + 0.015);
-    }
-
-    function scheduleCrystalRimShimmer(ctx, startTime) {
-      const partials = [
-        { freq: 1420, gain: 0.022, dur: 0.55 },
-        { freq: 2840, gain: 0.011, dur: 0.36 }
-      ];
-      partials.forEach((p) => {
-        const osc = ctx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(p.freq, startTime);
-
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(p.gain, startTime + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + p.dur);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(startTime);
-        osc.stop(startTime + p.dur + 0.02);
-      });
-    }
-
-    function scheduleFuneralBell(ctx, startTime) {
-      const f0 = 130.81;
-
-      const master = ctx.createGain();
-      master.gain.setValueAtTime(0.0001, startTime);
-      master.gain.linearRampToValueAtTime(0.82, startTime + 0.012);
-      master.gain.setValueAtTime(0.82, startTime + 4.8);
-      master.gain.exponentialRampToValueAtTime(0.0001, startTime + 5.7);
-      master.connect(ctx.destination);
-
-      const strikeDur = 0.04;
-      const noiseLen = Math.floor(ctx.sampleRate * strikeDur);
-      const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
-      const data = noiseBuf.getChannelData(0);
-      for (let i = 0; i < noiseLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / noiseLen);
-      const noiseSrc = ctx.createBufferSource();
-      noiseSrc.buffer = noiseBuf;
-
-      const strikeFilter = ctx.createBiquadFilter();
-      strikeFilter.type = 'lowpass';
-      strikeFilter.frequency.setValueAtTime(680, startTime);
-      strikeFilter.frequency.exponentialRampToValueAtTime(180, startTime + strikeDur);
-
-      const strikeGain = ctx.createGain();
-      strikeGain.gain.setValueAtTime(0.0001, startTime);
-      strikeGain.gain.linearRampToValueAtTime(0.28, startTime + 0.004);
-      strikeGain.gain.exponentialRampToValueAtTime(0.0001, startTime + strikeDur);
-
-      noiseSrc.connect(strikeFilter);
-      strikeFilter.connect(strikeGain);
-      strikeGain.connect(master);
-      noiseSrc.start(startTime);
-      noiseSrc.stop(startTime + strikeDur + 0.01);
-
-      const knockOsc = ctx.createOscillator();
-      knockOsc.type = 'triangle';
-      knockOsc.frequency.setValueAtTime(295, startTime);
-      knockOsc.frequency.exponentialRampToValueAtTime(260, startTime + 0.055);
-      const knockGain = ctx.createGain();
-      knockGain.gain.setValueAtTime(0.0001, startTime);
-      knockGain.gain.linearRampToValueAtTime(0.09, startTime + 0.004);
-      knockGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.065);
-      knockOsc.connect(knockGain);
-      knockGain.connect(master);
-      knockOsc.start(startTime);
-      knockOsc.stop(startTime + 0.075);
-
-      const partials = [
-        { ratio: 0.5,   detuneHz:  0.0, peak: 0.24, decay: 5.5 },
-        { ratio: 0.5,   detuneHz:  0.6, peak: 0.14, decay: 5.1 },
-        { ratio: 1.0,   detuneHz:  0.0, peak: 0.22, decay: 4.3 },
-        { ratio: 1.0,   detuneHz: -0.9, peak: 0.13, decay: 4.0 },
-        { ratio: 1.2,   detuneHz:  0.0, peak: 0.14, decay: 3.4 },
-        { ratio: 1.2,   detuneHz:  1.5, peak: 0.09, decay: 3.1 },
-        { ratio: 1.5,   detuneHz:  0.0, peak: 0.09, decay: 2.5 },
-        { ratio: 2.0,   detuneHz:  0.0, peak: 0.11, decay: 2.0 },
-        { ratio: 2.756, detuneHz:  0.0, peak: 0.065, decay: 1.2 },
-        { ratio: 4.07,  detuneHz:  0.0, peak: 0.038, decay: 0.65 }
-      ];
-
-      partials.forEach((p) => {
-        const osc = ctx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(f0 * p.ratio + p.detuneHz, startTime);
-
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.0001, startTime);
-        gain.gain.linearRampToValueAtTime(p.peak, startTime + 0.008);
-        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + p.decay);
-
-        osc.connect(gain);
-        gain.connect(master);
-        osc.start(startTime);
-        osc.stop(startTime + p.decay + 0.05);
-      });
     }
 
     function playDrinkSound(isPoison) {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-
-        if (!drinkAudioCtx) drinkAudioCtx = new AudioCtx();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!drinkAudioCtx) drinkAudioCtx = new AC();
         if (drinkAudioCtx.state === 'suspended') drinkAudioCtx.resume().catch(() => {});
-
         const now = drinkAudioCtx.currentTime;
-
+        const osc = drinkAudioCtx.createOscillator(), gain = drinkAudioCtx.createGain();
+        osc.type = 'sine';
         if (!isPoison) {
-          const droplets = [
-            { t: 0.00, d: 0.075, f0: 780,  f1: 980,  g: 0.038 },
-            { t: 0.05, d: 0.070, f0: 910,  f1: 1180, g: 0.042 },
-            { t: 0.10, d: 0.068, f0: 1050, f1: 1360, g: 0.040 },
-            { t: 0.15, d: 0.065, f0: 1210, f1: 1580, g: 0.038 },
-            { t: 0.20, d: 0.065, f0: 1390, f1: 1790, g: 0.034 },
-            { t: 0.25, d: 0.070, f0: 1580, f1: 1980, g: 0.030 },
-            { t: 0.30, d: 0.080, f0: 1760, f1: 2100, g: 0.025 }
-          ];
-          droplets.forEach((drop) => scheduleCrystalDroplet(drinkAudioCtx, now + drop.t, drop.d, drop.f0, drop.f1, drop.g));
-          scheduleCrystalRimShimmer(drinkAudioCtx, now + 0.08);
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1640, now + 0.26);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+          osc.connect(gain); gain.connect(drinkAudioCtx.destination);
+          osc.start(now); osc.stop(now + 0.45);
         } else {
-          scheduleFuneralBell(drinkAudioCtx, now);
+          osc.frequency.setValueAtTime(130.81, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+          osc.connect(gain); gain.connect(drinkAudioCtx.destination);
+          osc.start(now); osc.stop(now + 2.9);
         }
-      } catch (e) {}
+      } catch (_) {}
     }
 
-    function vibrate(pattern) {
-      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
-    }
-
-    let chaliceBtns = [];
-    let poisonIndex = 0;
-    let remainingCount = TOTAL_CHALICES;
-    let safeTurns = 0;
-    let gameOver = false;
-    let isAnimating = false;
-    let whisperTimer = null;
-    let revealTimer = null;
-
-    const SUSPENSE_DURATION_MS = 1600;
-    const ROMAN_NUMERALS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+    function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) {} }
 
     function showWhisper(text) {
-      if (whisperTimer) { clearTimeout(whisperTimer); whisperTimer = null; }
+      if (whisperTimer) clearTimeout(whisperTimer);
       whisperEl.textContent = text;
       whisperEl.classList.add('visible');
-      whisperTimer = setTimeout(() => whisperEl.classList.remove('visible'), 2100);
-    }
-
-    function hideWhisper() {
-      if (whisperTimer) { clearTimeout(whisperTimer); whisperTimer = null; }
-      whisperEl.classList.remove('visible');
+      whisperTimer = setTimeout(() => whisperEl.classList.remove('visible'), 2600);
     }
 
     function buildChalices() {
@@ -924,7 +769,6 @@
         const angle = (i * 2 * Math.PI) / TOTAL_CHALICES - Math.PI / 2;
         const x = 50 + Math.cos(angle) * RING_RADIUS_PCT;
         const y = 50 + Math.sin(angle) * RING_RADIUS_PCT;
-
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'chalice-btn';
@@ -932,7 +776,6 @@
         btn.style.top = `${y.toFixed(3)}%`;
         btn.setAttribute('aria-label', `Boire au calice ${i + 1}`);
         btn.innerHTML = CHALICE_SVG;
-
         btn.addEventListener('click', () => handleChaliceTap(i));
         ritualRing.appendChild(btn);
         chaliceBtns.push(btn);
@@ -941,18 +784,19 @@
 
     function resetRound() {
       if (doorSealed) return;
-      if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+      if (revealTimer) clearTimeout(revealTimer);
       poisonIndex = secureRandomIndex(TOTAL_CHALICES);
       remainingCount = TOTAL_CHALICES;
-      safeTurns = 0;
       gameOver = false;
       isAnimating = false;
+      cupOfferedArmed = false;
 
       document.body.classList.remove('poisoned-state');
       centerMedallion.classList.remove('sealed');
       medallionProb.textContent = ROMAN_NUMERALS[remainingCount] || String(remainingCount);
       reshuffleBtn.classList.remove('visible');
-      hideWhisper();
+      whisperEl.classList.remove('visible');
+      updateMeta();
 
       chaliceBtns.forEach((btn) => {
         btn.disabled = false;
@@ -960,23 +804,34 @@
       });
     }
 
+    offerBtn.addEventListener('click', () => {
+      if (cupOfferedUsed || gameOver || doorSealed || isAnimating) return;
+      cupOfferedArmed = !cupOfferedArmed;
+      updateMeta();
+      if (cupOfferedArmed) {
+        showWhisper('Calice offert : le prochain tirage pèse sur l’autre.');
+      }
+    });
+
     function handleChaliceTap(idx) {
       if (gameOver || isAnimating || doorSealed) return;
       const btn = chaliceBtns[idx];
       if (!btn || btn.disabled) return;
 
+      if (cupOfferedArmed) {
+        cupOfferedUsed = true;
+        cupOfferedArmed = false;
+      }
+
       isAnimating = true;
       btn.disabled = true;
-      hideWhisper();
+      updateMeta();
       vibrate(10);
 
       btn.classList.add('revealing');
-      chaliceBtns.forEach((other, i) => {
-        if (i !== idx) other.classList.add('dimmed');
-      });
+      chaliceBtns.forEach((other, i) => { if (i !== idx) other.classList.add('dimmed'); });
 
       revealTimer = setTimeout(() => {
-        revealTimer = null;
         btn.classList.remove('revealing');
         chaliceBtns.forEach((other) => other.classList.remove('dimmed'));
         sipsDone += 1;
@@ -988,20 +843,14 @@
 
           btn.classList.add('poisoned');
           document.body.classList.add('poisoned-state');
+          glasSentenceEl.textContent = buildGlasSentence(activeChargeIndex);
           centerMedallion.classList.add('sealed');
-
-          chaliceBtns.forEach((other, i) => {
-            other.disabled = true;
-            if (i !== idx) other.classList.add('faded');
-          });
+          chaliceBtns.forEach((other, i) => { other.disabled = true; if (i !== idx) other.classList.add('faded'); });
 
           setTimeout(() => {
             isAnimating = false;
-            if (sipsDone >= getTargetRounds()) {
-              notifyDoorComplete();
-            } else {
-              reshuffleBtn.classList.add('visible');
-            }
+            if (sipsDone >= getTargetRounds() || gameOver) notifyDoorComplete();
+            else reshuffleBtn.classList.add('visible');
           }, 520);
           return;
         }
@@ -1009,61 +858,38 @@
         playDrinkSound(false);
         vibrate(14);
         btn.classList.add('drinking-safe');
-        const whisperText = safeWhispers[Math.min(safeTurns, safeWhispers.length - 1)];
-        safeTurns += 1;
+        const chargeText = RITUAL_CHARGES[Math.min(activeChargeIndex, RITUAL_CHARGES.length - 1)];
+        activeChargeIndex += 1;
         remainingCount = Math.max(1, remainingCount - 1);
         medallionProb.textContent = ROMAN_NUMERALS[remainingCount] || String(remainingCount);
-        showWhisper(whisperText);
+        updateMeta();
+        showWhisper(chargeText);
 
         setTimeout(() => {
           btn.classList.remove('drinking-safe');
           btn.classList.add('safe');
           isAnimating = false;
-          if (sipsDone >= getTargetRounds()) {
-            notifyDoorComplete();
-          }
+          if (sipsDone >= getTargetRounds()) notifyDoorComplete();
+          else updateMeta();
         }, 420);
       }, SUSPENSE_DURATION_MS);
     }
 
-    reshuffleBtn.addEventListener('click', () => {
-      if (doorSealed) return;
-      vibrate(12);
-      resetRound();
-    });
+    reshuffleBtn.addEventListener('click', () => { if (!doorSealed) { vibrate(12); resetRound(); } });
 
     function initDustCanvas() {
-      const canvas = document.getElementById('dustCanvas');
-      if (!canvas) return;
+      const canvas = document.getElementById('dustCanvas'); if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width = canvas.width = window.innerWidth;
-      let height = canvas.height = window.innerHeight;
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const motes = Array.from({ length: 24 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: 0.7 + Math.random() * 1.8,
-        vy: -(0.12 + Math.random() * 0.25),
-        vx: (Math.random() - 0.5) * 0.14,
-        alpha: 0.18 + Math.random() * 0.42,
-        phase: Math.random() * Math.PI * 2
-      }));
-
+      let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+      const motes = Array.from({ length: 24 }, () => ({ x: Math.random() * width, y: Math.random() * height, r: 0.7 + Math.random() * 1.8, vy: -(0.12 + Math.random() * 0.24), vx: (Math.random() - 0.5) * 0.14, alpha: 0.18 + Math.random() * 0.42, phase: Math.random() * Math.PI * 2 }));
       function animate(time) {
         ctx.clearRect(0, 0, width, height);
         motes.forEach((m) => {
-          m.y += m.vy;
-          m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
+          m.y += m.vy; m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
           if (m.y < -10) { m.y = height + 10; m.x = Math.random() * width; }
-          const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
-          ctx.beginPath();
-          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(232, 207, 138, ${glow.toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(232, 207, 138, ${(m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase))).toFixed(3)})`;
           ctx.fill();
         });
         requestAnimationFrame(animate);
@@ -1071,17 +897,9 @@
       requestAnimationFrame(animate);
     }
 
-    function boot() {
-      buildChalices();
-      resetRound();
-      initDustCanvas();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', boot);
-    } else {
-      boot();
-    }
+    buildChalices();
+    resetRound();
+    initDustCanvas();
   </script>
 </body>
 </html>
