@@ -46,10 +46,6 @@
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       1. VENETIAN CHIAROSCURO & GOLD-VEINED BLACK MARBLE
-          Strictly pointer-events: none; z-index: 0;
-       ============================================================ */
     body {
       position: relative;
       display: flex;
@@ -129,7 +125,6 @@
       z-index: 0;
     }
 
-    /* Minimal audio toggle button */
     .audio-btn {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -154,9 +149,6 @@
       color: var(--blush);
     }
 
-    /* ============================================================
-       2. GAME STAGE (z-index: 10) & STRICT MINIMALIST HEADER
-       ============================================================ */
     .scene {
       position: relative;
       z-index: 10;
@@ -197,9 +189,6 @@
       padding-left: 0.26em;
     }
 
-    /* ============================================================
-       3. TABLE LAYOUT: P2 SLOTS / CENTRAL 3D DECK / P1 SLOTS
-       ============================================================ */
     .table-area {
       width: 100%;
       display: flex;
@@ -242,7 +231,6 @@
       gap: clamp(6px, 1.8vw, 10px);
     }
 
-    /* Empty subtle gold-outlined slot */
     .card-slot {
       width: clamp(50px, 14.5vw, 72px);
       aspect-ratio: 2.5 / 3.5;
@@ -262,13 +250,8 @@
       box-shadow: none;
     }
 
-    .card-slot.latest {
-      z-index: 6;
-    }
+    .card-slot.latest { z-index: 6; }
 
-    /* ============================================================
-       4. THICK 3D CENTRAL DECK & VERDICT PLAQUE
-       ============================================================ */
     .center-stage {
       position: relative;
       width: 100%;
@@ -288,9 +271,7 @@
       z-index: 12;
     }
 
-    .deck-wrapper:active {
-      transform: scale(0.95);
-    }
+    .deck-wrapper:active { transform: scale(0.95); }
 
     .deck-wrapper.hidden {
       opacity: 0;
@@ -321,7 +302,6 @@
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    /* Stacked 3D thickness layers */
     .deck-layer:nth-child(2) { transform: translate(0px, 10px); border-color: rgba(122, 92, 29, 0.85); }
     .deck-layer:nth-child(3) { transform: translate(0px, 8px);  border-color: rgba(201, 162, 75, 0.65); }
     .deck-layer:nth-child(4) { transform: translate(0px, 6px);  border-color: rgba(122, 92, 29, 0.9); }
@@ -349,7 +329,6 @@
       pointer-events: none;
     }
 
-    /* Engraved Brushed-Brass Verdict Plaque (replaces central deck after 10th card) */
     .result-plaque {
       position: absolute;
       inset: 0;
@@ -402,9 +381,6 @@
       color: var(--gold-champagne);
     }
 
-    /* ============================================================
-       5. PLAYING CARD (Landed & Flying 3D Flip Animation)
-       ============================================================ */
     .playing-card {
       position: absolute;
       inset: 0;
@@ -435,9 +411,7 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.9);
     }
 
-    .card-inner.flipped {
-      transform: rotateY(180deg);
-    }
+    .card-inner.flipped { transform: rotateY(180deg); }
 
     .card-slot.latest .card-inner {
       box-shadow:
@@ -512,9 +486,6 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       6. PRIMARY BRASS ACTION BUTTON
-       ============================================================ */
     .btn-action {
       width: 100%;
       max-width: 264px;
@@ -537,13 +508,11 @@
   </style>
 </head>
 <body>
-  <!-- Non-blocking background atmosphere layers -->
   <div class="drapery left"></div>
   <div class="drapery right"></div>
   <div class="candle-glow"></div>
   <canvas id="dustCanvas"></canvas>
 
-  <!-- Minimal audio toggle button -->
   <button class="audio-btn" id="audioBtn" type="button" aria-label="Audio">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -558,7 +527,6 @@
     </header>
 
     <div class="table-area">
-      <!-- Top Row: Joueur 2 (5 empty gold-outlined slots on load) -->
       <div class="player-zone">
         <div class="player-label" id="p2Label">Joueur 2</div>
         <div class="hand-row" id="p2Hand">
@@ -570,7 +538,6 @@
         </div>
       </div>
 
-      <!-- Center: Thick 3D Deck of Cards & Verdict Plaque -->
       <div class="center-stage">
         <div class="deck-wrapper" id="deckWrapper" role="button" aria-label="Révéler">
           <div class="deck-shadow"></div>
@@ -588,7 +555,6 @@
         </div>
       </div>
 
-      <!-- Bottom Row: Joueur 1 (5 empty gold-outlined slots on load) -->
       <div class="player-zone">
         <div class="hand-row" id="p1Hand">
           <div class="card-slot"></div>
@@ -605,9 +571,12 @@
   </main>
 
   <script>
-    /* Configurability variables for future player setup screen */
-    const PLAYER_1_NAME = 'Joueur 1';
-    const PLAYER_2_NAME = 'Joueur 2';
+    const DOOR_NUM = 'V';
+    const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
+    const PACT_KEY = 'le_salon_prive_pact_v1';
+
+    let player1Name = 'Joueur 1';
+    let player2Name = 'Joueur 2';
 
     const SUITS = [
       { symbol: '♠', color: 'black' },
@@ -655,17 +624,72 @@
 
     deckTopCard.innerHTML = CARD_BACK_SVG;
 
+    let salonConfig = { thresholds: { defaultThreshold: 3, perDoor: {} } };
+    let roundsDone = 0;
+    let doorCompletedSent = false;
+    let doorSealed = false;
+
     let p1Cards = [];
     let p2Cards = [];
-    let dealStep = 0; // 0..9 -> even: P1, odd: P2
+    let dealStep = 0;
     let isAnimating = false;
     let isRoundOver = false;
     let latestSlot = null;
 
-    /* ============================================================
-       1. SOFT, DRY MATTE CARDSTOCK-ON-VELVET AUDIO (Web Audio API)
-          Eagerly unlocked synchronously on first touchstart/pointerdown
-       ============================================================ */
+    function applyPactNames(players) {
+      if (Array.isArray(players)) {
+        if (players[0] && players[0].name) player1Name = String(players[0].name).trim();
+        if (players[1] && players[1].name) player2Name = String(players[1].name).trim();
+      }
+      if (!isRoundOver) {
+        p2Label.textContent = player2Name;
+        p1Label.textContent = player1Name;
+      }
+    }
+
+    try {
+      const rawTh = localStorage.getItem(THRESHOLDS_KEY);
+      if (rawTh) {
+        const parsed = JSON.parse(rawTh);
+        if (parsed && typeof parsed === 'object') salonConfig.thresholds = parsed;
+      }
+      const rawP = localStorage.getItem(PACT_KEY);
+      if (rawP) applyPactNames(JSON.parse(rawP));
+    } catch (_) {}
+
+    function getTargetRounds() {
+      const perDoor = salonConfig?.thresholds?.perDoor?.[DOOR_NUM];
+      const def = salonConfig?.thresholds?.defaultThreshold;
+      const n = Number.parseInt(perDoor ?? def ?? 3, 10);
+      return Number.isNaN(n) ? 3 : Math.max(1, Math.min(20, n));
+    }
+
+    function notifyDoorComplete() {
+      if (doorCompletedSent) return;
+      doorCompletedSent = true;
+      doorSealed = true;
+      actionBtn.disabled = true;
+      actionBtn.textContent = 'Scellée';
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          doorNum: DOOR_NUM,
+          roundsDone,
+          targetRounds: getTargetRounds()
+        }, '*');
+      } catch (_) {}
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'GAME_MASTER_CONFIG') return;
+      salonConfig = { ...salonConfig, ...data };
+      if (data.players) applyPactNames(data.players);
+      if (roundsDone >= getTargetRounds()) {
+        notifyDoorComplete();
+      }
+    });
+
     let audioEnabled = true;
     let audioCtx = null;
     let audioUnlocked = false;
@@ -678,9 +702,7 @@
           if (!AudioContext) return null;
           audioCtx = new AudioContext();
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         if (!audioUnlocked) {
           const silent = audioCtx.createBuffer(1, 1, 22050);
           const src = audioCtx.createBufferSource();
@@ -690,9 +712,7 @@
           audioUnlocked = true;
         }
         return audioCtx;
-      } catch (e) {
-        return null;
-      }
+      } catch (e) { return null; }
     }
 
     function createPinkNoiseBuffer(ctx, durationSec) {
@@ -747,9 +767,7 @@
     }
 
     function vibrate(pattern) {
-      try {
-        if (navigator.vibrate) navigator.vibrate(pattern);
-      } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
     }
 
     document.addEventListener('touchstart', unlockAudio, { passive: true });
@@ -761,9 +779,6 @@
       audioBtn.classList.toggle('muted', !audioEnabled);
     });
 
-    /* ============================================================
-       2. DECK SHUFFLE & 5-CARD POKER HAND EVALUATOR
-       ============================================================ */
     function buildShuffledDeck() {
       const d = [];
       for (const s of SUITS) {
@@ -787,13 +802,8 @@
       let isStraight = false;
       let straightHigh = vals[0];
       if (uniqueDesc.length === 5) {
-        if (uniqueDesc[0] - uniqueDesc[4] === 4) {
-          isStraight = true;
-          straightHigh = uniqueDesc[0];
-        } else if (uniqueDesc[0] === 14 && uniqueDesc[1] === 5 && uniqueDesc[4] === 2) {
-          isStraight = true;
-          straightHigh = 5;
-        }
+        if (uniqueDesc[0] - uniqueDesc[4] === 4) { isStraight = true; straightHigh = uniqueDesc[0]; }
+        else if (uniqueDesc[0] === 14 && uniqueDesc[1] === 5 && uniqueDesc[4] === 2) { isStraight = true; straightHigh = 5; }
       }
 
       const countsMap = {};
@@ -848,9 +858,6 @@
       return { wrapper, inner };
     }
 
-    /* ============================================================
-       3. DEAL & ANIMATE FROM CENTRAL DECK (STRICT ALTERNATION)
-       ============================================================ */
     function resetRound() {
       const deck = buildShuffledDeck();
       p1Cards = [deck.pop(), deck.pop(), deck.pop(), deck.pop(), deck.pop()];
@@ -860,8 +867,8 @@
       isRoundOver = false;
       latestSlot = null;
 
-      p2Label.textContent = PLAYER_2_NAME;
-      p1Label.textContent = PLAYER_1_NAME;
+      p2Label.textContent = player2Name;
+      p1Label.textContent = player1Name;
       p1Label.classList.add('active-turn');
       p2Label.classList.remove('active-turn');
 
@@ -872,8 +879,10 @@
 
       resultPlaque.classList.remove('revealed');
       deckWrapper.classList.remove('hidden');
-      actionBtn.textContent = 'Révéler';
-      actionBtn.disabled = false;
+      if (!doorSealed) {
+        actionBtn.textContent = 'Révéler';
+        actionBtn.disabled = false;
+      }
     }
 
     function showVerdict() {
@@ -885,10 +894,10 @@
       p2Label.classList.remove('active-turn');
 
       if (cmp > 0) {
-        plaqueStatus.textContent = `${PLAYER_1_NAME} GAGNE`;
+        plaqueStatus.textContent = `${player1Name} GAGNE`;
         plaqueCombo.textContent = p1Eval.name;
       } else if (cmp < 0) {
-        plaqueStatus.textContent = `${PLAYER_2_NAME} GAGNE`;
+        plaqueStatus.textContent = `${player2Name} GAGNE`;
         plaqueCombo.textContent = p2Eval.name;
       } else {
         plaqueStatus.textContent = 'ÉGALITÉ';
@@ -898,12 +907,18 @@
       deckWrapper.classList.add('hidden');
       resultPlaque.classList.add('revealed');
       isRoundOver = true;
-      actionBtn.textContent = 'Nouvelle manche';
-      actionBtn.disabled = false;
+      roundsDone += 1;
+
+      if (roundsDone >= getTargetRounds()) {
+        notifyDoorComplete();
+      } else {
+        actionBtn.textContent = 'Nouvelle manche';
+        actionBtn.disabled = false;
+      }
     }
 
     function dealNextCard() {
-      if (isAnimating || isRoundOver || dealStep >= 10) return;
+      if (isAnimating || isRoundOver || doorSealed || dealStep >= 10) return;
       unlockAudio();
       isAnimating = true;
       actionBtn.disabled = true;
@@ -927,7 +942,6 @@
       playCardDealSound();
       vibrate(12);
 
-      // Force reflow before animating flight + 3D flip
       flyingCard.getBoundingClientRect();
       requestAnimationFrame(() => {
         flyingCard.style.left = `${targetRect.left}px`;
@@ -959,28 +973,21 @@
           const nextIsP1 = dealStep % 2 === 0;
           p1Label.classList.toggle('active-turn', nextIsP1);
           p2Label.classList.toggle('active-turn', !nextIsP1);
-          actionBtn.disabled = false;
+          if (!doorSealed) actionBtn.disabled = false;
         }
       }, 500);
     }
 
     actionBtn.addEventListener('click', () => {
-      if (isRoundOver) {
-        resetRound(); // Silent reset
-      } else {
-        dealNextCard();
-      }
+      if (doorSealed) return;
+      if (isRoundOver) resetRound();
+      else dealNextCard();
     });
 
     deckWrapper.addEventListener('click', () => {
-      if (!isRoundOver) {
-        dealNextCard();
-      }
+      if (!isRoundOver && !doorSealed) dealNextCard();
     });
 
-    /* ============================================================
-       4. FLOATING GOLD DUST CANVAS (z-index: 0, pointer-events: none)
-       ============================================================ */
     function initDustCanvas() {
       const canvas = document.getElementById('dustCanvas');
       if (!canvas) return;
@@ -1008,10 +1015,7 @@
         motes.forEach(m => {
           m.y += m.vy;
           m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
-          if (m.y < -10) {
-            m.y = height + 10;
-            m.x = Math.random() * width;
-          }
+          if (m.y < -10) { m.y = height + 10; m.x = Math.random() * width; }
           const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
