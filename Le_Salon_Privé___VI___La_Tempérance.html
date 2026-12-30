@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Le Salon Privé — VI · La Tempérance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #040203;
+      --bg-salon: #110307;
+      --velvet-deep: #1a0309;
+      --velvet-crimson: #540f21;
+      --bronze-deep: #2c1e0c;
+      --brass-brushed: #8a6a32;
+      --gold-champagne: #e8cfa0;
+      --gold-specular: #fff6dc;
+      --gold-mid: #c9a24b;
+      --gold-dark: #6a4d19;
+      --blush: #d9a0a9;
+      --font-display: "Cinzel", "Didot", Georgia, serif;
+      --font-serif: "Cormorant Garamond", "Didot", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-void);
+      color: var(--gold-champagne);
+      font-family: var(--font-display);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(20px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+    }
+
+    /* ============================================================
+       1. DECORATIVE BACKGROUND LAYERS (Venetian Eyes Wide Shut)
+          Strictly non-blocking: position: fixed; inset: 0; pointer-events: none; z-index: 0;
+       ============================================================ */
+    .bg-marble {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 48% at 50% 48%, rgba(168, 92, 36, 0.14) 0%, rgba(84, 15, 33, 0.25) 45%, transparent 78%),
+        linear-gradient(124deg, transparent 17%, rgba(232, 207, 160, 0.085) 17.2%, transparent 17.7%),
+        linear-gradient(56deg, transparent 61%, rgba(255, 246, 220, 0.065) 61.18%, transparent 61.65%),
+        linear-gradient(148deg, transparent 41%, rgba(201, 162, 75, 0.05) 41.15%, transparent 41.6%),
+        linear-gradient(180deg, #060304 0%, #0d0306 50%, #030102 100%);
+    }
+
+    .bg-drapes {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-drapes::before,
+    .bg-drapes::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24vw;
+      max-width: 150px;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .bg-drapes::before {
+      left: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(5, 1, 2, 0.96) 0%,
+        rgba(64, 11, 24, 0.56) 18%,
+        rgba(92, 17, 36, 0.26) 28%,
+        rgba(16, 3, 6, 0.92) 48%
+      );
+      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    }
+    .bg-drapes::after {
+      right: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(16, 3, 6, 0.92) 0%,
+        rgba(92, 17, 36, 0.26) 20%,
+        rgba(64, 11, 24, 0.56) 30%,
+        rgba(5, 1, 2, 0.96) 48%
+      );
+      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    }
+
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(240, 180, 96, 0.1) 0%, transparent 36%),
+        radial-gradient(circle at 82% 28%, rgba(240, 175, 90, 0.085) 0%, transparent 34%),
+        radial-gradient(circle at 50% 58%, rgba(92, 17, 36, 0.14) 0%, transparent 52%);
+      animation: candleFlicker 5.6s infinite ease-in-out alternate;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.72; }
+      32%  { opacity: 0.98; }
+      60%  { opacity: 0.65; }
+      85%  { opacity: 0.95; }
+      100% { opacity: 0.76; }
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Minimal audio toggle button */
+    .audio-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 207, 160, 0.42);
+      background: rgba(12, 3, 6, 0.82);
+      color: var(--gold-champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 60;
+      pointer-events: auto;
+      touch-action: manipulation;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+    .audio-btn.muted {
+      opacity: 0.36;
+      border-color: rgba(217, 160, 169, 0.25);
+      color: var(--blush);
+    }
+
+    /* ============================================================
+       2. MAIN INTERACTIVE STAGE (z-index: 20; pointer-events: auto;)
+       ============================================================ */
+    .scene {
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+      width: 100%;
+      max-width: 420px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    header {
+      text-align: center;
+      pointer-events: none;
+    }
+    .arcana-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      letter-spacing: 0.48em;
+      color: var(--gold-mid);
+      margin-bottom: 2px;
+      padding-left: 0.48em;
+      opacity: 0.92;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.24rem, 4.8vw, 1.72rem);
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-specular) 0%, var(--gold-champagne) 48%, var(--gold-mid) 82%, var(--brass-brushed) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.94));
+      padding-left: 0.26em;
+    }
+
+    /* ============================================================
+       3. DYNAMIC PLAYER READOUTS (Top = Draining, Bottom = Refilling)
+       ============================================================ */
+    .duel-center {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .player-readout {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 184px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 75, 0.26);
+      background: rgba(12, 4, 7, 0.72);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: rgba(232, 207, 160, 0.58);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .player-readout.active-draining {
+      color: var(--gold-specular);
+      border-color: var(--gold-champagne);
+      box-shadow:
+        0 0 20px rgba(232, 207, 160, 0.42),
+        inset 0 0 12px rgba(255, 246, 220, 0.14);
+      transform: scale(1.03);
+    }
+
+    /* ============================================================
+       4. ORNATE ESOTERIC BOUDOIR HOURGLASS ALTAR
+          TRUE 180-DEGREE ROTATION ON TURN SWITCH
+       ============================================================ */
+    .hourglass-stage {
+      position: relative;
+      z-index: 25;
+      width: min(70vw, 248px);
+      aspect-ratio: 260 / 360;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .caustic-glow {
+      position: absolute;
+      bottom: -8px;
+      left: 8%;
+      right: 8%;
+      height: 44px;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(232, 207, 160, 0.22) 0%, rgba(138, 106, 50, 0.12) 45%, transparent 74%);
+      filter: blur(8px);
+      pointer-events: none;
+      animation: causticShimmer 4.4s infinite ease-in-out alternate;
+    }
+
+    @keyframes causticShimmer {
+      0%   { opacity: 0.55; transform: scaleX(0.95); }
+      100% { opacity: 0.92; transform: scaleX(1.04); }
+    }
+
+    .hourglass-shadow {
+      position: absolute;
+      bottom: -2px;
+      left: 16%;
+      right: 16%;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.5) 56%, transparent 80%);
+      filter: blur(5px);
+      pointer-events: none;
+    }
+
+    .hourglass-halo {
+      position: absolute;
+      inset: -10%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 246, 220, 0.3) 0%, rgba(201, 162, 75, 0.1) 44%, transparent 72%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+    }
+    .hourglass-halo.lit {
+      opacity: 1;
+      animation: haloPulse 2.8s infinite ease-in-out;
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.65; transform: scale(0.98); }
+      50%      { opacity: 1; transform: scale(1.03); }
+    }
+
+    .hourglass-rotor {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 50%;
+      transform: rotate(0deg);
+      will-change: transform;
+    }
+
+    .hourglass-rotor.spinning {
+      transition: transform 0.65s cubic-bezier(0.42, 0, 0.22, 1);
+      transform: rotate(180deg);
+    }
+
+    #hourglassCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       5. VERDICT PLAQUE & ACTION BUTTON
+       ============================================================ */
+    .controls {
+      position: relative;
+      z-index: 40;
+      width: 100%;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .result-plaque {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 240, 200, 0.025) 0px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #16090c 0%, #090305 100%);
+      border: 1px solid var(--gold-champagne);
+      outline: 1px solid rgba(201, 162, 75, 0.28);
+      outline-offset: -4px;
+      box-shadow:
+        0 12px 24px rgba(0, 0, 0, 0.94),
+        0 0 22px rgba(201, 162, 75, 0.28),
+        inset 0 0 14px rgba(255, 246, 220, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .result-plaque.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .plaque-text {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: var(--gold-specular);
+    }
+
+    .btn-action {
+      position: relative;
+      z-index: 50;
+      width: 100%;
+      max-width: 268px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(232, 207, 160, 0.18), rgba(84, 15, 33, 0.46));
+      color: var(--gold-specular);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.82), inset 0 0 14px rgba(201, 162, 75, 0.12);
+      transition: transform 0.14s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-action:active { transform: scale(0.95); border-color: var(--gold-specular); }
+    .btn-action:disabled { opacity: 0.55; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <!-- Decorative non-blocking background layers -->
+  <div class="bg-marble"></div>
+  <div class="bg-drapes"></div>
+  <div class="candle-glow"></div>
+  <canvas id="dustCanvas"></canvas>
+
+  <!-- Minimal audio toggle button -->
+  <button class="audio-btn" id="audioBtn" type="button" aria-label="Audio">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+  </button>
+
+  <main class="scene">
+    <header>
+      <span class="arcana-num">VI</span>
+      <h1>La Tempérance</h1>
+    </header>
+
+    <div class="duel-center">
+      <!-- Dynamic Upper Bulb Readout (Always the active/draining player) -->
+      <div class="player-readout" id="upperReadout">Joueur 1 · 00:30</div>
+
+      <!-- Central Ornate Esoteric Hourglass Altar -->
+      <div class="hourglass-stage" id="hourglassTrigger" role="button" aria-label="Passer le tour">
+        <div class="hourglass-halo" id="hourglassHalo"></div>
+        <div class="caustic-glow"></div>
+        <div class="hourglass-shadow"></div>
+        <div class="hourglass-rotor" id="hourglassRotor">
+          <canvas id="hourglassCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Dynamic Lower Bulb Readout (Always the resting/refilling opponent) -->
+      <div class="player-readout" id="lowerReadout">Joueur 2 · 00:30</div>
+    </div>
+
+    <div class="controls">
+      <div class="result-plaque" id="resultPlaque">
+        <span class="plaque-text" id="plaqueText"></span>
+      </div>
+      <button class="btn-action" id="actionBtn" type="button">Commencer</button>
+    </div>
+  </main>
+
+  <script>
+    /* Player name constants for future setup screen */
+    const PLAYER_1_NAME = 'Joueur 1';
+    const PLAYER_2_NAME = 'Joueur 2';
+
+    /* Fixed 30 seconds per player (60 seconds total pool, 50/50 split) */
+    const STARTING_SECONDS_PER_PLAYER = 30;
+    const TOTAL_POOL = STARTING_SECONDS_PER_PLAYER * 2;
+    const FLIP_DURATION_MS = 650;
+
+    const upperReadout = document.getElementById('upperReadout');
+    const lowerReadout = document.getElementById('lowerReadout');
+    const hourglassTrigger = document.getElementById('hourglassTrigger');
+    const hourglassRotor = document.getElementById('hourglassRotor');
+    const hourglassHalo = document.getElementById('hourglassHalo');
+    const hgCanvas = document.getElementById('hourglassCanvas');
+    const ctx = hgCanvas.getContext('2d');
+    const resultPlaque = document.getElementById('resultPlaque');
+    const plaqueText = document.getElementById('plaqueText');
+    const actionBtn = document.getElementById('actionBtn');
+    const audioBtn = document.getElementById('audioBtn');
+
+    /* ============================================================
+       GRAVITY-INVARIANT DUEL STATE
+       - activePlayer is ALWAYS physically in the UPPER bulb (draining)
+       - opponent is ALWAYS physically in the LOWER bulb (refilling)
+       - Sand ALWAYS flows strictly downward (upper bulb -> lower bulb)
+       ============================================================ */
+    let playerTimes = {
+      1: STARTING_SECONDS_PER_PLAYER,
+      2: STARTING_SECONDS_PER_PLAYER
+    };
+    let activePlayer = 1; // 1 = Joueur 1 on top initially, 2 = Joueur 2 on top
+    let state = 'idle'; // 'idle' | 'running' | 'rotating' | 'finished'
+    let lastFrameTime = 0;
+
+    /* ============================================================
+       1. ULTRA-SOFT WEB AUDIO API
+          - Zero starting clack, flip clack, or metallic click.
+          - Sand whisper: max gain 0.0055, bandpass 2200 Hz, Q 0.9.
+          - End crystal resonance: sine 528 Hz, max gain 0.006.
+       ============================================================ */
+    let audioEnabled = true;
+    let audioCtx = null;
+    let audioUnlocked = false;
+    let sandNoiseNode = null;
+    let sandNoiseGain = null;
+
+    function createPinkNoiseBuffer(aCtx, durationSec) {
+      const size = Math.max(1, Math.floor(aCtx.sampleRate * durationSec));
+      const buffer = aCtx.createBuffer(1, size, aCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < size; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function unlockAudio() {
+      if (!audioEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return null;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        if (!audioUnlocked) {
+          const silent = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = silent;
+          src.connect(audioCtx.destination);
+          src.start(0);
+          audioUnlocked = true;
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function ensureSandLoop() {
+      const aCtx = unlockAudio();
+      if (!aCtx || sandNoiseNode) return;
+      try {
+        const src = aCtx.createBufferSource();
+        src.buffer = createPinkNoiseBuffer(aCtx, 2.8);
+        src.loop = true;
+
+        const bp = aCtx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(2200, aCtx.currentTime);
+        bp.Q.setValueAtTime(0.9, aCtx.currentTime);
+
+        const gain = aCtx.createGain();
+        gain.gain.setValueAtTime(0.0001, aCtx.currentTime);
+
+        src.connect(bp);
+        bp.connect(gain);
+        gain.connect(aCtx.destination);
+        src.start(0);
+
+        sandNoiseNode = src;
+        sandNoiseGain = gain;
+      } catch (e) {}
+    }
+
+    function setSandSoundActive(active) {
+      if (!audioEnabled) active = false;
+      try {
+        if (active) ensureSandLoop();
+        if (!sandNoiseGain || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        sandNoiseGain.gain.cancelScheduledValues(now);
+        sandNoiseGain.gain.setValueAtTime(Math.max(0.0001, sandNoiseGain.gain.value), now);
+        sandNoiseGain.gain.linearRampToValueAtTime(active ? 0.0055 : 0.0001, now + 0.28);
+      } catch (e) {}
+    }
+
+    function playEndResonance() {
+      try {
+        const aCtx = unlockAudio();
+        if (!aCtx) return;
+        const now = aCtx.currentTime;
+
+        const osc = aCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, now);
+
+        const gain = aCtx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.006, now + 0.2);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.7);
+
+        osc.connect(gain);
+        gain.connect(aCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.8);
+      } catch (e) {}
+    }
+
+    function vibrate(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    document.addEventListener('pointerdown', unlockAudio, { passive: true });
+    document.addEventListener('touchstart', unlockAudio, { passive: true });
+
+    audioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioEnabled = !audioEnabled;
+      audioBtn.classList.toggle('muted', !audioEnabled);
+      setSandSoundActive(state === 'running');
+    });
+
+    /* ============================================================
+       2. ORNATE ESOTERIC BOUDOIR HOURGLASS RENDERER (260 x 360)
+          - Scalloped lotus-petal crown & base with ruby cabochons
+          - Two curved S-scroll lyre filigree arms
+          - Celestial waist collar with twin crescent moons & star
+          - Sparkling gold sand flowing STRICTLY downward
+       ============================================================ */
+    function setupCanvas() {
+      const rect = hourglassRotor.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      hgCanvas.width = Math.max(260, Math.round(rect.width * dpr));
+      hgCanvas.height = Math.max(360, Math.round(rect.height * dpr));
+    }
+
+    const STREAM_GRAINS = Array.from({ length: 34 }, () => ({
+      t: Math.random(),
+      dx: (Math.random() - 0.5) * 2.2,
+      r: 0.65 + Math.random() * 0.95,
+      a: 0.5 + Math.random() * 0.5
+    }));
+
+    const DUNE_SPECKS = Array.from({ length: 42 }, () => ({
+      u: (Math.random() - 0.5) * 0.86,
+      v: Math.random() * 0.88,
+      r: 0.55 + Math.random() * 0.75,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function makeAntiqueGoldGradient(x0, y0, x1, y1) {
+      const g = ctx.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, '#3b2912');
+      g.addColorStop(0.26, '#9e7b3c');
+      g.addColorStop(0.48, '#f2dca8');
+      g.addColorStop(0.72, '#b89149');
+      g.addColorStop(1, '#3b2912');
+      return g;
+    }
+
+    function drawRubyCabochon(x, y, r) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r + 1.3, 0, Math.PI * 2);
+      ctx.fillStyle = makeAntiqueGoldGradient(x - r, y - r, x + r, y + r);
+      ctx.fill();
+
+      const rg = ctx.createRadialGradient(x - r * 0.28, y - r * 0.28, r * 0.12, x, y, r);
+      rg.addColorStop(0, '#b51f33');
+      rg.addColorStop(0.62, '#7c0f1d');
+      rg.addColorStop(1, '#5c0a14');
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = rg;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(x - r * 0.3, y - r * 0.3, r * 0.28, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 224, 228, 0.72)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLyreArm(side) {
+      const cx = 130;
+      const goldGrad = makeAntiqueGoldGradient(cx + side * 42, 42, cx + side * 98, 318);
+
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.strokeStyle = goldGrad;
+      ctx.lineWidth = 4.6;
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 66, 46);
+      ctx.bezierCurveTo(cx + side * 102, 74, cx + side * 98, 146, cx + side * 52, 180);
+      ctx.bezierCurveTo(cx + side * 98, 214, cx + side * 102, 286, cx + side * 66, 314);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255, 244, 214, 0.52)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 65, 46);
+      ctx.bezierCurveTo(cx + side * 99, 74, cx + side * 95, 146, cx + side * 51, 180);
+      ctx.bezierCurveTo(cx + side * 95, 214, cx + side * 99, 286, cx + side * 65, 314);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(218, 182, 110, 0.52)';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(cx + side * 58, 52);
+      ctx.bezierCurveTo(cx + side * 86, 92, cx + side * 78, 148, cx + side * 34, 180);
+      ctx.bezierCurveTo(cx + side * 78, 212, cx + side * 86, 268, cx + side * 58, 308);
+      ctx.stroke();
+
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = goldGrad;
+      [{ y: 66, dir: 1 }, { y: 294, dir: -1 }].forEach(({ y, dir }) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + side * 78, y);
+        ctx.bezierCurveTo(cx + side * 92, y + dir * 10, cx + side * 86, y + dir * 24, cx + side * 74, y + dir * 20);
+        ctx.stroke();
+      });
+
+      drawRubyCabochon(cx + side * 87, 112, 2.3);
+      drawRubyCabochon(cx + side * 87, 248, 2.3);
+      ctx.restore();
+    }
+
+    function drawOrnateCap(y, isTop) {
+      const goldGrad = makeAntiqueGoldGradient(36, y, 224, y);
+      const dir = isTop ? 1 : -1;
+      const baseLineY = isTop ? y + 26 : y + 4;
+
+      ctx.save();
+      ctx.fillStyle = goldGrad;
+      ctx.beginPath();
+      if (isTop) {
+        ctx.moveTo(42, baseLineY);
+        ctx.quadraticCurveTo(54, y + 6, 72, y + 14);
+        ctx.quadraticCurveTo(88, y + 2, 106, y + 12);
+        ctx.quadraticCurveTo(130, y - 6, 154, y + 12);
+        ctx.quadraticCurveTo(172, y + 2, 188, y + 14);
+        ctx.quadraticCurveTo(206, y + 6, 218, baseLineY);
+        ctx.closePath();
+      } else {
+        ctx.moveTo(42, baseLineY);
+        ctx.quadraticCurveTo(54, y + 24, 72, y + 16);
+        ctx.quadraticCurveTo(88, y + 28, 106, y + 18);
+        ctx.quadraticCurveTo(130, y + 36, 154, y + 18);
+        ctx.quadraticCurveTo(172, y + 28, 188, y + 16);
+        ctx.quadraticCurveTo(206, y + 24, 218, baseLineY);
+        ctx.closePath();
+      }
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 244, 214, 0.36)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+
+      ctx.fillStyle = goldGrad;
+      ctx.beginPath();
+      ctx.roundRect(38, isTop ? baseLineY - 2 : baseLineY - 6, 184, 8, 4);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(59, 41, 18, 0.72)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+
+      ctx.fillStyle = makeAntiqueGoldGradient(56, 0, 204, 0);
+      ctx.beginPath();
+      ctx.roundRect(58, isTop ? baseLineY + 6 : baseLineY - 12, 144, 6, 3);
+      ctx.fill();
+
+      const rubyY = isTop ? y + 16 : y + 14;
+      drawRubyCabochon(130, rubyY, 3.6);
+      drawRubyCabochon(82, rubyY + dir * 2, 2.2);
+      drawRubyCabochon(178, rubyY + dir * 2, 2.2);
+
+      ctx.strokeStyle = 'rgba(255, 246, 220, 0.48)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(48, isTop ? baseLineY + 1 : baseLineY - 1);
+      ctx.lineTo(212, isTop ? baseLineY + 1 : baseLineY - 1);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawCelestialWaistCollar() {
+      const cx = 130;
+      const cy = 180;
+      ctx.save();
+
+      ctx.fillStyle = makeAntiqueGoldGradient(104, cy, 156, cy);
+      ctx.beginPath();
+      ctx.roundRect(106, cy - 4.5, 48, 9, 4.5);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 244, 214, 0.55)';
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+
+      [-1, 1].forEach(side => {
+        const mx = cx + side * 26;
+        ctx.save();
+        ctx.translate(mx, cy);
+        ctx.fillStyle = '#f2dca8';
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#18060a';
+        ctx.beginPath();
+        ctx.arc(side * 2.6, 0, 5.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      ctx.fillStyle = '#fff6dc';
+      ctx.shadowColor = 'rgba(255, 244, 214, 0.9)';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 7.5);
+      ctx.lineTo(cx + 1.8, cy - 1.8);
+      ctx.lineTo(cx + 7.5, cy);
+      ctx.lineTo(cx + 1.8, cy + 1.8);
+      ctx.lineTo(cx, cy + 7.5);
+      ctx.lineTo(cx - 1.8, cy + 1.8);
+      ctx.lineTo(cx - 7.5, cy);
+      ctx.lineTo(cx - 1.8, cy - 1.8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function upperBulbPath(c) {
+      c.beginPath();
+      c.moveTo(86, 46);
+      c.lineTo(174, 46);
+      c.bezierCurveTo(194, 96, 174, 150, 132.4, 178);
+      c.lineTo(127.6, 178);
+      c.bezierCurveTo(86, 150, 66, 96, 86, 46);
+      c.closePath();
+    }
+
+    function lowerBulbPath(c) {
+      c.beginPath();
+      c.moveTo(127.6, 182);
+      c.lineTo(132.4, 182);
+      c.bezierCurveTo(174, 210, 194, 264, 174, 314);
+      c.lineTo(86, 314);
+      c.bezierCurveTo(66, 264, 86, 210, 127.6, 182);
+      c.closePath();
+    }
+
+    function drawGlassInterior() {
+      const glassGrad = ctx.createRadialGradient(112, 110, 10, 130, 180, 140);
+      glassGrad.addColorStop(0, 'rgba(255, 248, 228, 0.08)');
+      glassGrad.addColorStop(0.55, 'rgba(18, 6, 10, 0.36)');
+      glassGrad.addColorStop(1, 'rgba(4, 2, 3, 0.68)');
+
+      ctx.save();
+      upperBulbPath(ctx);
+      ctx.fillStyle = glassGrad;
+      ctx.fill();
+      lowerBulbPath(ctx);
+      ctx.fillStyle = glassGrad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSand(dt, now) {
+      const opponent = activePlayer === 1 ? 2 : 1;
+      const upperRatio = Math.max(0, Math.min(1, playerTimes[activePlayer] / TOTAL_POOL));
+      const lowerRatio = Math.max(0, Math.min(1, playerTimes[opponent] / TOTAL_POOL));
+      const isFlowing = state === 'running';
+
+      const sandGrad = ctx.createLinearGradient(74, 0, 186, 0);
+      sandGrad.addColorStop(0, '#785418');
+      sandGrad.addColorStop(0.28, '#d9b360');
+      sandGrad.addColorStop(0.52, '#fff4cf');
+      sandGrad.addColorStop(0.76, '#c49639');
+      sandGrad.addColorStop(1, '#5e3f0f');
+
+      // --- UPPER BULB SAND (Always activePlayer, draining downward) ---
+      if (upperRatio > 0.002) {
+        ctx.save();
+        upperBulbPath(ctx);
+        ctx.clip();
+
+        const topY = 177 - Math.pow(upperRatio, 0.72) * 118;
+        const funnelDip = isFlowing ? Math.min(14, 4 + (1 - upperRatio) * 10) : 2.5;
+
+        ctx.beginPath();
+        ctx.moveTo(64, topY);
+        ctx.quadraticCurveTo(130, topY + funnelDip, 196, topY);
+        ctx.lineTo(196, 184);
+        ctx.lineTo(64, 184);
+        ctx.closePath();
+        ctx.fillStyle = sandGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(74, topY);
+        ctx.quadraticCurveTo(130, topY + funnelDip, 186, topY);
+        ctx.strokeStyle = 'rgba(255, 248, 224, 0.62)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        const span = 177 - topY;
+        DUNE_SPECKS.forEach(sp => {
+          const sy = topY + funnelDip * 0.4 + sp.v * span;
+          if (sy < 174) {
+            const halfW = 54 * Math.min(1, (177 - sy) / 76);
+            const sx = 130 + sp.u * halfW * 1.4;
+            const twinkle = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.004 + sp.phase));
+            ctx.beginPath();
+            ctx.arc(sx, sy, sp.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 246, 220, ${twinkle.toFixed(2)})`;
+            ctx.fill();
+          }
+        });
+        ctx.restore();
+      }
+
+      // --- LOWER BULB SAND (Always resting opponent, refilling) ---
+      if (lowerRatio > 0.002) {
+        ctx.save();
+        lowerBulbPath(ctx);
+        ctx.clip();
+
+        const moundHeight = Math.pow(lowerRatio, 0.74) * 118;
+        const peakY = 314 - moundHeight;
+        const shoulderY = Math.min(314, peakY + 20 * (1 - lowerRatio * 0.3));
+
+        ctx.beginPath();
+        ctx.moveTo(64, shoulderY);
+        ctx.quadraticCurveTo(106, peakY + 7, 130, peakY);
+        ctx.quadraticCurveTo(154, peakY + 7, 196, shoulderY);
+        ctx.lineTo(196, 322);
+        ctx.lineTo(64, 322);
+        ctx.closePath();
+        ctx.fillStyle = sandGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(86, shoulderY - 1);
+        ctx.quadraticCurveTo(114, peakY + 4, 130, peakY);
+        ctx.strokeStyle = 'rgba(255, 248, 224, 0.48)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        DUNE_SPECKS.forEach(sp => {
+          const sy = peakY + 3 + sp.v * Math.max(4, 312 - peakY);
+          const halfW = 54 * Math.min(1, (sy - peakY + 12) / 52);
+          const sx = 130 + sp.u * halfW * 1.4;
+          const twinkle = 0.2 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.0035 + sp.phase));
+          ctx.beginPath();
+          ctx.arc(sx, sy, sp.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 246, 220, ${twinkle.toFixed(2)})`;
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // --- STRICTLY DOWNWARD FALLING STREAM (Waist -> Lower Mound) ---
+      if (isFlowing) {
+        const bottomPeakY = 314 - Math.pow(lowerRatio, 0.74) * 118;
+        const streamLen = Math.max(0, bottomPeakY - 178);
+
+        const streamGrad = ctx.createLinearGradient(0, 178, 0, bottomPeakY);
+        streamGrad.addColorStop(0, '#fff6dc');
+        streamGrad.addColorStop(0.5, '#e8cfa0');
+        streamGrad.addColorStop(1, 'rgba(201, 162, 75, 0.75)');
+
+        ctx.fillStyle = streamGrad;
+        ctx.fillRect(129.1, 178, 1.8, streamLen);
+
+        const speed = dt * 2.4;
+        STREAM_GRAINS.forEach(g => {
+          g.t = (g.t + speed) % 1;
+          const gy = 178 + g.t * Math.max(8, streamLen);
+          const gx = 130 + g.dx * (0.3 + g.t * 0.9);
+          ctx.beginPath();
+          ctx.arc(gx, gy, g.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 246, 220, ${g.a.toFixed(2)})`;
+          ctx.fill();
+        });
+      }
+    }
+
+    function drawGlassExteriorAndReflections() {
+      ctx.save();
+      upperBulbPath(ctx);
+      ctx.strokeStyle = 'rgba(232, 207, 160, 0.42)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      lowerBulbPath(ctx);
+      ctx.strokeStyle = 'rgba(232, 207, 160, 0.42)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      const glintL = ctx.createLinearGradient(78, 52, 118, 165);
+      glintL.addColorStop(0, 'rgba(255, 250, 235, 0.62)');
+      glintL.addColorStop(0.45, 'rgba(255, 242, 210, 0.2)');
+      glintL.addColorStop(1, 'rgba(255, 242, 210, 0)');
+
+      ctx.strokeStyle = glintL;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(85, 58);
+      ctx.bezierCurveTo(85, 108, 101, 140, 120, 164);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(85, 302);
+      ctx.bezierCurveTo(85, 252, 101, 220, 120, 196);
+      ctx.stroke();
+
+      const glintR = ctx.createLinearGradient(178, 60, 146, 160);
+      glintR.addColorStop(0, 'rgba(232, 207, 160, 0.34)');
+      glintR.addColorStop(1, 'rgba(232, 207, 160, 0)');
+
+      ctx.strokeStyle = glintR;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(175, 62);
+      ctx.bezierCurveTo(174, 104, 162, 134, 144, 158);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(175, 298);
+      ctx.bezierCurveTo(174, 256, 162, 226, 144, 202);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function renderHourglass(dt, now) {
+      const w = hgCanvas.width;
+      const h = hgCanvas.height;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.scale(w / 260, h / 360);
+
+      drawGlassInterior();
+      drawSand(dt, now);
+      drawGlassExteriorAndReflections();
+      drawLyreArm(-1);
+      drawLyreArm(1);
+      drawCelestialWaistCollar();
+      drawOrnateCap(16, true);
+      drawOrnateCap(314, false);
+    }
+
+    /* ============================================================
+       3. DUEL TURN FLOW & TRUE 180-DEGREE ROTATION
+       ============================================================ */
+    function getPlayerName(p) {
+      return p === 1 ? PLAYER_1_NAME : PLAYER_2_NAME;
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateReadouts() {
+      const opponent = activePlayer === 1 ? 2 : 1;
+      upperReadout.textContent = `${getPlayerName(activePlayer)} · ${formatTime(playerTimes[activePlayer])}`;
+      lowerReadout.textContent = `${getPlayerName(opponent)} · ${formatTime(playerTimes[opponent])}`;
+
+      upperReadout.classList.toggle('active-draining', state === 'running');
+      lowerReadout.classList.remove('active-draining');
+    }
+
+    function resetDuel() {
+      playerTimes = {
+        1: STARTING_SECONDS_PER_PLAYER,
+        2: STARTING_SECONDS_PER_PLAYER
+      };
+      activePlayer = 1;
+      state = 'idle';
+      setSandSoundActive(false);
+      hourglassRotor.classList.remove('spinning');
+      resultPlaque.classList.remove('revealed');
+      hourglassHalo.classList.remove('lit');
+      actionBtn.textContent = 'Commencer';
+      actionBtn.disabled = false;
+      updateReadouts();
+    }
+
+    function startDuel() {
+      unlockAudio();
+      state = 'running';
+      activePlayer = 1;
+      lastFrameTime = performance.now();
+      resultPlaque.classList.remove('revealed');
+      hourglassHalo.classList.remove('lit');
+      setSandSoundActive(true);
+      vibrate(8);
+      actionBtn.textContent = `Passer à ${PLAYER_2_NAME}`;
+      updateReadouts();
+    }
+
+    function switchTurn() {
+      if (state !== 'running') return;
+      unlockAudio();
+      state = 'rotating';
+      actionBtn.disabled = true;
+      setSandSoundActive(false);
+      vibrate(8);
+
+      // Rotate physically 180 degrees over ~0.65s
+      hourglassRotor.classList.add('spinning');
+
+      setTimeout(() => {
+        // Swap players so the new active player is physically in the UPPER bulb
+        activePlayer = activePlayer === 1 ? 2 : 1;
+
+        // Seamlessly snap back to 0deg without transition so the rendered bulbs match the spin end
+        hourglassRotor.classList.remove('spinning');
+        void hourglassRotor.offsetWidth;
+
+        state = 'running';
+        lastFrameTime = performance.now();
+        actionBtn.disabled = false;
+        const nextOpponent = activePlayer === 1 ? 2 : 1;
+        actionBtn.textContent = `Passer à ${getPlayerName(nextOpponent)}`;
+        updateReadouts();
+        setSandSoundActive(true);
+      }, FLIP_DURATION_MS);
+    }
+
+    function handlePrimaryAction() {
+      if (state === 'idle') {
+        startDuel();
+      } else if (state === 'running') {
+        switchTurn();
+      } else if (state === 'finished') {
+        resetDuel();
+      }
+    }
+
+    actionBtn.addEventListener('click', handlePrimaryAction);
+    hourglassTrigger.addEventListener('click', handlePrimaryAction);
+
+    function mainLoop(now) {
+      const dt = lastFrameTime ? Math.min(0.1, (now - lastFrameTime) / 1000) : 0.016;
+      lastFrameTime = now;
+
+      if (state === 'running') {
+        const opponent = activePlayer === 1 ? 2 : 1;
+        playerTimes[activePlayer] -= dt;
+        playerTimes[opponent] += dt;
+
+        if (playerTimes[activePlayer] <= 0) {
+          playerTimes[activePlayer] = 0;
+          playerTimes[opponent] = TOTAL_POOL;
+          state = 'finished';
+          setSandSoundActive(false);
+          playEndResonance();
+          vibrate([18, 42, 18]);
+
+          plaqueText.textContent = `${getPlayerName(opponent).toUpperCase()} GAGNE`;
+          resultPlaque.classList.add('revealed');
+          hourglassHalo.classList.add('lit');
+          actionBtn.textContent = 'Nouvelle manche';
+        }
+
+        updateReadouts();
+      }
+
+      renderHourglass(dt, now);
+      requestAnimationFrame(mainLoop);
+    }
+
+    /* ============================================================
+       4. FLOATING GOLD DUST CANVAS (z-index: 0, pointer-events: none)
+       ============================================================ */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      if (!canvas) return;
+      const dCtx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        setupCanvas();
+      });
+
+      const motes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.7 + Math.random() * 1.8,
+        vy: -(0.12 + Math.random() * 0.25),
+        vx: (Math.random() - 0.5) * 0.14,
+        alpha: 0.18 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function animate(time) {
+        dCtx.clearRect(0, 0, width, height);
+        motes.forEach(m => {
+          m.y += m.vy;
+          m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
+          if (m.y < -10) {
+            m.y = height + 10;
+            m.x = Math.random() * width;
+          }
+          const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
+          dCtx.beginPath();
+          dCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          dCtx.fillStyle = `rgba(232, 207, 160, ${glow.toFixed(3)})`;
+          dCtx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function boot() {
+      setupCanvas();
+      updateReadouts();
+      initDustCanvas();
+      lastFrameTime = performance.now();
+      requestAnimationFrame(mainLoop);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  </script>
+</body>
+</html>

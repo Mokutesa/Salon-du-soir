@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>I · The Magician — Le Salon Privé</title>
+  <style>
+    :root {
+      --bg-void: #050203;
+      --bg-salon: #120408;
+      --velvet-deep: #1a0309;
+      --velvet-crimson: #540f21;
+      --velvet-glow: #7a142e;
+      --gold-ivory: #fff3cf;
+      --gold-bright: #f0d799;
+      --gold-champagne: #c9a24b;
+      --gold-dark: #7a5c1d;
+      --gold-shadow: #2b1d07;
+      --blush: #d9a0a9;
+      --font-serif: "Didot", "Bodoni MT", "Cinzel", Georgia, "Times New Roman", serif;
+      --die-size: 98px;
+      --die-half: 49px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       1. VENETIAN CHIAROSCURO ATMOSPHERE (Eyes Wide Shut)
+       ============================================================ */
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 22px 14px 36px;
+      background:
+        radial-gradient(ellipse 76% 48% at 50% 22%, rgba(168, 92, 36, 0.14) 0%, rgba(84, 15, 33, 0.28) 42%, transparent 74%),
+        radial-gradient(ellipse 100% 58% at 50% 100%, #030102 18%, rgba(18, 4, 8, 0.95) 74%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 52%, var(--bg-void) 100%);
+    }
+
+    /* Deep crimson velvet drapery in shadows */
+    .drapery {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 24vw;
+      max-width: 140px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.76;
+    }
+    .drapery.left {
+      left: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(5, 1, 2, 0.96) 0%,
+        rgba(64, 11, 24, 0.56) 18%,
+        rgba(92, 17, 36, 0.26) 28%,
+        rgba(16, 3, 6, 0.92) 48%
+      );
+      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    }
+    .drapery.right {
+      right: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(16, 3, 6, 0.92) 0%,
+        rgba(92, 17, 36, 0.26) 20%,
+        rgba(64, 11, 24, 0.56) 30%,
+        rgba(5, 1, 2, 0.96) 48%
+      );
+      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    }
+
+    /* Flickering warm candlelight glow */
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 34%, rgba(240, 180, 96, 0.095) 0%, transparent 34%),
+        radial-gradient(circle at 82% 30%, rgba(240, 175, 90, 0.08) 0%, transparent 32%);
+      animation: candleFlicker 5.4s infinite ease-in-out alternate;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.72; }
+      32%  { opacity: 0.98; }
+      58%  { opacity: 0.66; }
+      84%  { opacity: 0.95; }
+      100% { opacity: 0.76; }
+    }
+
+    /* Floating subtle gold dust particles */
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Minimal mute icon */
+    .audio-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      background: rgba(12, 3, 6, 0.8);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+    .audio-btn.muted {
+      opacity: 0.36;
+      border-color: rgba(217, 160, 169, 0.25);
+      color: var(--blush);
+    }
+
+    /* ============================================================
+       2. STRICT MINIMALIST HEADER (I / THE MAGICIAN)
+       ============================================================ */
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .arcana-num {
+      display: block;
+      font-size: 0.88rem;
+      letter-spacing: 0.46em;
+      color: var(--gold-champagne);
+      margin-bottom: 6px;
+      padding-left: 0.46em;
+      opacity: 0.9;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-bright) 48%, var(--gold-champagne) 84%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.94));
+      padding-left: 0.26em;
+    }
+
+    /* ============================================================
+       3. OCTAGONAL OBSIDIAN & BRASS DICE TRAY (CRIMSON VELVET)
+       ============================================================ */
+    .tray-wrapper {
+      position: relative;
+      width: min(348px, 92vw);
+      height: min(304px, 80vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      touch-action: manipulation;
+    }
+
+    /* Outer drop shadow grounding the tray on the marble table */
+    .tray-wrapper::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      left: 8%;
+      right: 8%;
+      height: 36px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 58%, transparent 80%);
+      filter: blur(8px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Brushed-brass beveled octagonal outer rim */
+    .tray-brass-rim {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(16% 0%, 84% 0%, 100% 20%, 100% 80%, 84% 100%, 16% 100%, 0% 80%, 0% 20%);
+      background: linear-gradient(
+        155deg,
+        var(--gold-ivory) 0%,
+        var(--gold-bright) 18%,
+        var(--gold-champagne) 48%,
+        var(--gold-dark) 82%,
+        var(--gold-shadow) 100%
+      );
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Obsidian-lacquered frame */
+    .tray-obsidian-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(16% 0%, 84% 0%, 100% 20%, 100% 80%, 84% 100%, 16% 100%, 0% 80%, 0% 20%);
+      background: linear-gradient(160deg, #1b070d 0%, #080305 48%, #14050a 100%);
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Corner brass rivets */
+    .tray-rivet {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--gold-ivory), var(--gold-champagne), var(--gold-shadow));
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .tray-rivet.tl { top: 8px; left: 19%; }
+    .tray-rivet.tr { top: 8px; right: 19%; }
+    .tray-rivet.bl { bottom: 8px; left: 19%; }
+    .tray-rivet.br { bottom: 8px; right: 19%; }
+
+    /* Inner gold inlay bevel */
+    .tray-inner-bevel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(15% 0%, 85% 0%, 100% 19%, 100% 81%, 85% 100%, 15% 100%, 0% 81%, 0% 19%);
+      background: linear-gradient(180deg, var(--gold-dark), var(--gold-champagne), var(--gold-dark));
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Plush crimson velvet lining */
+    .tray-velvet {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(15% 0%, 85% 0%, 100% 19%, 100% 81%, 85% 100%, 15% 100%, 0% 81%, 0% 19%);
+      background:
+        radial-gradient(rgba(255, 210, 220, 0.045) 1px, transparent 1px),
+        radial-gradient(ellipse 68% 60% at 50% 42%, var(--velvet-glow) 0%, var(--velvet-crimson) 48%, var(--velvet-deep) 92%);
+      background-size: 4px 4px, 100% 100%;
+      box-shadow:
+        inset 0 18px 34px rgba(0, 0, 0, 0.88),
+        inset 0 -14px 28px rgba(0, 0, 0, 0.82),
+        inset 14px 0 24px rgba(0, 0, 0, 0.72),
+        inset -14px 0 24px rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(22px, 7vw, 38px);
+      overflow: visible;
+    }
+
+    /* ============================================================
+       4. TWO HEAVY 3D OBSIDIAN-LACQUERED IVORY DICE
+       ============================================================ */
+    .die-anchor {
+      position: relative;
+      width: var(--die-size);
+      height: var(--die-size);
+      perspective: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .die-shadow {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 92%;
+      height: 22px;
+      transform: translateX(-50%) scale(1);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.52) 54%, transparent 78%);
+      filter: blur(4px);
+      pointer-events: none;
+      transition: transform 0.34s ease, opacity 0.34s ease, filter 0.34s ease;
+      z-index: 1;
+    }
+
+    .die-anchor.lifted .die-shadow {
+      transform: translateX(-50%) translateY(15px) scale(1.28);
+      opacity: 0.4;
+      filter: blur(9px);
+    }
+
+    .die-lift {
+      position: relative;
+      width: var(--die-size);
+      height: var(--die-size);
+      transform-style: preserve-3d;
+      transform: translateY(0px) scale(1);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+    }
+
+    .die-anchor.lifted .die-lift {
+      transform: translateY(-28px) scale(1.16);
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cube {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(-14deg) rotateY(18deg);
+    }
+
+    .face {
+      position: absolute;
+      width: var(--die-size);
+      height: var(--die-size);
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(255, 240, 200, 0.16) 0%, transparent 36%, rgba(0, 0, 0, 0.38) 100%),
+        radial-gradient(circle at 30% 26%, #260a13 0%, #0d0407 68%, #050203 100%);
+      border: 1.5px solid var(--gold-champagne);
+      outline: 1px solid rgba(240, 215, 153, 0.34);
+      outline-offset: -6px;
+      box-shadow:
+        inset 0 0 18px rgba(201, 162, 75, 0.16),
+        inset 0 1px 2px rgba(255, 248, 224, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.76rem, 3vw, 0.9rem);
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      color: var(--gold-ivory);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      backface-visibility: hidden;
+    }
+
+    .f-front  { transform: rotateY(0deg) translateZ(var(--die-half)); }
+    .f-back   { transform: rotateY(180deg) translateZ(var(--die-half)); }
+    .f-right  { transform: rotateY(90deg) translateZ(var(--die-half)); }
+    .f-left   { transform: rotateY(-90deg) translateZ(var(--die-half)); }
+    .f-top    { transform: rotateX(90deg) translateZ(var(--die-half)); }
+    .f-bottom { transform: rotateX(-90deg) translateZ(var(--die-half)); }
+
+    /* ============================================================
+       5. BLACK MARBLE TABLE VEINED WITH GOLD
+       ============================================================ */
+    .marble-table {
+      position: relative;
+      width: 118vw;
+      max-width: 560px;
+      height: 118px;
+      margin-top: -36px;
+      z-index: 4;
+      background:
+        radial-gradient(ellipse 46% 36% at 50% 10%, rgba(201, 162, 75, 0.22) 0%, rgba(84, 15, 33, 0.16) 44%, transparent 78%),
+        linear-gradient(118deg, transparent 22%, rgba(201, 162, 75, 0.16) 22.4%, transparent 23.2%),
+        linear-gradient(64deg, transparent 58%, rgba(240, 215, 153, 0.12) 58.3%, transparent 59%),
+        linear-gradient(142deg, transparent 44%, rgba(201, 162, 75, 0.09) 44.3%, transparent 45%),
+        linear-gradient(180deg, #0c090a 0%, #060405 58%, #030202 100%);
+      border-top: 1px solid rgba(201, 162, 75, 0.34);
+      transform: perspective(360px) rotateX(48deg);
+      transform-origin: top center;
+      box-shadow: inset 0 24px 40px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       6. ENGRAVED OBSIDIAN-AND-BRASS PLAQUE & MINIMAL BUTTON
+       ============================================================ */
+    .controls {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 348px;
+      margin-top: -46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .result-plaque {
+      width: 100%;
+      min-height: 60px;
+      padding: 15px 18px;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 240, 200, 0.025) 0px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #16090c 0%, #090305 100%);
+      border: 1.5px solid var(--gold-champagne);
+      outline: 1px solid rgba(201, 162, 75, 0.28);
+      outline-offset: -4px;
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.94),
+        inset 0 0 18px rgba(201, 162, 75, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(0.92rem, 3.5vw, 1.08rem);
+      letter-spacing: 0.08em;
+      line-height: 1.28;
+      color: var(--gold-ivory);
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .result-plaque.revealed {
+      border-color: var(--gold-bright);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.96),
+        0 0 26px rgba(201, 162, 75, 0.28),
+        inset 0 0 20px rgba(240, 215, 153, 0.14);
+      animation: revealGold 0.85s ease;
+    }
+
+    @keyframes revealGold {
+      0%   { opacity: 0.35; transform: translateY(3px); }
+      55%  { opacity: 1; text-shadow: 0 0 18px rgba(240, 215, 153, 0.85); transform: translateY(0); }
+      100% { opacity: 1; text-shadow: 0 0 6px rgba(240, 215, 153, 0.25); }
+    }
+
+    .btn-roll {
+      padding: 13px 46px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(240, 215, 153, 0.16), rgba(84, 15, 33, 0.42));
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      font-size: 0.86rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.78), inset 0 0 14px rgba(201, 162, 75, 0.12);
+      transition: transform 0.14s ease, border-color 0.2s ease, opacity 0.2s ease;
+      touch-action: manipulation;
+    }
+    .btn-roll:active { transform: scale(0.95); border-color: var(--gold-ivory); }
+    .btn-roll:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <!-- Atmosphere -->
+  <div class="drapery left"></div>
+  <div class="drapery right"></div>
+  <div class="candle-glow"></div>
+  <canvas id="dustCanvas"></canvas>
+
+  <!-- Minimal Mute Icon -->
+  <button class="audio-btn" id="audioBtn" type="button" aria-label="Audio">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+  </button>
+
+  <main class="scene">
+    <header>
+      <span class="arcana-num">I</span>
+      <h1>The Magician</h1>
+    </header>
+
+    <!-- Octagonal Obsidian & Brass Dice Tray -->
+    <div class="tray-wrapper" id="trayTrigger">
+      <div class="tray-brass-rim">
+        <div class="tray-obsidian-frame">
+          <span class="tray-rivet tl"></span>
+          <span class="tray-rivet tr"></span>
+          <span class="tray-rivet bl"></span>
+          <span class="tray-rivet br"></span>
+          <div class="tray-inner-bevel">
+            <div class="tray-velvet">
+              <div class="die-anchor" id="anchor1">
+                <div class="die-shadow"></div>
+                <div class="die-lift"><div class="cube" id="cube1"></div></div>
+              </div>
+              <div class="die-anchor" id="anchor2">
+                <div class="die-shadow"></div>
+                <div class="die-lift"><div class="cube" id="cube2"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Black Marble Table Veined with Gold -->
+    <div class="marble-table"></div>
+
+    <!-- Engraved Plaque & Minimal Roll Button -->
+    <div class="controls">
+      <div class="result-plaque" id="resultPlaque">✦ · ✦</div>
+      <button class="btn-roll" id="rollBtn" type="button">Lancer</button>
+    </div>
+  </main>
+
+  <script>
+    const DIE_1 = ['Embrasser', 'Mordiller', 'Caresser', 'Effleurer', 'Lécher', 'Masser'];
+    const DIE_2_POOL = ['Cou', 'Nuque', 'Lèvres', 'Oreille', 'Épaules', 'Ventre', 'Dos', 'Hanches', 'Cuisses', 'Poitrine'];
+
+    const FACE_ROTATIONS = [
+      { rx: 0,   ry: 0 },    // front
+      { rx: 0,   ry: 180 },  // back
+      { rx: 0,   ry: -90 },  // right
+      { rx: 0,   ry: 90 },   // left
+      { rx: -90, ry: 0 },    // top
+      { rx: 90,  ry: 0 }     // bottom
+    ];
+    const FACE_CLASSES = ['f-front', 'f-back', 'f-right', 'f-left', 'f-top', 'f-bottom'];
+
+    let isRolling = false;
+    const state = [
+      { rx: -14, ry: 18 },
+      { rx: -14, ry: -16 }
+    ];
+
+    // Current 6 visible labels on die 2
+    let currentDie2Faces = DIE_2_POOL.slice(0, 6);
+
+    function buildDie(cubeId, labels) {
+      const cube = document.getElementById(cubeId);
+      if (!cube) return;
+      cube.innerHTML = '';
+      labels.slice(0, 6).forEach((text, i) => {
+        const face = document.createElement('div');
+        face.className = `face ${FACE_CLASSES[i]}`;
+        face.textContent = text;
+        cube.appendChild(face);
+      });
+    }
+
+    /* ============================================================
+       CUSTOM WEB AUDIO API: HEAVY IVORY DICE ON VELVET & WOOD TRAY
+       No plastic beeps, no artificial sine drops.
+       ============================================================ */
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return null;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function createNoiseBuffer(ctx, durationSec) {
+      const size = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
+      const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < size; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    /* Layered mineral clack (1800-2400Hz bandpass) simulating ivory hitting ivory */
+    function playIvoryClack(delaySec = 0, intensity = 1) {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime + delaySec;
+
+        const src = ctx.createBufferSource();
+        src.buffer = createNoiseBuffer(ctx, 0.04);
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1850 + Math.random() * 520, t);
+        bp.Q.setValueAtTime(6.5, t);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.28 * intensity, t + 0.002);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.028);
+
+        src.connect(bp);
+        bp.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(t);
+        src.stop(t + 0.036);
+      } catch (e) {}
+    }
+
+    /* Low damped velvet thud (150Hz dropping to 55Hz) + hollow wood tray resonance */
+    function playVelvetThud(delaySec = 0, intensity = 1) {
+      try {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime + delaySec;
+
+        // 1. Damped mass hitting velvet felt (filtered low noise + soft body)
+        const noise = ctx.createBufferSource();
+        noise.buffer = createNoiseBuffer(ctx, 0.16);
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(150, t);
+        lp.frequency.exponentialRampToValueAtTime(55, t + 0.11);
+        lp.Q.setValueAtTime(1.8, t);
+
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.0001, t);
+        nGain.gain.linearRampToValueAtTime(0.45 * intensity, t + 0.006);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+
+        noise.connect(lp);
+        lp.connect(nGain);
+        nGain.connect(ctx.destination);
+        noise.start(t);
+        noise.stop(t + 0.16);
+
+        // 2. Subtle hollow wood tray resonance
+        const wood = ctx.createBufferSource();
+        wood.buffer = createNoiseBuffer(ctx, 0.22);
+        const wbp = ctx.createBiquadFilter();
+        wbp.type = 'bandpass';
+        wbp.frequency.setValueAtTime(240 + Math.random() * 40, t);
+        wbp.Q.setValueAtTime(3.8, t);
+
+        const wGain = ctx.createGain();
+        wGain.gain.setValueAtTime(0.0001, t);
+        wGain.gain.linearRampToValueAtTime(0.14 * intensity, t + 0.008);
+        wGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+
+        wood.connect(wbp);
+        wbp.connect(wGain);
+        wGain.connect(ctx.destination);
+        wood.start(t);
+        wood.stop(t + 0.21);
+      } catch (e) {}
+    }
+
+    function vibrate(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    document.getElementById('audioBtn').addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      document.getElementById('audioBtn').classList.toggle('muted', !audioEnabled);
+    });
+
+    function buildDare(verb, zone) {
+      return `${verb} · ${zone.toLowerCase()}`;
+    }
+
+    function rollDice() {
+      if (isRolling) return;
+      isRolling = true;
+
+      const btn = document.getElementById('rollBtn');
+      const plaque = document.getElementById('resultPlaque');
+      const anchor1 = document.getElementById('anchor1');
+      const anchor2 = document.getElementById('anchor2');
+      const cube1 = document.getElementById('cube1');
+      const cube2 = document.getElementById('cube2');
+
+      if (btn) btn.disabled = true;
+      if (plaque) {
+        plaque.classList.remove('revealed');
+        plaque.textContent = '·  ·  ·';
+      }
+
+      // Always pick a valid face index (0..5) for both cubes
+      const idx1 = Math.floor(Math.random() * 6);
+      const idx2 = Math.floor(Math.random() * 6);
+
+      // Randomly select a body part from the full extended pool and place it on the winning face of die 2
+      const chosenZone = DIE_2_POOL[Math.floor(Math.random() * DIE_2_POOL.length)];
+      currentDie2Faces = DIE_2_POOL.slice(0, 6);
+      currentDie2Faces[idx2] = chosenZone;
+      const cube2Faces = cube2 ? cube2.querySelectorAll('.face') : [];
+      if (cube2Faces.length === 6) {
+        cube2Faces[idx2].textContent = chosenZone;
+      }
+
+      // Staggered ivory clack sequence as dice leave the hand
+      playIvoryClack(0.0, 0.95);
+      playIvoryClack(0.08, 0.72);
+      playIvoryClack(0.19, 0.58);
+      playIvoryClack(0.36, 0.45);
+
+      const spinDie = (index, cube, anchor, targetIdx, duration, delay) => {
+        if (!cube || !anchor) return;
+        const target = FACE_ROTATIONS[targetIdx];
+        const turnsX = 360 * (3 + Math.floor(Math.random() * 2));
+        const turnsY = 360 * (3 + Math.floor(Math.random() * 2));
+        const nextRx = Math.round(state[index].rx / 360) * 360 + turnsX + target.rx;
+        const nextRy = Math.round(state[index].ry / 360) * 360 + turnsY + target.ry;
+        const nextRz = (Math.random() - 0.5) * 9;
+
+        state[index] = { rx: nextRx, ry: nextRy };
+
+        setTimeout(() => {
+          anchor.classList.add('lifted');
+          cube.style.transition = `transform ${duration}ms cubic-bezier(0.14, 0.88, 0.22, 1.04)`;
+          cube.style.transform = `rotateX(${nextRx}deg) rotateY(${nextRy}deg) rotateZ(${nextRz}deg)`;
+
+          // Primary heavy landing on crimson velvet
+          setTimeout(() => {
+            anchor.classList.remove('lifted');
+            playVelvetThud(0, 1.0);
+            playIvoryClack(0.02, 0.68);
+            vibrate(28);
+          }, Math.round(duration * 0.52));
+
+          // Mid-tumble ivory knock & wood tray resonance
+          setTimeout(() => {
+            playVelvetThud(0, 0.62);
+            playIvoryClack(0.03, 0.48);
+            vibrate(18);
+          }, Math.round(duration * 0.70));
+
+          // Soft secondary bounce
+          setTimeout(() => {
+            playVelvetThud(0, 0.36);
+            playIvoryClack(0.02, 0.28);
+            vibrate(10);
+          }, Math.round(duration * 0.85));
+
+          // Final resting settle
+          setTimeout(() => {
+            playVelvetThud(0, 0.18);
+          }, Math.round(duration * 0.96));
+        }, delay);
+      };
+
+      // Die 1 settles around ~2.1s, Die 2 settles around ~2.4s
+      spinDie(0, cube1, anchor1, idx1, 2100, 0);
+      spinDie(1, cube2, anchor2, idx2, 2220, 180);
+
+      // Guaranteed state reset so the user can always roll repeatedly
+      setTimeout(() => {
+        try {
+          if (plaque) {
+            plaque.textContent = buildDare(DIE_1[idx1], chosenZone);
+            plaque.classList.add('revealed');
+          }
+          vibrate([18, 36, 22]);
+        } catch (e) {
+          // Safe fallback: never block unlocking the roll state
+        } finally {
+          if (btn) btn.disabled = false;
+          isRolling = false;
+        }
+      }, 2480);
+    }
+
+    document.getElementById('trayTrigger').addEventListener('click', rollDice);
+    document.getElementById('rollBtn').addEventListener('click', rollDice);
+
+    /* Subtle floating gold dust particles on canvas */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const motes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.7 + Math.random() * 1.8,
+        vy: -(0.12 + Math.random() * 0.25),
+        vx: (Math.random() - 0.5) * 0.14,
+        alpha: 0.18 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function animate(time) {
+        ctx.clearRect(0, 0, width, height);
+        motes.forEach(m => {
+          m.y += m.vy;
+          m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
+          if (m.y < -10) {
+            m.y = height + 10;
+            m.x = Math.random() * width;
+          }
+          const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 215, 153, ${glow.toFixed(3)})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    buildDie('cube1', DIE_1);
+    buildDie('cube2', currentDie2Faces);
+    window.addEventListener('load', initDustCanvas);
+  </script>
+</body>
+</html>

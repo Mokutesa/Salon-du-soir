@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Le Salon Privé — VII · La Force</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #040203;
+      --velvet-deep: #1a0309;
+      --velvet-crimson: #540f21;
+      --bronze-deep: #2a1c0b;
+      --brass-brushed: #8a6a32;
+      --gold-champagne: #e8cfa0;
+      --gold-ivory: #fff6dc;
+      --gold-mid: #c9a24b;
+      --gold-dark: #5e4214;
+      --blush: #d9a0a9;
+      --font-display: "Cinzel", "Didot", Georgia, serif;
+      --font-serif: "Cormorant Garamond", "Didot", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-void);
+      color: var(--gold-champagne);
+      font-family: var(--font-display);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(18px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+    }
+
+    /* ============================================================
+       1. DECORATIVE BACKGROUND LAYERS (Strictly non-blocking)
+          position: fixed; inset: 0; pointer-events: none; z-index: 0;
+       ============================================================ */
+    .bg-marble {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 74% 50% at 50% 48%, rgba(168, 92, 36, 0.14) 0%, rgba(84, 15, 33, 0.25) 45%, transparent 78%),
+        linear-gradient(124deg, transparent 17%, rgba(232, 207, 160, 0.085) 17.2%, transparent 17.7%),
+        linear-gradient(56deg, transparent 61%, rgba(255, 246, 220, 0.065) 61.18%, transparent 61.65%),
+        linear-gradient(148deg, transparent 41%, rgba(201, 162, 75, 0.05) 41.15%, transparent 41.6%),
+        linear-gradient(180deg, #060304 0%, #0d0306 50%, #030102 100%);
+    }
+
+    .bg-drapes {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-drapes::before,
+    .bg-drapes::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24vw;
+      max-width: 150px;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .bg-drapes::before {
+      left: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(5, 1, 2, 0.96) 0%,
+        rgba(64, 11, 24, 0.56) 18%,
+        rgba(92, 17, 36, 0.26) 28%,
+        rgba(16, 3, 6, 0.92) 48%
+      );
+      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    }
+    .bg-drapes::after {
+      right: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(16, 3, 6, 0.92) 0%,
+        rgba(92, 17, 36, 0.26) 20%,
+        rgba(64, 11, 24, 0.56) 30%,
+        rgba(5, 1, 2, 0.96) 48%
+      );
+      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    }
+
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(240, 180, 96, 0.1) 0%, transparent 36%),
+        radial-gradient(circle at 82% 28%, rgba(240, 175, 90, 0.085) 0%, transparent 34%),
+        radial-gradient(circle at 50% 58%, rgba(92, 17, 36, 0.14) 0%, transparent 52%);
+      animation: candleFlicker 5.6s infinite ease-in-out alternate;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.72; }
+      32%  { opacity: 0.98; }
+      60%  { opacity: 0.65; }
+      85%  { opacity: 0.95; }
+      100% { opacity: 0.76; }
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       2. MAIN INTERACTIVE CONTAINER (z-index: 20+)
+       ============================================================ */
+    .scene {
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+      width: 100%;
+      max-width: 420px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    header {
+      text-align: center;
+      pointer-events: none;
+    }
+    .arcana-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      letter-spacing: 0.48em;
+      color: var(--gold-mid);
+      margin-bottom: 2px;
+      padding-left: 0.48em;
+      opacity: 0.92;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.24rem, 4.8vw, 1.72rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-champagne) 48%, var(--gold-mid) 82%, var(--brass-brushed) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.94));
+      padding-left: 0.28em;
+    }
+
+    /* ============================================================
+       3. STATUS BAR (Word in Phase 1 / Countdown in Phase 2 / Recall in Phase 3)
+       ============================================================ */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 38px;
+      width: 100%;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 75, 0.46);
+      background: rgba(14, 4, 8, 0.78);
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      letter-spacing: 0.22em;
+      padding-left: calc(20px + 0.22em);
+      color: var(--gold-ivory);
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.72);
+      transition: border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .status-pill.warning {
+      border-color: rgba(217, 100, 118, 0.85);
+      color: #ffdce2;
+      box-shadow: 0 0 18px rgba(181, 31, 51, 0.45), 0 6px 16px rgba(0, 0, 0, 0.78);
+      animation: timerPulse 1s infinite ease-in-out;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.7; }
+    }
+
+    .cycle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      background: rgba(14, 4, 8, 0.82);
+      color: var(--gold-champagne);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .cycle-btn:active {
+      transform: rotate(90deg) scale(0.92);
+      border-color: var(--gold-ivory);
+    }
+    .cycle-btn.hidden {
+      display: none;
+    }
+
+    /* ============================================================
+       4. LOCKBOX PARCHMENT FRAME & LAYERED CANVASES
+       ============================================================ */
+    .vault-frame {
+      position: relative;
+      z-index: 25;
+      width: min(88vw, 336px);
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      padding: 12px;
+      background:
+        linear-gradient(155deg, rgba(255, 246, 220, 0.06) 0%, transparent 28%),
+        radial-gradient(circle at 50% 42%, #1d1519 0%, #0d080b 64%, #050304 100%);
+      border: 2px solid var(--brass-brushed);
+      outline: 1px solid rgba(232, 207, 160, 0.34);
+      outline-offset: -6px;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.96),
+        inset 0 2px 10px rgba(255, 246, 220, 0.1),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.65s ease, box-shadow 0.65s ease;
+    }
+
+    .vault-frame.opened {
+      border-color: var(--gold-ivory);
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.95),
+        0 0 40px rgba(232, 207, 160, 0.42),
+        inset 0 0 24px rgba(245, 183, 98, 0.2);
+    }
+
+    .vault-frame.sealed {
+      border-color: rgba(168, 48, 66, 0.72);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.96),
+        0 0 28px rgba(120, 20, 36, 0.35);
+    }
+
+    /* Corner antique bolts */
+    .bolt {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, var(--gold-ivory) 0%, var(--gold-mid) 52%, var(--bronze-deep) 100%);
+      border: 1px solid rgba(42, 28, 11, 0.85);
+      pointer-events: none;
+      z-index: 35;
+    }
+    .bolt.tl { top: 8px; left: 8px; }
+    .bolt.tr { top: 8px; right: 8px; }
+    .bolt.bl { bottom: 8px; left: 8px; }
+    .bolt.br { bottom: 8px; right: 8px; }
+
+    .parchment-well {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 45%, #190d11 0%, #0b0507 68%, #040203 100%);
+      border: 1px solid rgba(201, 162, 75, 0.32);
+      box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.88);
+    }
+
+    .layer-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #templateCanvas {
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    #drawCanvas {
+      z-index: 20;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* ============================================================
+       5. ENGRAVED BRASS VERDICT PLAQUE & CONTROLS
+       ============================================================ */
+    .controls {
+      position: relative;
+      z-index: 40;
+      width: 100%;
+      max-width: 332px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .result-plaque {
+      width: 100%;
+      min-height: 62px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 240, 200, 0.025) 0px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #16090c 0%, #090305 100%);
+      border: 1.5px solid var(--gold-champagne);
+      outline: 1px solid rgba(201, 162, 75, 0.28);
+      outline-offset: -4px;
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.94),
+        inset 0 0 16px rgba(201, 162, 75, 0.12);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+    }
+
+    .result-plaque.visible {
+      display: flex;
+      animation: revealPlaque 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .result-plaque.opened {
+      border-color: var(--gold-ivory);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.94),
+        0 0 26px rgba(232, 207, 160, 0.34),
+        inset 0 0 16px rgba(255, 246, 220, 0.16);
+    }
+
+    .result-plaque.sealed {
+      border-color: rgba(168, 48, 66, 0.68);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.94),
+        inset 0 0 16px rgba(120, 20, 36, 0.18);
+    }
+
+    @keyframes revealPlaque {
+      0%   { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .plaque-verdict {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
+      color: var(--gold-ivory);
+    }
+
+    .plaque-score {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-mid);
+    }
+
+    .btn-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-action {
+      position: relative;
+      z-index: 50;
+      flex: 1;
+      max-width: 268px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(232, 207, 160, 0.18), rgba(84, 15, 33, 0.46));
+      color: var(--gold-ivory);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.82), inset 0 0 14px rgba(201, 162, 75, 0.12);
+      transition: transform 0.14s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-action:active { transform: scale(0.95); border-color: var(--gold-ivory); }
+    .btn-action.secondary {
+      flex: 0.72;
+      border-color: rgba(201, 162, 75, 0.44);
+      background: rgba(14, 4, 8, 0.82);
+      color: var(--gold-champagne);
+    }
+    .btn-action.hidden {
+      display: none;
+    }
+
+    .helper-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      color: rgba(232, 207, 160, 0.72);
+      text-align: center;
+      min-height: 20px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative non-blocking background layers -->
+  <div class="bg-marble"></div>
+  <div class="bg-drapes"></div>
+  <div class="candle-glow"></div>
+  <canvas id="dustCanvas"></canvas>
+
+  <main class="scene">
+    <header>
+      <span class="arcana-num">VII</span>
+      <h1>La Force</h1>
+    </header>
+
+    <!-- Status Strip: Secret Word (Phase 1) / 90s Timer (Phase 2) / Word Recall (Phase 3) -->
+    <div class="status-strip">
+      <div class="status-pill" id="statusPill">LE CALICE</div>
+      <button class="cycle-btn" id="cycleBtn" type="button" aria-label="Changer le modèle" title="Changer le modèle">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Venetian Obsidian-Lacquer Frame with Layered Canvases -->
+    <div class="vault-frame" id="vaultFrame">
+      <span class="bolt tl"></span>
+      <span class="bolt tr"></span>
+      <span class="bolt bl"></span>
+      <span class="bolt br"></span>
+
+      <div class="parchment-well" id="parchmentWell">
+        <canvas class="layer-canvas" id="drawCanvas"></canvas>
+        <canvas class="layer-canvas" id="templateCanvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Verdict Plaque & Controls -->
+    <div class="controls">
+      <div class="helper-caption" id="helperCaption">Joueur 1 mémorise le calque</div>
+
+      <div class="result-plaque" id="resultPlaque">
+        <span class="plaque-verdict" id="plaqueVerdict"></span>
+        <span class="plaque-score" id="plaqueScore"></span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-action secondary hidden" id="clearBtn" type="button">Effacer</button>
+        <button class="btn-action" id="primaryBtn" type="button">Sceller &amp; Lancer (90 s)</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const ROUND_SECONDS = 90;
+    const WIN_THRESHOLD = 55; // >= 55% match score opens the vault
+    const COMPARE_SIZE = 240; // High-res normalized offscreen comparison canvas
+    const FIT_RATIO = 0.70;   // Target & user bounding boxes both fit centered inside 70% of the canvas
+    const MIN_DRAWN_PIXELS = 40; // Guard against empty or near-empty accidental taps
+
+    const statusPill = document.getElementById('statusPill');
+    const cycleBtn = document.getElementById('cycleBtn');
+    const vaultFrame = document.getElementById('vaultFrame');
+    const parchmentWell = document.getElementById('parchmentWell');
+    const templateCanvas = document.getElementById('templateCanvas');
+    const drawCanvas = document.getElementById('drawCanvas');
+    const tCtx = templateCanvas.getContext('2d');
+    const dCtx = drawCanvas.getContext('2d');
+    const helperCaption = document.getElementById('helperCaption');
+    const resultPlaque = document.getElementById('resultPlaque');
+    const plaqueVerdict = document.getElementById('plaqueVerdict');
+    const plaqueScore = document.getElementById('plaqueScore');
+    const clearBtn = document.getElementById('clearBtn');
+    const primaryBtn = document.getElementById('primaryBtn');
+
+    /* ============================================================
+       1. 24 GEOMETRIC SILHOUETTE CHALLENGES (Normalized 0..100 grid)
+       ============================================================ */
+    const CHALLENGES = [
+      {
+        name: 'LE CALICE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(24), p(20));
+          ctx.lineTo(p(76), p(20));
+          ctx.bezierCurveTo(p(76), p(50), p(58), p(56), p(50), p(58));
+          ctx.bezierCurveTo(p(42), p(56), p(24), p(50), p(24), p(20));
+          ctx.closePath();
+          ctx.moveTo(p(50), p(58));
+          ctx.lineTo(p(50), p(82));
+          ctx.moveTo(p(30), p(82));
+          ctx.lineTo(p(70), p(82));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LA CLÉ',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.arc(p(32), p(50), p(15), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p(47), p(50));
+          ctx.lineTo(p(84), p(50));
+          ctx.moveTo(p(72), p(50));
+          ctx.lineTo(p(72), p(66));
+          ctx.moveTo(p(82), p(50));
+          ctx.lineTo(p(82), p(63));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LA LUNE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(60), p(18));
+          ctx.bezierCurveTo(p(32), p(22), p(20), p(44), p(26), p(64));
+          ctx.bezierCurveTo(p(32), p(82), p(54), p(88), p(72), p(76));
+          ctx.bezierCurveTo(p(56), p(76), p(44), p(64), p(44), p(48));
+          ctx.bezierCurveTo(p(44), p(34), p(50), p(24), p(60), p(18));
+          ctx.closePath();
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LE SABLIER',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(24), p(18));
+          ctx.lineTo(p(76), p(18));
+          ctx.moveTo(p(28), p(18));
+          ctx.lineTo(p(50), p(50));
+          ctx.lineTo(p(28), p(82));
+          ctx.moveTo(p(72), p(18));
+          ctx.lineTo(p(50), p(50));
+          ctx.lineTo(p(72), p(82));
+          ctx.moveTo(p(24), p(82));
+          ctx.lineTo(p(76), p(82));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LA COURONNE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(18), p(74));
+          ctx.lineTo(p(22), p(34));
+          ctx.lineTo(p(38), p(52));
+          ctx.lineTo(p(50), p(26));
+          ctx.lineTo(p(62), p(52));
+          ctx.lineTo(p(78), p(34));
+          ctx.lineTo(p(82), p(74));
+          ctx.closePath();
+          ctx.stroke();
+        }
+      },
+      {
+        name: "L'ÉTOILE",
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          const cx = p(50), cy = p(50);
+          const outer = p(36), inner = p(15);
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const r = i % 2 === 0 ? outer : inner;
+            const a = (i * Math.PI) / 5 - Math.PI / 2;
+            const x = cx + Math.cos(a) * r;
+            const y = cy + Math.sin(a) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LE CŒUR',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(50), p(80));
+          ctx.bezierCurveTo(p(16), p(58), p(16), p(26), p(36), p(24));
+          ctx.bezierCurveTo(p(46), p(23), p(50), p(32), p(50), p(36));
+          ctx.bezierCurveTo(p(50), p(32), p(54), p(23), p(64), p(24));
+          ctx.bezierCurveTo(p(84), p(26), p(84), p(58), p(50), p(80));
+          ctx.closePath();
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LE MASQUE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(16), p(44));
+          ctx.quadraticCurveTo(p(50), p(24), p(84), p(44));
+          ctx.quadraticCurveTo(p(84), p(70), p(50), p(72));
+          ctx.quadraticCurveTo(p(16), p(70), p(16), p(44));
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(p(35), p(50), p(9), p(5.5), 0.12, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(p(65), p(50), p(9), p(5.5), -0.12, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      },
+      {
+        name: "L'ANCRE",
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.arc(p(50), p(24), p(7), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p(50), p(31));
+          ctx.lineTo(p(50), p(78));
+          ctx.moveTo(p(32), p(42));
+          ctx.lineTo(p(68), p(42));
+          ctx.moveTo(p(24), p(62));
+          ctx.quadraticCurveTo(p(50), p(92), p(76), p(62));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LA BOUGIE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(50), p(16));
+          ctx.quadraticCurveTo(p(62), p(32), p(50), p(40));
+          ctx.quadraticCurveTo(p(38), p(32), p(50), p(16));
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.rect(p(38), p(44), p(24), p(38));
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p(24), p(82));
+          ctx.lineTo(p(76), p(82));
+          ctx.stroke();
+        }
+      },
+      {
+        name: "L'ÉPÉE",
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(50), p(14));
+          ctx.lineTo(p(58), p(26));
+          ctx.lineTo(p(55), p(66));
+          ctx.lineTo(p(45), p(66));
+          ctx.lineTo(p(42), p(26));
+          ctx.closePath();
+          ctx.moveTo(p(30), p(66));
+          ctx.lineTo(p(70), p(66));
+          ctx.moveTo(p(50), p(66));
+          ctx.lineTo(p(50), p(84));
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(p(50), p(86), p(4), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      },
+      {
+        name: "L'ÉCLAIR",
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(56), p(16));
+          ctx.lineTo(p(28), p(52));
+          ctx.lineTo(p(49), p(52));
+          ctx.lineTo(p(40), p(84));
+          ctx.lineTo(p(72), p(44));
+          ctx.lineTo(p(51), p(44));
+          ctx.closePath();
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LE SOLEIL',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          const cx = p(50), cy = p(50), r = p(17);
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4;
+            ctx.moveTo(cx + Math.cos(a) * p(24), cy + Math.sin(a) * p(24));
+            ctx.lineTo(cx + Math.cos(a) * p(38), cy + Math.sin(a) * p(38));
+          }
+          ctx.stroke();
+        }
+      },
+      {
+        name: "L'ŒIL",
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(14), p(50));
+          ctx.quadraticCurveTo(p(50), p(20), p(86), p(50));
+          ctx.quadraticCurveTo(p(50), p(80), p(14), p(50));
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(p(50), p(50), p(13), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(p(50), p(50), p(5), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LA PLUME',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(24), p(80));
+          ctx.quadraticCurveTo(p(44), p(48), p(76), p(18));
+          ctx.moveTo(p(32), p(68));
+          ctx.bezierCurveTo(p(28), p(40), p(52), p(22), p(76), p(18));
+          ctx.bezierCurveTo(p(72), p(46), p(56), p(66), p(32), p(68));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LE DIAMANT',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(30), p(26));
+          ctx.lineTo(p(70), p(26));
+          ctx.lineTo(p(84), p(44));
+          ctx.lineTo(p(50), p(82));
+          ctx.lineTo(p(16), p(44));
+          ctx.closePath();
+          ctx.moveTo(p(16), p(44));
+          ctx.lineTo(p(84), p(44));
+          ctx.moveTo(p(30), p(26));
+          ctx.lineTo(p(50), p(82));
+          ctx.lineTo(p(70), p(26));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LE TRIDENT',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(50), p(18));
+          ctx.lineTo(p(50), p(84));
+          ctx.moveTo(p(28), p(24));
+          ctx.lineTo(p(28), p(42));
+          ctx.quadraticCurveTo(p(28), p(54), p(50), p(54));
+          ctx.quadraticCurveTo(p(72), p(54), p(72), p(42));
+          ctx.lineTo(p(72), p(24));
+          ctx.moveTo(p(44), p(24));
+          ctx.lineTo(p(50), p(16));
+          ctx.lineTo(p(56), p(24));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LE MIROIR',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.ellipse(p(50), p(38), p(20), p(24), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p(50), p(62));
+          ctx.lineTo(p(50), p(84));
+          ctx.moveTo(p(38), p(84));
+          ctx.lineTo(p(62), p(84));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LA FLÈCHE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(20), p(80));
+          ctx.lineTo(p(78), p(22));
+          ctx.moveTo(p(56), p(22));
+          ctx.lineTo(p(78), p(22));
+          ctx.lineTo(p(78), p(44));
+          ctx.moveTo(p(18), p(68));
+          ctx.lineTo(p(28), p(72));
+          ctx.lineTo(p(32), p(82));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LA FIOLE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(40), p(18));
+          ctx.lineTo(p(60), p(18));
+          ctx.moveTo(p(44), p(18));
+          ctx.lineTo(p(44), p(36));
+          ctx.bezierCurveTo(p(22), p(48), p(22), p(82), p(50), p(82));
+          ctx.bezierCurveTo(p(78), p(82), p(78), p(48), p(56), p(36));
+          ctx.lineTo(p(56), p(18));
+          ctx.stroke();
+        }
+      },
+      {
+        name: "L'ARCHE",
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(22), p(82));
+          ctx.lineTo(p(22), p(46));
+          ctx.arc(p(50), p(46), p(28), Math.PI, 0, false);
+          ctx.lineTo(p(78), p(82));
+          ctx.moveTo(p(14), p(82));
+          ctx.lineTo(p(86), p(82));
+          ctx.stroke();
+        }
+      },
+      {
+        name: "L'INFINI",
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(50), p(50));
+          ctx.bezierCurveTo(p(36), p(24), p(12), p(30), p(16), p(50));
+          ctx.bezierCurveTo(p(12), p(70), p(36), p(76), p(50), p(50));
+          ctx.bezierCurveTo(p(64), p(24), p(88), p(30), p(84), p(50));
+          ctx.bezierCurveTo(p(88), p(70), p(64), p(76), p(50), p(50));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LE COQUILLAGE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.moveTo(p(50), p(80));
+          ctx.bezierCurveTo(p(14), p(64), p(16), p(24), p(50), p(20));
+          ctx.bezierCurveTo(p(84), p(24), p(86), p(64), p(50), p(80));
+          ctx.closePath();
+          ctx.moveTo(p(50), p(80));
+          ctx.lineTo(p(50), p(20));
+          ctx.moveTo(p(50), p(80));
+          ctx.lineTo(p(32), p(28));
+          ctx.moveTo(p(50), p(80));
+          ctx.lineTo(p(68), p(28));
+          ctx.stroke();
+        }
+      },
+      {
+        name: 'LA CLOCHE',
+        draw(ctx, s) {
+          const p = (v) => (v / 100) * s;
+          ctx.beginPath();
+          ctx.arc(p(50), p(20), p(4.5), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(p(22), p(72));
+          ctx.quadraticCurveTo(p(30), p(62), p(32), p(44));
+          ctx.arc(p(50), p(44), p(18), Math.PI, 0, false);
+          ctx.quadraticCurveTo(p(70), p(62), p(78), p(72));
+          ctx.closePath();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(p(50), p(78), p(5.5), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    ];
+
+    /* ============================================================
+       2. CRYPTOGRAPHIC FISHER-YATES SHUFFLE BAG & GAME STATE
+       ============================================================ */
+    let shuffleBag = [];
+    let lastShownIndex = -1;
+
+    function cryptoRandomInt(maxExclusive) {
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          return arr[0] % maxExclusive;
+        }
+      } catch (e) {}
+      return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function refillShuffleBag() {
+      shuffleBag = Array.from({ length: CHALLENGES.length }, (_, i) => i);
+      for (let i = shuffleBag.length - 1; i > 0; i--) {
+        const j = cryptoRandomInt(i + 1);
+        const tmp = shuffleBag[i];
+        shuffleBag[i] = shuffleBag[j];
+        shuffleBag[j] = tmp;
+      }
+      // Ensure no immediate back-to-back repeat across bag refills
+      if (shuffleBag.length > 1 && shuffleBag[shuffleBag.length - 1] === lastShownIndex) {
+        const swapIdx = cryptoRandomInt(shuffleBag.length - 1);
+        const tmp = shuffleBag[shuffleBag.length - 1];
+        shuffleBag[shuffleBag.length - 1] = shuffleBag[swapIdx];
+        shuffleBag[swapIdx] = tmp;
+      }
+    }
+
+    function drawNextChallengeIndex() {
+      if (shuffleBag.length === 0) {
+        refillShuffleBag();
+      }
+      const next = shuffleBag.pop();
+      lastShownIndex = next;
+      return next;
+    }
+
+    let challengeIndex = drawNextChallengeIndex();
+    let phase = 'memorize'; // 'memorize' | 'draw' | 'reveal'
+    let timeRemaining = ROUND_SECONDS;
+    let timerInterval = null;
+    let warningTriggered = false;
+    let isDrawing = false;
+    let hasDrawn = false;
+    let lastX = 0;
+    let lastY = 0;
+    let revealNormalizedCanvas = null; // Stores centered/scaled user drawing for resize redraws
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    /* ============================================================
+       3. HAPTICS ONLY (TOTAL SILENCE — NO WEB AUDIO API)
+       ============================================================ */
+    function vibrate(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       4. CANVAS SETUP & TEMPLATE RENDERING
+       ============================================================ */
+    let canvasSize = 300;
+
+    function setupCanvases() {
+      const rect = parchmentWell.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      canvasSize = Math.max(200, Math.round(rect.width));
+
+      templateCanvas.width = Math.round(canvasSize * dpr);
+      templateCanvas.height = Math.round(canvasSize * dpr);
+      tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      drawCanvas.width = Math.round(canvasSize * dpr);
+      drawCanvas.height = Math.round(canvasSize * dpr);
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dCtx.lineCap = 'round';
+      dCtx.lineJoin = 'round';
+
+      if (phase === 'memorize') {
+        renderTemplate('solid');
+      } else if (phase === 'reveal') {
+        if (revealNormalizedCanvas) {
+          dCtx.clearRect(0, 0, canvasSize, canvasSize);
+          dCtx.drawImage(revealNormalizedCanvas, 0, 0, canvasSize, canvasSize);
+        }
+        renderTemplate('ghost');
+      }
+    }
+
+    function getTightBoundingBox(ctx, width, height, alphaThreshold = 30) {
+      const img = ctx.getImageData(0, 0, width, height);
+      const data = img.data;
+      let minX = width, minY = height, maxX = -1, maxY = -1;
+      let count = 0;
+
+      for (let y = 0; y < height; y++) {
+        const rowOffset = y * width * 4;
+        for (let x = 0; x < width; x++) {
+          if (data[rowOffset + x * 4 + 3] > alphaThreshold) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+            count++;
+          }
+        }
+      }
+
+      if (count === 0 || maxX < minX || maxY < minY) {
+        return null;
+      }
+
+      return {
+        minX,
+        minY,
+        maxX,
+        maxY,
+        width: maxX - minX + 1,
+        height: maxY - minY + 1,
+        count
+      };
+    }
+
+    /* Uniformly scales & centers a source region into a square canvas preserving aspect ratio */
+    function drawNormalizedInto(dstCtx, dstSize, srcCanvas, srcBox, fitRatio = FIT_RATIO) {
+      dstCtx.clearRect(0, 0, dstSize, dstSize);
+      const targetBoxSize = dstSize * fitRatio;
+      const scale = Math.min(targetBoxSize / srcBox.width, targetBoxSize / srcBox.height);
+      const drawW = srcBox.width * scale;
+      const drawH = srcBox.height * scale;
+      const offsetX = (dstSize - drawW) / 2;
+      const offsetY = (dstSize - drawH) / 2;
+
+      dstCtx.drawImage(
+        srcCanvas,
+        srcBox.minX,
+        srcBox.minY,
+        srcBox.width,
+        srcBox.height,
+        offsetX,
+        offsetY,
+        drawW,
+        drawH
+      );
+    }
+
+    /* Draws the target silhouette uniformly centered & scaled inside the normalized square */
+    function renderNormalizedTarget(dstCtx, dstSize, challenge, lineWidth, strokeStyle) {
+      const tmp = document.createElement('canvas');
+      tmp.width = dstSize;
+      tmp.height = dstSize;
+      const tc = tmp.getContext('2d');
+      tc.lineCap = 'round';
+      tc.lineJoin = 'round';
+      tc.strokeStyle = '#ffffff';
+      tc.lineWidth = Math.max(4, dstSize * 0.025);
+      challenge.draw(tc, dstSize);
+
+      const box = getTightBoundingBox(tc, dstSize, dstSize, 25);
+      if (!box) return null;
+
+      // Now draw cleanly with requested lineWidth/style using the exact transform that centers box into FIT_RATIO
+      dstCtx.clearRect(0, 0, dstSize, dstSize);
+      const targetBoxSize = dstSize * FIT_RATIO;
+      const scale = Math.min(targetBoxSize / box.width, targetBoxSize / box.height);
+      const drawW = box.width * scale;
+      const drawH = box.height * scale;
+      const offsetX = (dstSize - drawW) / 2;
+      const offsetY = (dstSize - drawH) / 2;
+
+      dstCtx.save();
+      dstCtx.translate(offsetX - box.minX * scale, offsetY - box.minY * scale);
+      dstCtx.scale(scale, scale);
+      dstCtx.lineCap = 'round';
+      dstCtx.lineJoin = 'round';
+      dstCtx.strokeStyle = strokeStyle;
+      dstCtx.lineWidth = lineWidth / scale;
+      challenge.draw(dstCtx, dstSize);
+      dstCtx.restore();
+
+      return box;
+    }
+
+    function renderTemplate(mode) {
+      tCtx.clearRect(0, 0, canvasSize, canvasSize);
+      const challenge = CHALLENGES[challengeIndex];
+
+      tCtx.save();
+      if (mode === 'solid') {
+        tCtx.shadowColor = 'rgba(240, 215, 153, 0.52)';
+        tCtx.shadowBlur = 12;
+        renderNormalizedTarget(
+          tCtx,
+          canvasSize,
+          challenge,
+          Math.max(3, canvasSize * 0.015),
+          'rgba(232, 207, 160, 0.88)'
+        );
+      } else {
+        // Translucent crimson ghost overlay centered at exact same normalized scale as the reveal drawing
+        tCtx.setLineDash([7, 6]);
+        tCtx.shadowColor = 'rgba(181, 31, 51, 0.35)';
+        tCtx.shadowBlur = 8;
+        renderNormalizedTarget(
+          tCtx,
+          canvasSize,
+          challenge,
+          Math.max(3.5, canvasSize * 0.018),
+          'rgba(217, 100, 118, 0.68)'
+        );
+      }
+      tCtx.restore();
+    }
+
+    function clearDrawing() {
+      dCtx.clearRect(0, 0, canvasSize, canvasSize);
+      hasDrawn = false;
+      revealNormalizedCanvas = null;
+    }
+
+    /* ============================================================
+       5. LIQUID-GOLD DRAWING ENGINE (Touch + Mouse via Pointer Events)
+       ============================================================ */
+    function getPos(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      if (phase !== 'draw') return;
+      e.preventDefault();
+      isDrawing = true;
+      hasDrawn = true;
+      const p = getPos(e);
+      lastX = p.x;
+      lastY = p.y;
+      drawCanvas.setPointerCapture(e.pointerId);
+
+      dCtx.save();
+      dCtx.fillStyle = '#f2dca8';
+      dCtx.shadowColor = 'rgba(240, 215, 153, 0.75)';
+      dCtx.shadowBlur = 8;
+      dCtx.beginPath();
+      dCtx.arc(p.x, p.y, Math.max(3.5, canvasSize * 0.014), 0, Math.PI * 2);
+      dCtx.fill();
+      dCtx.restore();
+    });
+
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || phase !== 'draw') return;
+      e.preventDefault();
+      const p = getPos(e);
+
+      dCtx.save();
+      dCtx.strokeStyle = '#f2dca8';
+      dCtx.lineWidth = Math.max(7, canvasSize * 0.028);
+      dCtx.lineCap = 'round';
+      dCtx.lineJoin = 'round';
+      dCtx.shadowColor = 'rgba(232, 207, 160, 0.72)';
+      dCtx.shadowBlur = 7;
+
+      dCtx.beginPath();
+      dCtx.moveTo(lastX, lastY);
+      dCtx.lineTo(p.x, p.y);
+      dCtx.stroke();
+      dCtx.restore();
+
+      lastX = p.x;
+      lastY = p.y;
+    });
+
+    function stopDrawing(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+      try {
+        if (e.pointerId !== undefined) drawCanvas.releasePointerCapture(e.pointerId);
+      } catch (err) {}
+    }
+
+    drawCanvas.addEventListener('pointerup', stopDrawing);
+    drawCanvas.addEventListener('pointercancel', stopDrawing);
+
+    /* ============================================================
+       6. POSITION- & SCALE-INVARIANT VALIDATION ENGINE (240x240)
+          1. Tight bounding box of user strokes & target silhouette
+          2. Translate & uniformly scale both into centered 70% region
+          3. Coverage (target hit) + Precision (strokes inside dilated target)
+          4. Harmonic F1-style mean -> 0..100% (empty/scribble resistant)
+       ============================================================ */
+    function evaluateNormalizedMatch() {
+      if (!hasDrawn) {
+        return { score: 0, normalizedCanvas: null };
+      }
+
+      // Compute tight bounding box of the raw user drawing canvas (physical pixels)
+      const userBox = getTightBoundingBox(dCtx, drawCanvas.width, drawCanvas.height, 30);
+      if (!userBox || userBox.count < MIN_DRAWN_PIXELS) {
+        return { score: 0, normalizedCanvas: null };
+      }
+
+      const size = COMPARE_SIZE;
+      const challenge = CHALLENGES[challengeIndex];
+
+      // Normalized user drawing canvas (used for both scoring and Phase 3 reveal display)
+      const cUserNorm = document.createElement('canvas');
+      cUserNorm.width = size;
+      cUserNorm.height = size;
+      const cu = cUserNorm.getContext('2d');
+      drawNormalizedInto(cu, size, drawCanvas, userBox, FIT_RATIO);
+
+      // Dilated target skeleton mask for Coverage & Precision
+      const cTargetCoverage = document.createElement('canvas');
+      cTargetCoverage.width = size;
+      cTargetCoverage.height = size;
+      const ctc = cTargetCoverage.getContext('2d');
+      renderNormalizedTarget(ctc, size, challenge, size * 0.085, '#ffffff');
+
+      const cTargetPrecision = document.createElement('canvas');
+      cTargetPrecision.width = size;
+      cTargetPrecision.height = size;
+      const ctp = cTargetPrecision.getContext('2d');
+      renderNormalizedTarget(ctp, size, challenge, size * 0.145, '#ffffff');
+
+      // Also create a slightly dilated user mask so thin strokes match coverage smoothly
+      const cUserDilated = document.createElement('canvas');
+      cUserDilated.width = size;
+      cUserDilated.height = size;
+      const cud = cUserDilated.getContext('2d');
+      cud.shadowColor = '#ffffff';
+      cud.shadowBlur = size * 0.028;
+      cud.drawImage(cUserNorm, 0, 0);
+      cud.drawImage(cUserNorm, 0, 0);
+
+      const userRawData = cu.getImageData(0, 0, size, size).data;
+      const userDilData = cud.getImageData(0, 0, size, size).data;
+      const targetCovData = ctc.getImageData(0, 0, size, size).data;
+      const targetPrecData = ctp.getImageData(0, 0, size, size).data;
+
+      let targetPixels = 0;
+      let targetHit = 0;
+      let drawnPixels = 0;
+      let drawnInsideZone = 0;
+
+      for (let i = 3; i < targetCovData.length; i += 4) {
+        const isTarget = targetCovData[i] > 40;
+        const isZone = targetPrecData[i] > 40;
+        const isDrawnDilated = userDilData[i] > 35;
+        const isDrawnRaw = userRawData[i] > 35;
+
+        if (isTarget) {
+          targetPixels++;
+          if (isDrawnDilated) targetHit++;
+        }
+        if (isDrawnRaw) {
+          drawnPixels++;
+          if (isZone) drawnInsideZone++;
+        }
+      }
+
+      if (targetPixels === 0 || drawnPixels === 0) {
+        return { score: 0, normalizedCanvas: cUserNorm };
+      }
+
+      const coverage = Math.min(1, targetHit / targetPixels);
+      const precision = Math.min(1, drawnInsideZone / drawnPixels);
+
+      // Harmonic mean (F1-style) prevents gaming by scribbling everywhere or drawing a single dot
+      let score = 0;
+      if (coverage + precision > 0) {
+        const f1 = (2 * coverage * precision) / (coverage + precision);
+        score = Math.round(f1 * 100);
+      }
+
+      return {
+        score: Math.max(0, Math.min(100, score)),
+        normalizedCanvas: cUserNorm
+      };
+    }
+
+    /* ============================================================
+       7. PHASE TRANSITIONS: MEMORIZE -> DRAW (90s) -> REVEAL
+       ============================================================ */
+    function enterMemorizePhase(newIndex) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+
+      challengeIndex = newIndex !== undefined ? newIndex : drawNextChallengeIndex();
+      phase = 'memorize';
+      timeRemaining = ROUND_SECONDS;
+      warningTriggered = false;
+
+      clearDrawing();
+      renderTemplate('solid');
+      templateCanvas.style.opacity = '1';
+
+      statusPill.textContent = CHALLENGES[challengeIndex].name;
+      statusPill.classList.remove('warning');
+      cycleBtn.classList.remove('hidden');
+
+      vaultFrame.classList.remove('opened', 'sealed');
+      resultPlaque.classList.remove('visible', 'opened', 'sealed');
+      helperCaption.textContent = 'Joueur 1 mémorise le calque';
+
+      clearBtn.classList.add('hidden');
+      primaryBtn.textContent = 'Sceller & Lancer (90 s)';
+    }
+
+    function startDrawPhase() {
+      vibrate(14);
+      phase = 'draw';
+      timeRemaining = ROUND_SECONDS;
+      warningTriggered = false;
+
+      templateCanvas.style.opacity = '0';
+      clearDrawing();
+
+      statusPill.textContent = formatTime(timeRemaining);
+      statusPill.classList.remove('warning');
+      cycleBtn.classList.add('hidden');
+      helperCaption.textContent = 'Joueur 2 dessine à l’aveugle';
+
+      clearBtn.classList.remove('hidden');
+      primaryBtn.textContent = 'Valider le tracé';
+
+      timerInterval = setInterval(() => {
+        timeRemaining -= 1;
+        statusPill.textContent = formatTime(timeRemaining);
+
+        if (timeRemaining <= 10 && timeRemaining > 0 && !warningTriggered) {
+          warningTriggered = true;
+          statusPill.classList.add('warning');
+          vibrate([12, 30, 12]);
+        }
+
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          enterRevealPhase();
+        }
+      }, 1000);
+    }
+
+    function enterRevealPhase() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      isDrawing = false;
+      phase = 'reveal';
+
+      const { score, normalizedCanvas } = evaluateNormalizedMatch();
+      const won = score >= WIN_THRESHOLD;
+
+      // Replace raw drawing with auto-centered, uniformly scaled golden drawing
+      revealNormalizedCanvas = normalizedCanvas;
+      dCtx.clearRect(0, 0, canvasSize, canvasSize);
+      if (normalizedCanvas) {
+        dCtx.drawImage(normalizedCanvas, 0, 0, canvasSize, canvasSize);
+      }
+
+      // Overlay translucent crimson ghost template centered at exact same scale
+      renderTemplate('ghost');
+      templateCanvas.style.opacity = '1';
+
+      statusPill.textContent = CHALLENGES[challengeIndex].name;
+      statusPill.classList.remove('warning');
+      helperCaption.textContent = won ? 'La clé est libérée' : 'Le calque est révélé';
+
+      plaqueVerdict.textContent = won ? 'COFFRE OUVERT' : 'COFFRE SCELLÉ';
+      plaqueScore.textContent = `Score : ${score}%`;
+
+      vaultFrame.classList.toggle('opened', won);
+      vaultFrame.classList.toggle('sealed', !won);
+      resultPlaque.classList.remove('opened', 'sealed');
+      resultPlaque.classList.add('visible', won ? 'opened' : 'sealed');
+
+      if (won) {
+        vibrate([16, 40, 22]);
+      } else {
+        vibrate(24);
+      }
+
+      clearBtn.classList.add('hidden');
+      primaryBtn.textContent = 'Nouveau défi';
+    }
+
+    cycleBtn.addEventListener('click', () => {
+      if (phase !== 'memorize') return;
+      vibrate(8);
+      enterMemorizePhase(drawNextChallengeIndex());
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (phase !== 'draw') return;
+      vibrate(8);
+      clearDrawing();
+    });
+
+    primaryBtn.addEventListener('click', () => {
+      if (phase === 'memorize') {
+        startDrawPhase();
+      } else if (phase === 'draw') {
+        enterRevealPhase();
+      } else {
+        enterMemorizePhase();
+      }
+    });
+
+    /* ============================================================
+       8. FLOATING GOLD DUST CANVAS (z-index: 0, pointer-events: none)
+       ============================================================ */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      if (!canvas) return;
+      const dCtxDust = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        setupCanvases();
+      });
+
+      const motes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.7 + Math.random() * 1.8,
+        vy: -(0.12 + Math.random() * 0.25),
+        vx: (Math.random() - 0.5) * 0.14,
+        alpha: 0.18 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function animate(time) {
+        dCtxDust.clearRect(0, 0, width, height);
+        motes.forEach(m => {
+          m.y += m.vy;
+          m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
+          if (m.y < -10) {
+            m.y = height + 10;
+            m.x = Math.random() * width;
+          }
+          const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
+          dCtxDust.beginPath();
+          dCtxDust.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          dCtxDust.fillStyle = `rgba(232, 207, 160, ${glow.toFixed(3)})`;
+          dCtxDust.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function boot() {
+      setupCanvases();
+      enterMemorizePhase(challengeIndex);
+      initDustCanvas();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  </script>
+</body>
+</html>

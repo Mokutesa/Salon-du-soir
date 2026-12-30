@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Le Salon Privé</title>
+  <style>
+    :root {
+      --bg-void: #050203;
+      --bg-salon: #140408;
+      --velvet-dark: #1d040b;
+      --velvet-crimson: #430a18;
+      --velvet-highlight: #6b1128;
+      --crimson-lacquer: #7a102a;
+      --crimson-spec: #c8254d;
+      --gold-ivory: #fff3cf;
+      --gold-bright: #f0d799;
+      --gold-champagne: #c9a24b;
+      --gold-brass: #96722a;
+      --gold-dark: #5c4314;
+      --gold-shadow: #291c06;
+      --blush: #d9a0a9;
+      --font-serif: "Didot", "Bodoni MT", "Cinzel", Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-void);
+      color: var(--gold-bright);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+    }
+
+    /* SCÈNE COMPLÈTE : CLAIR-OBSCUR VÉNITIEN */
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 18px 10px 30px;
+      background:
+        radial-gradient(ellipse 75% 48% at 50% 24%, rgba(168, 92, 36, 0.14) 0%, rgba(74, 14, 28, 0.28) 42%, transparent 74%),
+        radial-gradient(ellipse 100% 60% at 50% 100%, rgba(5, 2, 3, 1) 18%, rgba(20, 4, 8, 0.92) 72%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 52%, var(--bg-void) 100%);
+    }
+
+    /* Tentures en velours carmin dans la pénombre latérale */
+    .drapery {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 24vw;
+      max-width: 140px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.72;
+    }
+    .drapery.left {
+      left: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(5, 1, 2, 0.95) 0%,
+          rgba(58, 10, 22, 0.55) 18%,
+          rgba(92, 17, 36, 0.26) 28%,
+          rgba(16, 3, 6, 0.92) 48%
+        );
+      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    }
+    .drapery.right {
+      right: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(16, 3, 6, 0.92) 0%,
+          rgba(92, 17, 36, 0.26) 20%,
+          rgba(58, 10, 22, 0.55) 30%,
+          rgba(5, 1, 2, 0.95) 48%
+        );
+      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    }
+
+    /* Lueur de bougie vacillante */
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 36%, rgba(240, 180, 96, 0.085) 0%, transparent 34%),
+        radial-gradient(circle at 82% 32%, rgba(240, 175, 90, 0.075) 0%, transparent 32%);
+      animation: candleFlicker 5.4s infinite ease-in-out alternate;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.72; transform: scale(1); }
+      28%  { opacity: 0.98; transform: scale(1.02); }
+      52%  { opacity: 0.66; transform: scale(0.99); }
+      78%  { opacity: 0.95; transform: scale(1.015); }
+      100% { opacity: 0.76; transform: scale(1); }
+    }
+
+    /* Poussière d'or flottante */
+    .dust-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .dust-mote {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240, 215, 153, 0.9) 0%, rgba(201, 162, 75, 0) 72%);
+      animation: floatMote linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatMote {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      20%  { opacity: 0.55; }
+      80%  { opacity: 0.35; }
+      100% { transform: translateY(-90px) translateX(18px); opacity: 0; }
+    }
+
+    /* Icône muet discrète en haut à droite */
+    .audio-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 75, 0.35);
+      background: rgba(12, 3, 6, 0.72);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 30;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+    .audio-btn.muted {
+      opacity: 0.38;
+      border-color: rgba(217, 160, 169, 0.25);
+      color: var(--blush);
+    }
+
+    /* Scène théâtrale principale */
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 416px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    /* Ensemble Cabinet + Levier (décalé proprement pour centrer l'objet) */
+    .machine-assembly {
+      position: relative;
+      width: 100%;
+      max-width: 396px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-right: 48px;
+      z-index: 10;
+    }
+
+    /* Corniche / Couronne moulurée supérieure en laiton */
+    .crown-molding {
+      position: relative;
+      width: 84%;
+      height: 22px;
+      margin-bottom: -3px;
+      border-radius: 18px 18px 4px 4px;
+      background: linear-gradient(
+        180deg,
+        var(--gold-ivory) 0%,
+        var(--gold-bright) 14%,
+        var(--gold-champagne) 36%,
+        var(--gold-dark) 78%,
+        var(--gold-shadow) 100%
+      );
+      box-shadow:
+        0 -4px 18px rgba(201, 162, 75, 0.24),
+        0 6px 14px rgba(0, 0, 0, 0.85),
+        inset 0 2px 3px rgba(255, 250, 232, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 12;
+    }
+    .crown-molding::after {
+      content: "✦  ☽  ✦";
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-shadow);
+      text-shadow: 0 1px 0 rgba(255, 245, 210, 0.55);
+      margin-left: 0.35em;
+    }
+
+    /* Cabinet sculptural en laque obsidienne & biseaux or */
+    .cabinet {
+      position: relative;
+      width: 100%;
+      border-radius: 20px 20px 10px 10px;
+      padding: 18px 14px 20px;
+      background:
+        repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 3px),
+        linear-gradient(162deg, #1b060d 0%, #070204 42%, #13040a 100%);
+      border: 2px solid var(--gold-champagne);
+      box-shadow:
+        /* Flancs biseautés donnant le volume 3D */
+        -5px 0 0 #090305,
+        -6px 0 0 rgba(201, 162, 75, 0.35),
+        5px 0 0 #090305,
+        6px 0 0 rgba(201, 162, 75, 0.45),
+        /* Double filet or intérieur/extérieur */
+        0 0 0 1px var(--gold-dark),
+        0 0 0 4px #060203,
+        0 0 0 5px rgba(201, 162, 75, 0.48),
+        /* Ombres d'occlusion et lueur de bougie */
+        0 20px 44px rgba(0, 0, 0, 0.95),
+        inset 0 2px 12px rgba(240, 215, 153, 0.24),
+        inset 0 -16px 28px rgba(0, 0, 0, 0.94);
+      z-index: 10;
+    }
+
+    /* Ombre portée dynamique projetée par le levier sur le flanc droit */
+    .lever-cast-shadow {
+      position: absolute;
+      top: 26%;
+      right: 0;
+      width: 22px;
+      height: 112px;
+      background: radial-gradient(ellipse at 100% 35%, rgba(0, 0, 0, 0.86) 0%, transparent 72%);
+      pointer-events: none;
+      opacity: 0.58;
+      transition: transform 0.24s ease-in, opacity 0.24s ease-in;
+      z-index: 11;
+    }
+    .machine-assembly.lever-active .lever-cast-shadow {
+      transform: translateY(38px) scaleY(1.25);
+      opacity: 0.94;
+    }
+
+    /* Filigranes SVG Art Déco aux 4 coins */
+    .filigree {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      opacity: 0.9;
+      z-index: 12;
+    }
+    .filigree.tl { top: 8px; left: 8px; }
+    .filigree.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .filigree.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .filigree.br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* Marquise minimaliste en velours profond */
+    .marquee {
+      position: relative;
+      margin: 0 auto 14px;
+      padding: 11px 10px;
+      border-radius: 36px 36px 8px 8px;
+      background: radial-gradient(circle at 50% 45%, rgba(92, 17, 36, 0.96) 0%, var(--velvet-dark) 70%, #0d0205 100%);
+      border: 1px solid rgba(201, 162, 75, 0.72);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.85),
+        inset 0 0 18px rgba(0, 0, 0, 0.9),
+        inset 0 0 10px rgba(240, 215, 153, 0.16);
+      text-align: center;
+    }
+    .marquee-title {
+      margin: 0;
+      font-size: clamp(0.84rem, 3.5vw, 1rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-bright) 48%, var(--gold-champagne) 85%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.9));
+      padding-left: 0.28em;
+    }
+
+    /* Baie profondément encastrée en laiton brossé */
+    .viewport-bezel {
+      position: relative;
+      padding: 8px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold-bright) 14%, var(--gold-shadow) 48%, var(--gold-champagne) 86%, var(--gold-shadow) 100%);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.94),
+        inset 0 3px 10px rgba(0, 0, 0, 0.92);
+    }
+
+    .glass-window {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 8px 5px;
+      border-radius: 8px;
+      background: #030102;
+      box-shadow:
+        inset 0 22px 32px rgba(0, 0, 0, 0.98),
+        inset 0 -22px 32px rgba(0, 0, 0, 0.98),
+        inset 0 0 18px rgba(201, 130, 45, 0.14); /* éclairage interne ambré */
+      overflow: hidden;
+    }
+
+    /* Reflet diagonal de verre bombé */
+    .glass-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        118deg,
+        transparent 14%,
+        rgba(240, 215, 153, 0.08) 25%,
+        rgba(255, 255, 255, 0.16) 29%,
+        transparent 36%,
+        transparent 62%,
+        rgba(217, 160, 169, 0.05) 68%,
+        transparent 74%
+      );
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    /* Ligne de paiement centrale dorée avec flèches en laiton */
+    .payline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 40px;
+      transform: translateY(-50%);
+      border-top: 1px solid rgba(240, 215, 153, 0.56);
+      border-bottom: 1px solid rgba(240, 215, 153, 0.56);
+      background: linear-gradient(90deg, rgba(201, 162, 75, 0.16) 0%, transparent 16%, transparent 84%, rgba(201, 162, 75, 0.16) 100%);
+      pointer-events: none;
+      z-index: 7;
+    }
+    .payline::before,
+    .payline::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+    .payline::before { left: 0; border-left: 7px solid var(--gold-bright); }
+    .payline::after  { right: 0; border-right: 7px solid var(--gold-bright); }
+
+    /* Cylindres 3D (8 facettes rotateX) */
+    .reel-slot {
+      position: relative;
+      height: 148px;
+      perspective: 720px;
+      overflow: hidden;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #050102 0%, #260913 50%, #050102 100%);
+      box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.36);
+    }
+
+    .reel-slot::before,
+    .reel-slot::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 46px;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .reel-slot::before {
+      top: 0;
+      background: linear-gradient(180deg, rgba(4, 1, 2, 0.98) 0%, rgba(4, 1, 2, 0) 100%);
+    }
+    .reel-slot::after {
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(4, 1, 2, 0.98) 0%, rgba(4, 1, 2, 0) 100%);
+    }
+
+    .reel-cylinder {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform: rotateX(0deg);
+    }
+
+    .reel-face {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 38px;
+      margin-top: -19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 3px;
+      font-family: var(--font-serif);
+      font-size: clamp(0.66rem, 2.55vw, 0.78rem);
+      line-height: 1.06;
+      letter-spacing: 0.015em;
+      color: var(--gold-bright);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.96);
+      backface-visibility: hidden;
+      border-top: 1px solid rgba(201, 162, 75, 0.22);
+      border-bottom: 1px solid rgba(201, 162, 75, 0.22);
+      background: linear-gradient(180deg, rgba(46, 8, 20, 0.4), rgba(14, 3, 7, 0.74));
+    }
+
+    /* LEVIER MÉCANIQUE 3D HAUTE ORFÈVRERIE */
+    .lever-assembly {
+      position: absolute;
+      right: 0;
+      top: 54%;
+      transform: translateY(-50%);
+      width: 54px;
+      height: 204px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      cursor: grab;
+      touch-action: none;
+      perspective: 640px;
+      z-index: 9;
+    }
+    .lever-assembly:active { cursor: grabbing; }
+
+    .lever-plate {
+      position: relative;
+      width: 34px;
+      height: 98px;
+      margin-left: -4px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 244, 210, 0.08) 0px, transparent 1px, transparent 3px),
+        linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-champagne) 44%, var(--gold-dark) 82%, #4a3510 100%);
+      clip-path: polygon(26% 0%, 74% 0%, 100% 12%, 100% 88%, 74% 100%, 26% 100%, 0% 88%, 0% 12%);
+      box-shadow:
+        6px 10px 22px rgba(0, 0, 0, 0.94),
+        inset -2px 0 4px rgba(0, 0, 0, 0.45),
+        inset 1px 1px 3px rgba(255, 248, 220, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rivet {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6d6 0%, var(--gold-champagne) 58%, var(--gold-shadow) 100%);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.88);
+    }
+    .rivet.tl { top: 10px; left: 7px; }
+    .rivet.tr { top: 10px; right: 7px; }
+    .rivet.bl { bottom: 10px; left: 7px; }
+    .rivet.br { bottom: 10px; right: 7px; }
+
+    .lever-track {
+      position: relative;
+      width: 9px;
+      height: 60px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #020101 0%, #14080b 50%, #020101 100%);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(61, 44, 10, 0.85);
+    }
+
+    .lever-arm-wrap {
+      position: absolute;
+      left: 12px;
+      bottom: 84px;
+      width: 42px;
+      height: 124px;
+      transform-origin: 4px 114px;
+      transform: rotateX(0deg) translateY(0px);
+      transition: transform 0.44s cubic-bezier(0.24, 1.48, 0.44, 1);
+      transform-style: preserve-3d;
+      pointer-events: auto;
+    }
+    .machine-assembly.lever-active .lever-arm-wrap {
+      transform: rotateX(74deg) translateY(20px);
+      transition: transform 0.22s cubic-bezier(0.4, 0, 0.75, 0.2);
+    }
+
+    .lever-shaft {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 100px;
+      clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
+      background: linear-gradient(
+        90deg,
+        var(--gold-shadow) 0%,
+        var(--gold-dark) 18%,
+        var(--gold-bright) 42%,
+        var(--gold-champagne) 70%,
+        var(--gold-dark) 92%,
+        var(--gold-shadow) 100%
+      );
+      filter: drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.86));
+    }
+
+    .collar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold-shadow) 0px,
+        var(--gold-bright) 2px,
+        var(--gold-dark) 4px
+      );
+      border-top: 1px solid rgba(255, 244, 210, 0.65);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.85);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
+    }
+    .collar.base { bottom: 12px; width: 16px; height: 9px; }
+    .collar.neck { top: 28px; width: 14px; height: 8px; }
+
+    .lever-knob {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 32% 24%, rgba(255, 232, 238, 0.86) 0%, rgba(255, 160, 185, 0.22) 22%, transparent 40%),
+        radial-gradient(circle at 72% 82%, rgba(240, 215, 153, 0.44) 0%, transparent 38%),
+        radial-gradient(circle at 38% 36%, var(--crimson-spec) 0%, var(--crimson-lacquer) 38%, var(--velvet-crimson) 72%, #1d030a 100%);
+      border: 1px solid rgba(201, 162, 75, 0.62);
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.94),
+        0 0 18px rgba(92, 17, 36, 0.5),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.74),
+        inset 0 2px 5px rgba(255, 220, 230, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Blason / Monogramme doré incrusté sur la sphère */
+    .knob-crest {
+      width: 10px;
+      height: 10px;
+      transform: rotate(45deg);
+      border: 1px solid rgba(240, 215, 153, 0.72);
+      background: radial-gradient(circle, rgba(240, 215, 153, 0.35), transparent 70%);
+      margin-top: -10px;
+      margin-left: 8px;
+      opacity: 0.85;
+    }
+
+    /* ============================================================
+       ÉCRIN / SOCLE BISEAUTÉ EN VELOURS CARMIN & LAITON
+       ============================================================ */
+    .pedestal-wrap {
+      position: relative;
+      width: 96%;
+      margin-top: -2px;
+      padding-right: 48px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .pedestal-top {
+      width: 104%;
+      height: 16px;
+      border-radius: 6px 6px 2px 2px;
+      background:
+        linear-gradient(180deg, rgba(107, 17, 40, 0.92) 0%, var(--velvet-crimson) 48%, var(--velvet-dark) 100%);
+      border-top: 2px solid var(--gold-bright);
+      border-left: 2px solid var(--gold-champagne);
+      border-right: 2px solid var(--gold-champagne);
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.72),
+        0 -2px 10px rgba(0, 0, 0, 0.8);
+      transform: perspective(260px) rotateX(26deg);
+    }
+
+    .pedestal-front {
+      width: 108%;
+      height: 22px;
+      margin-top: -2px;
+      border-radius: 2px 2px 6px 6px;
+      background:
+        linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-champagne) 16%, var(--gold-dark) 30%, #1c050c 32%, #2e0712 68%, #100206 100%);
+      border-bottom: 2px solid var(--gold-champagne);
+      border-left: 2px solid var(--gold-dark);
+      border-right: 2px solid var(--gold-dark);
+      box-shadow:
+        0 18px 28px rgba(0, 0, 0, 0.96),
+        0 6px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    /* ============================================================
+       TABLE EN MARBRE NOIR VEINÉ D'OR + REFLET RÉALISTE
+       ============================================================ */
+    .marble-table {
+      position: relative;
+      width: 118vw;
+      max-width: 560px;
+      height: 118px;
+      margin-top: -18px;
+      z-index: 4;
+      background:
+        /* Reflet doux de l'or du cabinet sur le marbre poli */
+        radial-gradient(ellipse 46% 36% at 44% 12%, rgba(201, 162, 75, 0.22) 0%, rgba(92, 17, 36, 0.14) 42%, transparent 78%),
+        /* Veines dorées subtiles */
+        linear-gradient(118deg, transparent 22%, rgba(201, 162, 75, 0.16) 22.4%, transparent 23.2%),
+        linear-gradient(64deg, transparent 58%, rgba(240, 215, 153, 0.11) 58.3%, transparent 59%),
+        linear-gradient(142deg, transparent 44%, rgba(201, 162, 75, 0.08) 44.3%, transparent 45%),
+        /* Base obsidienne marbrée */
+        linear-gradient(180deg, #0c090a 0%, #060405 55%, #030202 100%);
+      border-top: 1px solid rgba(201, 162, 75, 0.35);
+      transform: perspective(360px) rotateX(48deg);
+      transform-origin: top center;
+      box-shadow: inset 0 24px 40px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       PLAQUE DE RÉSULTAT GRAVÉE EN LAITON (FLOTTANTE SOUS L'ÉCRIN)
+       ============================================================ */
+    .result-plaque {
+      position: relative;
+      z-index: 20;
+      width: 92%;
+      max-width: 348px;
+      margin-top: -42px;
+      padding: 15px 16px;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 240, 200, 0.025) 0px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #16090c 0%, #090305 100%);
+      border: 1.5px solid var(--gold-champagne);
+      outline: 1px solid rgba(201, 162, 75, 0.28);
+      outline-offset: -4px;
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.94),
+        inset 0 0 18px rgba(201, 162, 75, 0.08);
+      text-align: center;
+      font-size: clamp(0.92rem, 3.6vw, 1.06rem);
+      letter-spacing: 0.14em;
+      color: var(--gold-bright);
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .result-plaque.revealed {
+      border-color: var(--gold-bright);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.96),
+        0 0 26px rgba(201, 162, 75, 0.28),
+        inset 0 0 20px rgba(240, 215, 153, 0.14);
+      animation: revealGold 0.9s ease;
+    }
+
+    @keyframes revealGold {
+      0%   { opacity: 0.35; transform: translateY(4px); }
+      55%  { opacity: 1; text-shadow: 0 0 18px rgba(240, 215, 153, 0.85); transform: translateY(0); }
+      100% { opacity: 1; text-shadow: 0 0 6px rgba(240, 215, 153, 0.25); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Atmosphère Eyes Wide Shut : tentures, bougies, poussière d'or -->
+  <div class="drapery left"></div>
+  <div class="drapery right"></div>
+  <div class="candle-glow"></div>
+  <div class="dust-layer" id="dustLayer"></div>
+
+  <!-- Icône audio discrète -->
+  <button class="audio-btn" id="audioBtn" onclick="toggleAudio()" aria-label="Audio">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+  </button>
+
+  <main class="scene">
+    <!-- Cabinet 3D + Levier latéral -->
+    <div class="machine-assembly" id="assembly">
+      <div class="crown-molding"></div>
+
+      <div class="cabinet">
+        <div class="lever-cast-shadow"></div>
+
+        <!-- Filigranes SVG Art Déco -->
+        <svg class="filigree tl" viewBox="0 0 32 32" fill="none" stroke="#c9a24b" stroke-width="1.3">
+          <path d="M2 22V6C2 3.8 3.8 2 6 2H22" />
+          <path d="M6 16V8C6 6.9 6.9 6 8 6H16" stroke-opacity="0.6" />
+        </svg>
+        <svg class="filigree tr" viewBox="0 0 32 32" fill="none" stroke="#c9a24b" stroke-width="1.3">
+          <path d="M2 22V6C2 3.8 3.8 2 6 2H22" />
+          <path d="M6 16V8C6 6.9 6.9 6 8 6H16" stroke-opacity="0.6" />
+        </svg>
+        <svg class="filigree bl" viewBox="0 0 32 32" fill="none" stroke="#c9a24b" stroke-width="1.3">
+          <path d="M2 22V6C2 3.8 3.8 2 6 2H22" />
+          <path d="M6 16V8C6 6.9 6.9 6 8 6H16" stroke-opacity="0.6" />
+        </svg>
+        <svg class="filigree br" viewBox="0 0 32 32" fill="none" stroke="#c9a24b" stroke-width="1.3">
+          <path d="M2 22V6C2 3.8 3.8 2 6 2H22" />
+          <path d="M6 16V8C6 6.9 6.9 6 8 6H16" stroke-opacity="0.6" />
+        </svg>
+
+        <div class="marquee">
+          <h1 class="marquee-title">Le Salon Privé</h1>
+        </div>
+
+        <div class="viewport-bezel">
+          <div class="glass-window">
+            <div class="payline"></div>
+            <div class="glass-sheen"></div>
+            <div class="reel-slot"><div class="reel-cylinder" id="reel1"></div></div>
+            <div class="reel-slot"><div class="reel-cylinder" id="reel2"></div></div>
+            <div class="reel-slot"><div class="reel-cylinder" id="reel3"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Levier latéral octogonal 3D -->
+      <div class="lever-assembly" id="lever" aria-label="Levier">
+        <div class="lever-plate">
+          <span class="rivet tl"></span>
+          <span class="rivet tr"></span>
+          <span class="rivet bl"></span>
+          <span class="rivet br"></span>
+          <div class="lever-track"></div>
+        </div>
+        <div class="lever-arm-wrap">
+          <div class="lever-shaft"></div>
+          <div class="collar base"></div>
+          <div class="collar neck"></div>
+          <div class="lever-knob"><span class="knob-crest"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Écrin-socle biseauté en velours bordeaux et laiton -->
+    <div class="pedestal-wrap">
+      <div class="pedestal-top"></div>
+      <div class="pedestal-front"></div>
+    </div>
+
+    <!-- Table en marbre noir veiné d'or -->
+    <div class="marble-table"></div>
+
+    <!-- Plaque de résultat gravée (également cliquable pour relancer) -->
+    <div class="result-plaque" id="resultPlaque" onclick="spinMachine()">✦  ·  ✦  ·  ✦</div>
+  </main>
+
+  <script>
+    const REELS_DATA = [
+      ['Embrasser', 'Mordiller', 'Caresser', 'Lécher', 'Souffler', 'Effleurer', 'Attacher', 'Masser'],
+      ['Cou', 'Oreille', 'Cuisses', 'Nuque', 'Bas du dos', 'Fesses', 'Torse', 'Lèvres'],
+      ['30 sec', '1 min', '2 min', 'Au ralenti', 'Yeux bandés', 'Sans les mains', 'Doucement', 'Intense']
+    ];
+
+    const FACETS = 8;
+    const FACE_ANGLE = 360 / FACETS;
+    const RADIUS = 54;
+    const currentAngles = [0, 0, 0];
+    let isSpinning = false;
+
+    /* Génération de la poussière d'or flottante */
+    function initDust() {
+      const layer = document.getElementById('dustLayer');
+      for (let i = 0; i < 18; i++) {
+        const mote = document.createElement('span');
+        mote.className = 'dust-mote';
+        const size = 2 + Math.random() * 3.2;
+        mote.style.width = `${size}px`;
+        mote.style.height = `${size}px`;
+        mote.style.left = `${Math.random() * 100}%`;
+        mote.style.top = `${30 + Math.random() * 68}%`;
+        mote.style.animationDuration = `${7 + Math.random() * 9}s`;
+        mote.style.animationDelay = `${Math.random() * 7}s`;
+        layer.appendChild(mote);
+      }
+    }
+
+    /* Web Audio API : cliquetis mécaniques & carillon doré */
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioEnabled) return null;
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTick(pitch = 560) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(pitch, now);
+      osc.frequency.exponentialRampToValueAtTime(135, now + 0.045);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    function playChime() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+        gain.gain.setValueAtTime(0.001, now + i * 0.08);
+        gain.gain.linearRampToValueAtTime(0.075, now + i * 0.08 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.08 + 0.92);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.08);
+        osc.stop(now + i * 0.08 + 0.96);
+      });
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('audioBtn').classList.toggle('muted', !audioEnabled);
+    }
+
+    function vibrate(pattern) {
+      if (navigator.vibrate) navigator.vibrate(pattern);
+    }
+
+    function initReels() {
+      REELS_DATA.forEach((items, rIdx) => {
+        const el = document.getElementById('reel' + (rIdx + 1));
+        el.innerHTML = '';
+        items.forEach((label, fIdx) => {
+          const face = document.createElement('div');
+          face.className = 'reel-face';
+          face.textContent = label;
+          face.style.transform = `rotateX(${fIdx * FACE_ANGLE}deg) translateZ(${RADIUS}px)`;
+          el.appendChild(face);
+        });
+      });
+    }
+
+    function spinMachine() {
+      if (isSpinning) return;
+      isSpinning = true;
+
+      const assembly = document.getElementById('assembly');
+      const plaque = document.getElementById('resultPlaque');
+
+      plaque.classList.remove('revealed');
+      plaque.textContent = '·  ·  ·';
+
+      assembly.classList.add('lever-active');
+      playTick(390);
+      vibrate(24);
+      setTimeout(() => assembly.classList.remove('lever-active'), 330);
+
+      const chosen = [];
+      const durations = [1650, 2350, 3150];
+
+      [180, 360, 560, 780, 1020, 1300, 1620, 1980, 2340, 2750].forEach((t, i) => {
+        setTimeout(() => playTick(530 + (i % 3) * 65), t);
+      });
+
+      REELS_DATA.forEach((items, rIdx) => {
+        const el = document.getElementById('reel' + (rIdx + 1));
+        const targetIdx = Math.floor(Math.random() * items.length);
+        chosen[rIdx] = items[targetIdx];
+
+        const baseTurns = 360 * (4 + rIdx * 2);
+        const targetMod = (360 - targetIdx * FACE_ANGLE) % 360;
+        const currMod = ((currentAngles[rIdx] % 360) + 360) % 360;
+        const delta = baseTurns + ((targetMod - currMod + 360) % 360);
+
+        currentAngles[rIdx] += delta;
+        el.style.transition = `transform ${durations[rIdx]}ms cubic-bezier(0.16, 0.94, 0.26, 1.07)`;
+        el.style.transform = `rotateX(${currentAngles[rIdx]}deg)`;
+
+        setTimeout(() => vibrate(18), durations[rIdx]);
+      });
+
+      setTimeout(() => {
+        plaque.textContent = `${chosen[0]}  ·  ${chosen[1]}  ·  ${chosen[2]}`;
+        plaque.classList.add('revealed');
+        playChime();
+        vibrate([25, 45, 35]);
+        isSpinning = false;
+      }, durations[2] + 90);
+    }
+
+    /* Glissement vers le bas ou clic sur la sphère carmin */
+    const leverEl = document.getElementById('lever');
+    let dragStartY = null;
+    leverEl.addEventListener('pointerdown', e => { dragStartY = e.clientY; });
+    leverEl.addEventListener('pointerup', () => {
+      if (dragStartY !== null) {
+        dragStartY = null;
+        spinMachine();
+      }
+    });
+    leverEl.addEventListener('pointermove', e => {
+      if (dragStartY !== null && e.clientY - dragStartY > 24) {
+        dragStartY = null;
+        spinMachine();
+      }
+    });
+
+    initDust();
+    initReels();
+  </script>
+</body>
+</html>

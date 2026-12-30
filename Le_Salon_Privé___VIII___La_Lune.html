@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Le Salon Privé — VIII · La Lune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #040203;
+      --velvet-deep: #1a0309;
+      --velvet-crimson: #540f21;
+      --wax-light: #a81c32;
+      --wax-mid: #6e0e1e;
+      --wax-dark: #3b050e;
+      --bronze-deep: #2a1c0b;
+      --brass-brushed: #8a6a32;
+      --gold-champagne: #e8cfa0;
+      --gold-ivory: #fff6dc;
+      --gold-mid: #c9a24b;
+      --gold-dark: #5e4214;
+      --parchment-top: #1c1412;
+      --parchment-bot: #110b0b;
+      --card-bg-top: #f4ead2;
+      --card-bg-bot: #e3d1ab;
+      --card-ink: #1e130c;
+      --font-display: "Cinzel", "Didot", Georgia, serif;
+      --font-serif: "Cormorant Garamond", "Didot", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-void);
+      color: var(--gold-champagne);
+      font-family: var(--font-display);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(20px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+    }
+
+    /* ============================================================
+       1. DECORATIVE BACKGROUND LAYERS (Strictly non-blocking)
+       ============================================================ */
+    .bg-marble {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 74% 50% at 50% 48%, rgba(168, 92, 36, 0.13) 0%, rgba(84, 15, 33, 0.25) 45%, transparent 78%),
+        linear-gradient(124deg, transparent 17%, rgba(232, 207, 160, 0.08) 17.2%, transparent 17.7%),
+        linear-gradient(56deg, transparent 61%, rgba(255, 246, 220, 0.06) 61.18%, transparent 61.65%),
+        linear-gradient(148deg, transparent 41%, rgba(201, 162, 75, 0.05) 41.15%, transparent 41.6%),
+        linear-gradient(180deg, #060304 0%, #0d0306 50%, #030102 100%);
+    }
+
+    .bg-drapes {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-drapes::before,
+    .bg-drapes::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24vw;
+      max-width: 150px;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+    .bg-drapes::before {
+      left: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(5, 1, 2, 0.96) 0%,
+        rgba(64, 11, 24, 0.56) 18%,
+        rgba(92, 17, 36, 0.26) 28%,
+        rgba(16, 3, 6, 0.92) 48%
+      );
+      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    }
+    .bg-drapes::after {
+      right: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(16, 3, 6, 0.92) 0%,
+        rgba(92, 17, 36, 0.26) 20%,
+        rgba(64, 11, 24, 0.56) 30%,
+        rgba(5, 1, 2, 0.96) 48%
+      );
+      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    }
+
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(240, 180, 96, 0.1) 0%, transparent 36%),
+        radial-gradient(circle at 82% 28%, rgba(240, 175, 90, 0.08) 0%, transparent 34%),
+        radial-gradient(circle at 50% 58%, rgba(92, 17, 36, 0.14) 0%, transparent 52%);
+      animation: candleFlicker 5.8s infinite ease-in-out alternate;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.72; }
+      32%  { opacity: 0.98; }
+      60%  { opacity: 0.66; }
+      85%  { opacity: 0.94; }
+      100% { opacity: 0.76; }
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       2. MAIN INTERACTIVE CONTAINER
+       ============================================================ */
+    .scene {
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+      width: 100%;
+      max-width: 420px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    header {
+      text-align: center;
+      pointer-events: none;
+    }
+    .arcana-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      letter-spacing: 0.48em;
+      color: var(--gold-mid);
+      margin-bottom: 2px;
+      padding-left: 0.48em;
+      opacity: 0.92;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 5vw, 1.78rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-champagne) 48%, var(--gold-mid) 82%, var(--brass-brushed) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.94));
+      padding-left: 0.28em;
+    }
+
+    /* ============================================================
+       3. INTENSITY SELECTOR (3 Engraved Brass Seals)
+       ============================================================ */
+    .intensity-bar {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .intensity-btn {
+      position: relative;
+      z-index: 35;
+      flex: 1;
+      max-width: 124px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 75, 0.36);
+      background: rgba(14, 5, 8, 0.78);
+      color: rgba(232, 207, 160, 0.68);
+      font-family: var(--font-display);
+      font-size: clamp(0.64rem, 2.5vw, 0.74rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+    }
+
+    .intensity-btn:active {
+      transform: scale(0.95);
+    }
+
+    .intensity-btn.active {
+      color: var(--gold-ivory);
+      border-color: var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(232, 207, 160, 0.18), rgba(84, 15, 33, 0.44));
+      box-shadow: 0 0 18px rgba(232, 207, 160, 0.24), inset 0 0 10px rgba(255, 246, 220, 0.1);
+    }
+
+    /* ============================================================
+       4. ENVELOPE & STRICT 3-PHASE CHOREOGRAPHY STAGE
+          Phase A (0-550ms):   Seal fades, flap rotates open (z:1)
+          Phase B (550-1050ms): Letter slides straight UP clear of pocket (z:2)
+          Phase C (1050-1500ms): Letter elevates to z:20 & centers IN FRONT
+       ============================================================ */
+    .stage {
+      position: relative;
+      z-index: 25;
+      width: 100%;
+      max-width: 344px;
+      height: 330px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 1100px;
+      margin: 4px 0 8px;
+    }
+
+    .envelope-shell {
+      position: relative;
+      width: 100%;
+      height: 204px;
+      border-radius: 10px;
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 240, 200, 0.015) 0px, transparent 2px, transparent 8px),
+        linear-gradient(165deg, var(--parchment-top) 0%, var(--parchment-bot) 100%);
+      border: 1.5px solid rgba(201, 162, 75, 0.44);
+      box-shadow:
+        0 26px 48px rgba(0, 0, 0, 0.96),
+        inset 0 0 28px rgba(0, 0, 0, 0.8);
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .envelope-shell.resetting {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+
+    /* Inner dark lining (z:1) */
+    .envelope-inner {
+      position: absolute;
+      inset: 2px;
+      border-radius: 8px;
+      background: radial-gradient(circle at 50% 25%, #2a0a13 0%, #0d0407 82%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Confession Card: strictly sequenced through Phase A -> B -> C */
+    .confession-card {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      height: 178px;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(0deg, rgba(94, 66, 20, 0.03) 0px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg-bot) 100%);
+      border: 1px solid rgba(138, 106, 50, 0.65);
+      outline: 1px solid rgba(138, 106, 50, 0.3);
+      outline-offset: -6px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--card-ink);
+      opacity: 0;
+      transform: translateY(0px) scale(0.96);
+      pointer-events: none;
+      cursor: pointer;
+    }
+
+    /* Phase B: slide straight up clear of the top edge of the pocket (z:2) */
+    .envelope-shell.phase-b .confession-card {
+      z-index: 2;
+      opacity: 1;
+      transform: translateY(-206px) scale(0.98);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    /* Phase C: elevate to z-index 20 (absolute foreground) & glide in front of open envelope */
+    .envelope-shell.phase-c .confession-card {
+      z-index: 20;
+      opacity: 1;
+      transform: translateY(-18px) scale(1.03);
+      box-shadow:
+        0 26px 52px rgba(0, 0, 0, 0.9),
+        0 0 36px rgba(232, 207, 160, 0.28);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      pointer-events: auto;
+    }
+
+    .card-ornament {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.35em;
+      color: var(--brass-brushed);
+      margin-bottom: 12px;
+      opacity: 0.88;
+    }
+
+    .card-question {
+      margin: 0;
+      min-height: 3.2em;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.12rem, 4.3vw, 1.28rem);
+      font-weight: 500;
+      line-height: 1.44;
+      color: #20140d;
+      text-wrap: balance;
+    }
+
+    /* Front envelope pocket (z:3) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-pocket::before,
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .envelope-pocket::before {
+      background: linear-gradient(150deg, #1b1313 0%, #100909 100%);
+      clip-path: polygon(0 0, 52% 56%, 0 100%);
+      border-right: 1px solid rgba(201, 162, 75, 0.16);
+    }
+    .envelope-pocket::after {
+      background: linear-gradient(210deg, #1f1615 0%, #100a0a 100%);
+      clip-path: polygon(100% 0, 48% 56%, 100% 100%);
+    }
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #241917 0%, #130c0c 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .envelope-bottom-rim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(201, 162, 75, 0.42) 0%, transparent 12%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%, 99.4% 100%, 50% 48.8%, 0.6% 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Top Flap: z:4 while closed, rotates open in Phase A and drops to z:1 */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      background: linear-gradient(180deg, #2b1e1c 0%, #181010 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0%;
+      transform: rotateX(0deg);
+      transition: transform 0.52s cubic-bezier(0.38, 0, 0.22, 1), z-index 0.01s linear 0.22s;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.68));
+    }
+
+    .envelope-flap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%, 50% 98.4%, 98% 0, 2% 0);
+      background: rgba(201, 162, 75, 0.42);
+      pointer-events: none;
+    }
+
+    .envelope-shell.phase-a .envelope-flap,
+    .envelope-shell.phase-b .envelope-flap,
+    .envelope-shell.phase-c .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Interactive 3D Crimson Wax Seal Button */
+    .wax-seal-btn {
+      position: absolute;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background:
+        radial-gradient(circle at 34% 28%, var(--wax-light) 0%, var(--wax-mid) 52%, var(--wax-dark) 100%);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.9),
+        0 0 0 3px rgba(92, 12, 24, 0.72),
+        inset 0 2px 6px rgba(255, 190, 200, 0.28),
+        inset 0 -4px 10px rgba(20, 2, 5, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      z-index: 30;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .wax-seal-btn:active {
+      transform: translateX(-50%) scale(0.92);
+    }
+
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(232, 207, 160, 0.42);
+      pointer-events: none;
+    }
+
+    .wax-seal-btn svg {
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.82));
+    }
+
+    .envelope-shell.phase-a .wax-seal-btn,
+    .envelope-shell.phase-b .wax-seal-btn,
+    .envelope-shell.phase-c .wax-seal-btn {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.16) rotate(10deg);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    /* Invisible full-envelope tap area while sealed */
+    .envelope-tap-overlay {
+      position: absolute;
+      inset: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 28;
+      pointer-events: auto;
+      touch-action: manipulation;
+      border-radius: 10px;
+    }
+    .envelope-shell.phase-a .envelope-tap-overlay,
+    .envelope-shell.phase-b .envelope-tap-overlay,
+    .envelope-shell.phase-c .envelope-tap-overlay {
+      pointer-events: none;
+      display: none;
+    }
+
+    /* ============================================================
+       5. FALLBACK BUTTON, VERDICT SEALS & BRASS COUNTER
+       ============================================================ */
+    .verdict-area {
+      position: relative;
+      z-index: 30;
+      width: 100%;
+      max-width: 332px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .open-fallback-btn {
+      position: relative;
+      z-index: 40;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 207, 160, 0.44);
+      background: rgba(18, 6, 10, 0.82);
+      color: var(--gold-champagne);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.75);
+      transition: opacity 0.3s ease, transform 0.14s ease, border-color 0.2s ease;
+    }
+    .open-fallback-btn:active {
+      transform: scale(0.95);
+      border-color: var(--gold-ivory);
+    }
+    .open-fallback-btn.hidden {
+      display: none;
+    }
+
+    .verdict-row {
+      width: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .verdict-row.visible {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .verdict-btn {
+      position: relative;
+      z-index: 40;
+      flex: 1;
+      padding: 13px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: clamp(0.72rem, 2.8vw, 0.8rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .verdict-btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-fullmoon {
+      border: 1px solid var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(232, 207, 160, 0.22), rgba(84, 15, 33, 0.42));
+      color: var(--gold-ivory);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.82), inset 0 0 12px rgba(255, 246, 220, 0.12);
+    }
+
+    .btn-eclipse {
+      border: 1px solid rgba(201, 162, 75, 0.38);
+      background: rgba(14, 5, 8, 0.84);
+      color: rgba(232, 207, 160, 0.78);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.82);
+    }
+
+    /* Engraved Brass Counter Plaque */
+    .counter-plaque {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 240, 200, 0.02) 0px, transparent 2px, transparent 6px),
+        linear-gradient(180deg, #16090c 0%, #090305 100%);
+      border: 1px solid rgba(201, 162, 75, 0.42);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.86), inset 0 0 10px rgba(201, 162, 75, 0.08);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-champagne);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    .counter-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .counter-sep {
+      width: 1px;
+      height: 12px;
+      background: rgba(201, 162, 75, 0.32);
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative non-blocking background layers -->
+  <div class="bg-marble"></div>
+  <div class="bg-drapes"></div>
+  <div class="candle-glow"></div>
+  <canvas id="dustCanvas"></canvas>
+
+  <main class="scene">
+    <header>
+      <span class="arcana-num">VIII</span>
+      <h1>La Lune</h1>
+    </header>
+
+    <!-- Intensity Selector -->
+    <nav class="intensity-bar" aria-label="Intensité">
+      <button class="intensity-btn active" type="button" data-tier="douce">Douce</button>
+      <button class="intensity-btn" type="button" data-tier="troublante">Troublante</button>
+      <button class="intensity-btn" type="button" data-tier="sans_filtre">Sans filtre</button>
+    </nav>
+
+    <!-- Centerpiece Sealed Parchment Envelope -->
+    <div class="stage">
+      <div class="envelope-shell" id="envelopeShell">
+        <div class="envelope-inner"></div>
+
+        <!-- Sliding Confession Card (no intensity label, no cursor bar) -->
+        <article class="confession-card" id="confessionCard" aria-live="polite">
+          <span class="card-ornament">☽ · ✦ · ☾</span>
+          <p class="card-question" id="cardQuestion"></p>
+        </article>
+
+        <div class="envelope-pocket"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-bottom-rim"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Full-envelope tap overlay while sealed -->
+        <button class="envelope-tap-overlay" id="envelopeTap" type="button" aria-label="Briser le sceau"></button>
+
+        <!-- 3D Crimson Wax Seal -->
+        <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="Briser le sceau de cire">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path
+              d="M38 14 C27 16, 19 25, 19 35 C19 46, 28 54, 39 54 C44 54, 49 52, 52 48 C46 50, 39 48, 34 43 C29 38, 28 29, 32 22 C34 19, 36 16, 38 14 Z"
+              fill="#f0d799"
+              stroke="#fff4d4"
+              stroke-width="1.2"
+            />
+            <circle cx="44" cy="22" r="2.2" fill="#fff4d4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Fallback Open Button, Verdict Seals & Engraved Brass Counter -->
+    <section class="verdict-area">
+      <button class="open-fallback-btn" id="openFallbackBtn" type="button">Briser le sceau</button>
+
+      <div class="verdict-row" id="verdictRow">
+        <button class="verdict-btn btn-fullmoon" id="btnFullMoon" type="button">
+          <span aria-hidden="true">●</span>
+          <span>Lune pleine</span>
+        </button>
+        <button class="verdict-btn btn-eclipse" id="btnEclipse" type="button">
+          <span aria-hidden="true">◐</span>
+          <span>Éclipse</span>
+        </button>
+      </div>
+
+      <div class="counter-plaque" aria-label="Compteur des confessions">
+        <span class="counter-item" title="Lune pleine">
+          <span aria-hidden="true">●</span>
+          <span id="fullMoonCount">0</span>
+        </span>
+        <span class="counter-sep" aria-hidden="true"></span>
+        <span class="counter-item" title="Éclipse">
+          <span aria-hidden="true">◐</span>
+          <span id="eclipseCount">0</span>
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ============================================================
+       1. CURATED FRENCH CONFESSION DECKS (12 per tier = 36 total)
+       ============================================================ */
+    const DECKS = {
+      douce: [
+        "Quel petit détail chez quelqu'un te désarme immédiatement ?",
+        "Quel souvenir nocturne reviens-tu parfois revivre en silence ?",
+        "Quel est le plus beau compliment que l'on t'ait jamais fait sans le savoir ?",
+        "Quel endroit te donne instantanément envie de baisser la voix ?",
+        "Qu'est-ce qui te fait perdre la notion du temps sans aucun effort ?",
+        "Quel regard as-tu déjà croisé et jamais vraiment oublié ?",
+        "Quelle chanson change immédiatement l'atmosphère d'une pièce pour toi ?",
+        "Qu'est-ce que tu remarques en premier quand tu entres dans une pièce ?",
+        "Quel est le luxe le plus discret auquel tu ne renoncerais pas ?",
+        "Quelle promesse silencieuse t'es-tu faite cette année ?",
+        "Quel moment de la journée te ressemble le plus ?",
+        "Quelle phrase aimerais-tu entendre ce soir ?"
+      ],
+      troublante: [
+        "As-tu déjà prolongé un silence exprès pour voir ce que l'autre ferait ?",
+        "Quelle part de toi caches-tu le plus soigneusement sous un sourire ?",
+        "As-tu déjà regretté d'avoir été trop raisonnable au mauvais moment ?",
+        "Quel risque émotionnel as-tu évité par fierté ?",
+        "Quelle tentation t'a récemment surpris(e) par sa force ?",
+        "As-tu déjà fait semblant de ne pas comprendre un sous-entendu évident ?",
+        "Quel secret minuscule n'as-tu jamais pris la peine de révéler ?",
+        "À quel moment as-tu su que tu plaisais à quelqu'un avant qu'il ne parle ?",
+        "Quelle vérité sur toi les gens mettent-ils le plus de temps à deviner ?",
+        "As-tu déjà envoyé un message tard le soir en espérant une réponse précise ?",
+        "Qu'est-ce qui t'attire le plus : le mystère ou l'évidence ?",
+        "Quelle frontière invisible as-tu déjà frôlée sans la franchir ?"
+      ],
+      sans_filtre: [
+        "Quelle est la pensée la plus inavouable que tu aies eue cette semaine ?",
+        "As-tu déjà menti par omission pour préserver un jeu de séduction ?",
+        "Quel est le plus grand vertige que tu aies ressenti dans une relation ?",
+        "Quelle règle as-tu déjà enfreinte uniquement pour le frisson ?",
+        "Y a-t-il quelqu'un à qui tu n'as jamais dit tout ce que tu pensais vraiment ?",
+        "Quel désir gardes-tu encore derrière une porte fermée ?",
+        "Quelle est la chose la plus audacieuse que tu aies faite sur un coup de tête ?",
+        "As-tu déjà joué un rôle entier pour tester les limites de l'autre ?",
+        "Qu'est-ce que tu n'avouerais qu'à la lueur d'une seule bougie ?",
+        "Quel aveu te ferait rougir si tu devais le lire à voix haute ?",
+        "As-tu déjà eu envie que quelqu'un devine ce que tu refusais de dire ?",
+        "Quelle part d'ombre chez l'autre t'intrigue plus que sa lumière ?"
+      ]
+    };
+
+    /* ============================================================
+       2. CRYPTOGRAPHIC FISHER-YATES SHUFFLE BAG PER INTENSITY
+       ============================================================ */
+    const bags = {
+      douce: [],
+      troublante: [],
+      sans_filtre: []
+    };
+    const lastIndex = {
+      douce: -1,
+      troublante: -1,
+      sans_filtre: -1
+    };
+
+    function cryptoRandomInt(maxExclusive) {
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          return arr[0] % maxExclusive;
+        }
+      } catch (e) {}
+      return Math.floor(Math.random() * maxExclusive);
+    }
+
+    function refillBag(tier) {
+      const len = DECKS[tier].length;
+      const bag = Array.from({ length: len }, (_, i) => i);
+      for (let i = bag.length - 1; i > 0; i--) {
+        const j = cryptoRandomInt(i + 1);
+        const tmp = bag[i];
+        bag[i] = bag[j];
+        bag[j] = tmp;
+      }
+      if (bag.length > 1 && bag[bag.length - 1] === lastIndex[tier]) {
+        const swap = cryptoRandomInt(bag.length - 1);
+        const tmp = bag[bag.length - 1];
+        bag[bag.length - 1] = bag[swap];
+        bag[swap] = tmp;
+      }
+      bags[tier] = bag;
+    }
+
+    function drawQuestion(tier) {
+      if (bags[tier].length === 0) {
+        refillBag(tier);
+      }
+      const idx = bags[tier].pop();
+      lastIndex[tier] = idx;
+      return DECKS[tier][idx];
+    }
+
+    /* ============================================================
+       3. HAPTICS ONLY (TOTAL SILENCE)
+       ============================================================ */
+    function vibrate(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       4. UI STATE, 3-PHASE OPENING CHOREOGRAPHY & CURSORLESS TYPEWRITER
+       ============================================================ */
+    const envelopeShell = document.getElementById('envelopeShell');
+    const confessionCard = document.getElementById('confessionCard');
+    const waxSealBtn = document.getElementById('waxSealBtn');
+    const envelopeTap = document.getElementById('envelopeTap');
+    const openFallbackBtn = document.getElementById('openFallbackBtn');
+    const cardQuestion = document.getElementById('cardQuestion');
+    const verdictRow = document.getElementById('verdictRow');
+    const btnFullMoon = document.getElementById('btnFullMoon');
+    const btnEclipse = document.getElementById('btnEclipse');
+    const fullMoonCount = document.getElementById('fullMoonCount');
+    const eclipseCount = document.getElementById('eclipseCount');
+    const intensityBtns = document.querySelectorAll('.intensity-btn');
+
+    let currentTier = 'douce';
+    let isOpened = false;
+    let isResetting = false;
+    let fullMoonTotal = 0;
+    let eclipseTotal = 0;
+    let typewriterTimer = null;
+    let phaseTimers = [];
+    let isTyping = false;
+    let activeFullText = '';
+
+    function clearAllTimers() {
+      phaseTimers.forEach((id) => clearTimeout(id));
+      phaseTimers = [];
+      if (typewriterTimer) {
+        clearTimeout(typewriterTimer);
+        typewriterTimer = null;
+      }
+      isTyping = false;
+    }
+
+    function finishTypewriterImmediately() {
+      if (!isTyping) return;
+      if (typewriterTimer) {
+        clearTimeout(typewriterTimer);
+        typewriterTimer = null;
+      }
+      isTyping = false;
+      cardQuestion.textContent = activeFullText;
+      verdictRow.classList.add('visible');
+    }
+
+    function startTypewriter(text) {
+      if (typewriterTimer) {
+        clearTimeout(typewriterTimer);
+        typewriterTimer = null;
+      }
+      activeFullText = text;
+      isTyping = true;
+      cardQuestion.textContent = '';
+
+      let i = 0;
+
+      function step() {
+        if (!isTyping || !isOpened) return;
+        if (i < text.length) {
+          const ch = text.charAt(i);
+          cardQuestion.textContent += ch;
+          i += 1;
+
+          let delay = 30 + Math.floor(Math.random() * 12);
+          if (ch === ',' || ch === ';' || ch === ':') delay += 110;
+          else if (ch === '.' || ch === '?' || ch === '!') delay += 170;
+
+          typewriterTimer = setTimeout(step, delay);
+        } else {
+          isTyping = false;
+          verdictRow.classList.add('visible');
+        }
+      }
+
+      step();
+    }
+
+    function breakSeal() {
+      if (isOpened || isResetting) return;
+      isOpened = true;
+      clearAllTimers();
+      vibrate([12, 24]);
+
+      const question = `« ${drawQuestion(currentTier)} »`;
+      cardQuestion.textContent = '';
+      verdictRow.classList.remove('visible');
+      openFallbackBtn.classList.add('hidden');
+
+      // Phase A (0 -> 550ms): Wax seal fades, flap rotates open (z:1) while card stays tucked inside (z:2)
+      envelopeShell.classList.add('phase-a');
+
+      // Phase B (550ms -> 1050ms): Letter slides straight upward clear of the pocket edge
+      phaseTimers.push(setTimeout(() => {
+        if (!isOpened) return;
+        envelopeShell.classList.add('phase-b');
+      }, 550));
+
+      // Phase C (1050ms -> 1500ms): Letter elevates to z:20 and centers cleanly IN FRONT of the envelope
+      phaseTimers.push(setTimeout(() => {
+        if (!isOpened) return;
+        envelopeShell.classList.add('phase-c');
+      }, 1050));
+
+      // Once settled in the foreground, begin cursorless character-by-character reveal
+      phaseTimers.push(setTimeout(() => {
+        if (!isOpened) return;
+        startTypewriter(question);
+      }, 1520));
+    }
+
+    function resetEnvelope() {
+      if (isResetting) return;
+      isResetting = true;
+      clearAllTimers();
+      verdictRow.classList.remove('visible');
+      envelopeShell.classList.add('resetting');
+
+      setTimeout(() => {
+        envelopeShell.classList.remove('phase-a', 'phase-b', 'phase-c');
+        cardQuestion.textContent = '';
+        isOpened = false;
+        void envelopeShell.offsetWidth;
+        envelopeShell.classList.remove('resetting');
+        openFallbackBtn.classList.remove('hidden');
+        isResetting = false;
+      }, 360);
+    }
+
+    function handleVerdict(type) {
+      if (!isOpened || isResetting) return;
+      vibrate(10);
+
+      if (type === 'fullmoon') {
+        fullMoonTotal += 1;
+        fullMoonCount.textContent = String(fullMoonTotal);
+      } else {
+        eclipseTotal += 1;
+        eclipseCount.textContent = String(eclipseTotal);
+      }
+      resetEnvelope();
+    }
+
+    waxSealBtn.addEventListener('click', breakSeal);
+    envelopeTap.addEventListener('click', breakSeal);
+    openFallbackBtn.addEventListener('click', breakSeal);
+    confessionCard.addEventListener('click', () => {
+      if (isOpened && isTyping) {
+        finishTypewriterImmediately();
+      }
+    });
+    btnFullMoon.addEventListener('click', () => handleVerdict('fullmoon'));
+    btnEclipse.addEventListener('click', () => handleVerdict('eclipse'));
+
+    intensityBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tier = btn.dataset.tier;
+        if (!tier || tier === currentTier) return;
+        vibrate(8);
+        currentTier = tier;
+        intensityBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        if (isOpened) {
+          resetEnvelope();
+        }
+      });
+    });
+
+    /* ============================================================
+       5. FLOATING GOLD DUST CANVAS (z-index: 0, pointer-events: none)
+       ============================================================ */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      if (!canvas) return;
+      const dCtx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const motes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.7 + Math.random() * 1.8,
+        vy: -(0.12 + Math.random() * 0.24),
+        vx: (Math.random() - 0.5) * 0.14,
+        alpha: 0.18 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function animate(time) {
+        dCtx.clearRect(0, 0, width, height);
+        motes.forEach((m) => {
+          m.y += m.vy;
+          m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
+          if (m.y < -10) {
+            m.y = height + 10;
+            m.x = Math.random() * width;
+          }
+          const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
+          dCtx.beginPath();
+          dCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          dCtx.fillStyle = `rgba(232, 207, 160, ${glow.toFixed(3)})`;
+          dCtx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDustCanvas);
+    } else {
+      initDustCanvas();
+    }
+  </script>
+</body>
+</html>

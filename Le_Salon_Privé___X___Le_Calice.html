@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Le Salon Privé — X · Le Calice</title>
+  <style>
+    :root {
+      --bg-void: #040203;
+      --velvet-deep: #1a0309;
+      --velvet-crimson: #540f21;
+      --ruby-glow: #b51f33;
+      --ruby-bright: #e04f64;
+      --brass-dark: #4c3513;
+      --brass-brushed: #8a6a32;
+      --gold-mid: #c9a24b;
+      --gold-champagne: #e8cf8a;
+      --gold-ivory: #fff6dc;
+      --font-display: "Cinzel", "Trajan Pro", "Didot", "Bodoni MT", Georgia, serif;
+      --font-serif: "Cormorant Garamond", "Playfair Display", "Didot", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-void);
+      color: var(--gold-champagne);
+      font-family: var(--font-display);
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(22px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+    }
+
+    /* ============================================================
+       1. DECORATIVE BACKGROUND LAYERS (100% Offline, non-blocking)
+       ============================================================ */
+    .bg-marble {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 76% 54% at 50% 48%, rgba(168, 92, 36, 0.14) 0%, rgba(84, 15, 33, 0.28) 46%, transparent 82%),
+        linear-gradient(124deg, transparent 17%, rgba(232, 207, 138, 0.075) 17.2%, transparent 17.65%),
+        linear-gradient(56deg, transparent 61%, rgba(255, 246, 220, 0.055) 61.18%, transparent 61.6%),
+        linear-gradient(148deg, transparent 41%, rgba(201, 162, 75, 0.05) 41.15%, transparent 41.55%),
+        linear-gradient(180deg, #060304 0%, #0d0306 50%, #030102 100%);
+    }
+
+    .bg-drapes {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg-drapes::before,
+    .bg-drapes::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24vw;
+      max-width: 160px;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    .bg-drapes::before {
+      left: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(5, 1, 2, 0.96) 0%,
+        rgba(64, 11, 24, 0.56) 18%,
+        rgba(92, 17, 36, 0.26) 28%,
+        rgba(16, 3, 6, 0.92) 48%
+      );
+      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    }
+    .bg-drapes::after {
+      right: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(16, 3, 6, 0.92) 0%,
+        rgba(92, 17, 36, 0.26) 20%,
+        rgba(64, 11, 24, 0.56) 30%,
+        rgba(5, 1, 2, 0.96) 48%
+      );
+      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    }
+
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(240, 180, 96, 0.11) 0%, transparent 36%),
+        radial-gradient(circle at 82% 28%, rgba(240, 175, 90, 0.09) 0%, transparent 34%),
+        radial-gradient(circle at 50% 54%, rgba(92, 17, 36, 0.18) 0%, transparent 56%);
+      animation: candleFlicker 5.6s infinite ease-in-out alternate;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.72; }
+      32%  { opacity: 0.98; }
+      60%  { opacity: 0.66; }
+      85%  { opacity: 0.95; }
+      100% { opacity: 0.76; }
+    }
+
+    /* Dramatic crimson chiaroscuro pulse on poisoned reveal */
+    .crimson-pulse {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(181, 31, 51, 0.52) 0%, rgba(84, 15, 33, 0.38) 44%, rgba(4, 2, 3, 0.82) 100%);
+      transition: opacity 0.85s ease;
+    }
+    body.poisoned-state .crimson-pulse {
+      opacity: 1;
+      animation: rubyBreathe 3.2s infinite ease-in-out;
+    }
+    @keyframes rubyBreathe {
+      0%, 100% { opacity: 0.8; }
+      50%      { opacity: 1; }
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       2. MAIN STAGE & HEADER
+       ============================================================ */
+    .scene {
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+      width: 100%;
+      max-width: 480px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header {
+      text-align: center;
+      pointer-events: none;
+    }
+    .arcana-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      letter-spacing: 0.52em;
+      color: var(--gold-mid);
+      margin-bottom: 2px;
+      padding-left: 0.52em;
+      opacity: 0.94;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.36rem, 5.2vw, 1.92rem);
+      font-weight: 400;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-champagne) 48%, var(--gold-mid) 82%, var(--brass-brushed) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.95));
+      padding-left: 0.32em;
+    }
+
+    /* ============================================================
+       3. RITUAL TABLE CIRCLE & 6 REALISTIC SCULPTED CHALICES
+       ============================================================ */
+    .ritual-ring {
+      position: relative;
+      width: min(92vw, 410px);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    /* Polished dark obsidian tabletop surface with inlaid antique brass rings */
+    /* Central Antique Brass Astrolabe / Rosette Medallion */
+    .center-medallion {
+      position: relative;
+      z-index: 15;
+      width: 33%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 36% 28%, rgba(255, 240, 200, 0.14) 0%, rgba(28, 12, 16, 0.92) 48%, #070304 100%);
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.96),
+        0 0 22px rgba(201, 162, 75, 0.14),
+        inset 0 0 24px rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      transition: box-shadow 0.65s ease, transform 0.65s ease;
+    }
+
+    .medallion-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      transition: filter 0.65s ease;
+    }
+
+    .medallion-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .center-medallion.sealed {
+      box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.96),
+        0 0 42px rgba(181, 31, 51, 0.65),
+        inset 0 0 26px rgba(181, 31, 51, 0.36);
+      transform: scale(1.06);
+    }
+
+    .center-medallion.sealed .medallion-svg {
+      filter: drop-shadow(0 0 10px rgba(224, 79, 100, 0.55));
+    }
+
+    .center-medallion.sealed .medallion-ring-stroke {
+      stroke: url(#medallionRubyGrad);
+    }
+
+    .medallion-prob {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 5.2vw, 1.82rem);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      color: var(--gold-ivory);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(232, 207, 138, 0.32);
+      transition: opacity 0.35s ease;
+    }
+
+    .medallion-hairline {
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 207, 138, 0.68), transparent);
+      margin: 2px auto;
+    }
+
+    .medallion-verdict {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      max-width: 92%;
+    }
+    .medallion-verdict-title {
+      font-family: var(--font-display);
+      font-size: clamp(0.46rem, 1.7vw, 0.56rem);
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      color: #ffdce2;
+      line-height: 1.3;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .medallion-hairline {
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 207, 138, 0.68), transparent);
+      margin: 2px auto;
+    }
+
+    .medallion-verdict {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .medallion-verdict-title {
+      font-family: var(--font-display);
+      font-size: clamp(0.54rem, 2vw, 0.66rem);
+      letter-spacing: 0.18em;
+      padding-left: 0.18em;
+      color: #ffdce2;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+    .medallion-verdict-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(0.66rem, 2.4vw, 0.78rem);
+      color: rgba(232, 207, 138, 0.92);
+      line-height: 1.2;
+    }
+
+    .center-medallion.sealed .medallion-prob,
+    .center-medallion.sealed .medallion-hairline {
+      display: none;
+    }
+    .center-medallion.sealed .medallion-verdict {
+      display: flex;
+      animation: fadeInSoft 0.6s ease forwards;
+    }
+
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Realistic Standing Chalice Button (no flat circle border!) */
+    .chalice-btn {
+      position: absolute;
+      z-index: 25;
+      width: 22.5%;
+      aspect-ratio: 72 / 112;
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transform: translate(-50%, -50%) translateY(0) scale(1);
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.9));
+      transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        filter 0.45s ease;
+    }
+
+    .chalice-btn svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    /* Hover lift on pointer devices */
+    @media (hover: hover) {
+      .chalice-btn:not(:disabled):hover {
+        transform: translate(-50%, -50%) translateY(-6px) scale(1.06);
+        filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 14px rgba(232, 207, 138, 0.32));
+      }
+    }
+
+    .chalice-btn:not(:disabled):active {
+      transform: translate(-50%, -50%) translateY(-2px) scale(0.95);
+    }
+
+    /* Safe drinking animation: warm liquid gold aura */
+    .chalice-btn.drinking-safe {
+      transform: translate(-50%, -50%) translateY(-8px) scale(1.12);
+      filter: drop-shadow(0 0 24px rgba(255, 232, 165, 0.85)) drop-shadow(0 0 42px rgba(201, 162, 75, 0.55));
+    }
+
+    /* Suspenseful ~1.6s reveal state: elevated chosen chalice with heartbeat pulse */
+    .chalice-btn.revealing {
+      z-index: 32;
+      cursor: default;
+      animation: suspensePulse 1.6s ease-in-out forwards;
+    }
+    @keyframes suspensePulse {
+      0% {
+        transform: translate(-50%, -50%) translateY(-4px) scale(1.04);
+        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 12px rgba(232, 207, 138, 0.35));
+      }
+      28% {
+        transform: translate(-50%, -50%) translateY(-10px) scale(1.12);
+        filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 28px rgba(255, 232, 165, 0.72));
+      }
+      50% {
+        transform: translate(-50%, -50%) translateY(-7px) scale(1.07);
+        filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.94)) drop-shadow(0 0 16px rgba(232, 207, 138, 0.42));
+      }
+      76% {
+        transform: translate(-50%, -50%) translateY(-11px) scale(1.14);
+        filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 32px rgba(255, 238, 182, 0.82));
+      }
+      100% {
+        transform: translate(-50%, -50%) translateY(-9px) scale(1.1);
+        filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 24px rgba(232, 207, 138, 0.6));
+      }
+    }
+
+    /* Dimmed bystanders during the suspenseful pause */
+    .chalice-btn.dimmed {
+      cursor: default;
+      opacity: 0.28;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.85)) brightness(0.68);
+    }
+
+    /* Revealed SAFE ("pur") state */
+    .chalice-btn.safe {
+      cursor: default;
+      opacity: 0.38;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.85)) saturate(0.45);
+    }
+    .chalice-btn.safe .liquid-layer {
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    /* Poisoned revealed state: ruby-crimson glow rising from liquid & rim */
+    .chalice-btn.poisoned {
+      cursor: default;
+      z-index: 35;
+      transform: translate(-50%, -50%) translateY(-10px) scale(1.22);
+      filter:
+        drop-shadow(0 0 22px rgba(224, 79, 100, 0.9))
+        drop-shadow(0 0 48px rgba(181, 31, 51, 0.72));
+    }
+    .chalice-btn.poisoned .liquid-layer {
+      opacity: 1;
+    }
+    .chalice-btn.poisoned .liquid-fill {
+      fill: url(#rubyElixirGrad);
+    }
+    .chalice-btn.poisoned .liquid-meniscus {
+      fill: #ff7b8e;
+      opacity: 0.75;
+    }
+    .chalice-btn.poisoned .poison-aura {
+      opacity: 0.95;
+      animation: elixirPulse 2s infinite ease-in-out;
+    }
+    @keyframes elixirPulse {
+      0%, 100% { opacity: 0.65; }
+      50%      { opacity: 1; }
+    }
+
+    /* Faded bystanders once poisoned chalice is revealed */
+    .chalice-btn.faded {
+      cursor: default;
+      opacity: 0.2;
+      filter: grayscale(0.6) brightness(0.65);
+    }
+
+    /* ============================================================
+       4. FLEETING SENSUAL WHISPER & NEW DRAW BUTTON
+       ============================================================ */
+    .footer-area {
+      width: 100%;
+      max-width: 340px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    .whisper {
+      margin: 0;
+      min-height: 24px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      letter-spacing: 0.05em;
+      color: rgba(232, 207, 138, 0.9);
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      pointer-events: none;
+    }
+    .whisper.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-reshuffle {
+      padding: 13px 32px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(232, 207, 138, 0.18), rgba(84, 15, 33, 0.52));
+      color: var(--gold-ivory);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.88), inset 0 0 14px rgba(201, 162, 75, 0.14);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .btn-reshuffle.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .btn-reshuffle:active {
+      transform: scale(0.95);
+      border-color: var(--gold-ivory);
+    }
+  </style>
+</head>
+<body>
+  <!-- Hidden Shared SVG Gradients for Realistic Sculpted Metallic Chalices -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Outer bowl / stem burnished antique gold horizontal metallic sheen -->
+      <linearGradient id="goldBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%"   stop-color="#3c260a"/>
+        <stop offset="14%"  stop-color="#9e762c"/>
+        <stop offset="28%"  stop-color="#fff2c4"/>
+        <stop offset="42%"  stop-color="#d7af58"/>
+        <stop offset="62%"  stop-color="#7c5619"/>
+        <stop offset="82%"  stop-color="#2e1b06"/>
+        <stop offset="93%"  stop-color="#c39a44"/>
+        <stop offset="100%" stop-color="#3a2409"/>
+      </linearGradient>
+
+      <!-- Rim & knop sharper specular brass -->
+      <linearGradient id="goldRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%"   stop-color="#5d3f12"/>
+        <stop offset="25%"  stop-color="#fff9e2"/>
+        <stop offset="50%"  stop-color="#b88b35"/>
+        <stop offset="78%"  stop-color="#432b0a"/>
+        <stop offset="100%" stop-color="#dfba68"/>
+      </linearGradient>
+
+      <!-- Inner bowl obsidian shadow cavity -->
+      <radialGradient id="innerBowlGrad" cx="50%" cy="68%" r="60%">
+        <stop offset="0%"   stop-color="#240b10"/>
+        <stop offset="58%"  stop-color="#0b0406"/>
+        <stop offset="100%" stop-color="#020102"/>
+      </radialGradient>
+
+      <!-- Default dark wine / elixir gradient -->
+      <radialGradient id="darkElixirGrad" cx="46%" cy="35%" r="68%">
+        <stop offset="0%"   stop-color="#7a152a"/>
+        <stop offset="55%"  stop-color="#350610"/>
+        <stop offset="100%" stop-color="#140105"/>
+      </radialGradient>
+
+      <!-- Poisoned glowing ruby-crimson elixir -->
+      <radialGradient id="rubyElixirGrad" cx="48%" cy="38%" r="66%">
+        <stop offset="0%"   stop-color="#ff6b81"/>
+        <stop offset="45%"  stop-color="#c41932"/>
+        <stop offset="100%" stop-color="#4d040f"/>
+      </radialGradient>
+
+      <!-- Soft crimson rising glow for poisoned reveal -->
+      <radialGradient id="poisonAuraGrad" cx="50%" cy="65%" r="55%">
+        <stop offset="0%"   stop-color="rgba(224,79,100,0.72)"/>
+        <stop offset="55%"  stop-color="rgba(181,31,51,0.34)"/>
+        <stop offset="100%" stop-color="rgba(181,31,51,0)"/>
+      </radialGradient>
+
+      <!-- Base pedestal shadow -->
+      <radialGradient id="contactShadowGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%"   stop-color="rgba(0,0,0,0.92)"/>
+        <stop offset="60%"  stop-color="rgba(0,0,0,0.52)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+
+      <!-- Medallion antique brass & ruby gradients -->
+      <linearGradient id="medallionBrassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"   stop-color="#fff4cf"/>
+        <stop offset="28%"  stop-color="#cfa850"/>
+        <stop offset="56%"  stop-color="#7c5618"/>
+        <stop offset="82%"  stop-color="#e8cf8a"/>
+        <stop offset="100%" stop-color="#5d3e11"/>
+      </linearGradient>
+
+      <linearGradient id="medallionRubyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%"   stop-color="#ff99a8"/>
+        <stop offset="40%"  stop-color="#c93247"/>
+        <stop offset="75%"  stop-color="#6b101e"/>
+        <stop offset="100%" stop-color="#e04f64"/>
+      </linearGradient>
+
+      <radialGradient id="medallionGlassGrad" cx="38%" cy="30%" r="68%">
+        <stop offset="0%"   stop-color="rgba(255, 232, 178, 0.18)"/>
+        <stop offset="42%"  stop-color="rgba(26, 11, 14, 0.88)"/>
+        <stop offset="100%" stop-color="rgba(5, 2, 3, 0.98)"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Decorative non-blocking background layers -->
+  <div class="bg-marble"></div>
+  <div class="bg-drapes"></div>
+  <div class="candle-glow"></div>
+  <div class="crimson-pulse"></div>
+  <canvas id="dustCanvas"></canvas>
+
+  <main class="scene">
+    <header>
+      <span class="arcana-num">X</span>
+      <h1>Le Calice</h1>
+    </header>
+
+    <!-- Circle of 6 Realistic Sculpted Venetian Chalices -->
+    <section class="ritual-ring" id="ritualRing" aria-label="Cercle des six calices">
+      <div class="center-medallion" id="centerMedallion" aria-live="polite">
+        <!-- Ornate Venetian Brass Astrolabe / Rosette Inline SVG -->
+        <svg class="medallion-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="80" cy="80" r="76" fill="url(#medallionGlassGrad)"/>
+          <circle class="medallion-ring-stroke" cx="80" cy="80" r="76" stroke="url(#medallionBrassGrad)" stroke-width="2.2"/>
+          <circle class="medallion-ring-stroke" cx="80" cy="80" r="70" stroke="url(#medallionBrassGrad)" stroke-width="0.9" opacity="0.72"/>
+          <circle cx="80" cy="80" r="61" stroke="rgba(232,207,138,0.28)" stroke-width="0.7" stroke-dasharray="2 3"/>
+          <circle class="medallion-ring-stroke" cx="80" cy="80" r="54" stroke="url(#medallionBrassGrad)" stroke-width="0.8" opacity="0.58"/>
+          <!-- 12 delicate compass / star ticks -->
+          <g stroke="#e8cf8a" stroke-linecap="round" opacity="0.78">
+            <line x1="80" y1="7"  x2="80" y2="17" stroke-width="1.3"/>
+            <line x1="80" y1="143" x2="80" y2="153" stroke-width="1.3"/>
+            <line x1="7"  y1="80" x2="17" y2="80" stroke-width="1.3"/>
+            <line x1="143" y1="80" x2="153" y2="80" stroke-width="1.3"/>
+            <line x1="116.5" y1="16.8" x2="112" y2="24.6" stroke-width="0.9"/>
+            <line x1="48" y1="135.4" x2="43.5" y2="143.2" stroke-width="0.9"/>
+            <line x1="143.2" y1="43.5" x2="135.4" y2="48" stroke-width="0.9"/>
+            <line x1="24.6" y1="112" x2="16.8" y2="116.5" stroke-width="0.9"/>
+            <line x1="143.2" y1="116.5" x2="135.4" y2="112" stroke-width="0.9"/>
+            <line x1="24.6" y1="48" x2="16.8" y2="43.5" stroke-width="0.9"/>
+            <line x1="116.5" y1="143.2" x2="112" y2="135.4" stroke-width="0.9"/>
+            <line x1="48" y1="24.6" x2="43.5" y2="16.8" stroke-width="0.9"/>
+          </g>
+          <!-- 4 fine engraved diamond accents at cardinal points -->
+          <g fill="#fff4cf" opacity="0.88">
+            <path d="M80 18 L83 22 L80 26 L77 22 Z"/>
+            <path d="M80 134 L83 138 L80 142 L77 138 Z"/>
+            <path d="M18 80 L22 77 L26 80 L22 83 Z"/>
+            <path d="M134 80 L138 77 L142 80 L138 83 Z"/>
+          </g>
+          <!-- Subtle inner bevel highlight -->
+          <path d="M36 44 A56 56 0 0 1 116 36" stroke="rgba(255,246,220,0.22)" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="medallion-content">
+          <span class="medallion-prob" id="medallionProb">VI</span>
+          <div class="medallion-verdict">
+            <span class="medallion-verdict-title">Pour qui sonne le glas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progressive Sensual Whisper & New Draw Control -->
+    <section class="footer-area">
+      <p class="whisper" id="whisper" aria-live="polite"></p>
+      <button class="btn-reshuffle" id="reshuffleBtn" type="button">Nouveau tirage</button>
+    </section>
+  </main>
+
+  <script>
+    const TOTAL_CHALICES = 6;
+    const RING_RADIUS_PCT = 38.5;
+
+    const ritualRing = document.getElementById('ritualRing');
+    const centerMedallion = document.getElementById('centerMedallion');
+    const medallionProb = document.getElementById('medallionProb');
+    const whisperEl = document.getElementById('whisper');
+    const reshuffleBtn = document.getElementById('reshuffleBtn');
+
+    /* ============================================================
+       1. REALISTIC SCULPTED VENETIAN CHALICE INLINE SVG
+          Multi-stop burnished gold, dark wine meniscus, engraved rim,
+          baluster stem with central knop, flared stepped base, shadow.
+       ============================================================ */
+    const CHALICE_SVG = [
+      '<svg viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">',
+      '  <!-- Grounded soft elliptical contact shadow on obsidian table -->',
+      '  <ellipse cx="40" cy="110" rx="28" ry="6.5" fill="url(#contactShadowGrad)"/>',
+      '',
+      '  <!-- Rising ruby aura (only visible on poisoned reveal) -->',
+      '  <ellipse class="poison-aura" cx="40" cy="24" rx="30" ry="20" fill="url(#poisonAuraGrad)" opacity="0"/>',
+      '',
+      '  <!-- Stepped heavy flared pedestal base -->',
+      '  <path d="M18 107 C18 102, 26 98, 40 98 C54 98, 62 102, 62 107 C62 110.5, 52 112.5, 40 112.5 C28 112.5, 18 110.5, 18 107 Z" fill="url(#goldBodyGrad)" stroke="#3e2708" stroke-width="0.6"/>',
+      '  <path d="M22 102.5 C22 98, 30 94, 40 94 C50 94, 58 98, 58 102.5 C58 105, 50 106.5, 40 106.5 C30 106.5, 22 105, 22 102.5 Z" fill="url(#goldRimGrad)" stroke="#4c320d" stroke-width="0.5"/>',
+      '  <ellipse cx="40" cy="94" rx="11.5" ry="3.2" fill="url(#goldBodyGrad)"/>',
+      '',
+      '  <!-- Sculpted baluster stem & central knop ring -->',
+      '  <path d="M35.5 94 C36.5 84, 34 78, 33 74 C32 70, 35 66, 36.5 62 L43.5 62 C45 66, 48 70, 47 74 C46 78, 43.5 84, 44.5 94 Z" fill="url(#goldBodyGrad)"/>',
+      '  <!-- Lower collar -->',
+      '  <ellipse cx="40" cy="83" rx="6.2" ry="2.2" fill="url(#goldRimGrad)" stroke="#3c2608" stroke-width="0.4"/>',
+      '  <!-- Central ornamental knop -->',
+      '  <ellipse cx="40" cy="70.5" rx="9.5" ry="5" fill="url(#goldBodyGrad)" stroke="#3c2608" stroke-width="0.5"/>',
+      '  <path d="M32 70.5 Q40 73.5, 48 70.5" stroke="#fff3c7" stroke-width="0.8" opacity="0.65"/>',
+      '  <!-- Upper stem collar -->',
+      '  <ellipse cx="40" cy="60.5" rx="8.2" ry="2.6" fill="url(#goldRimGrad)" stroke="#3c2608" stroke-width="0.4"/>',
+      '',
+      '  <!-- Deep sculpted outer cup bowl -->',
+      '  <path d="M14 21 C14 44, 24 58, 40 60 C56 58, 66 44, 66 21 Z" fill="url(#goldBodyGrad)" stroke="#3d2608" stroke-width="0.65"/>',
+      '',
+      '  <!-- Subtle engraved filigree band along outer upper bowl -->',
+      '  <path d="M15.6 29 Q40 36, 64.4 29" stroke="#3c2508" stroke-width="0.9" opacity="0.55"/>',
+      '  <path d="M16.2 31.8 Q40 38.8, 63.8 31.8" stroke="#fff2c2" stroke-width="0.65" opacity="0.45"/>',
+      '',
+      '  <!-- Sharp specular vertical reflection along left shoulder of bowl -->',
+      '  <path d="M23.5 28 C23.5 41, 28 50, 34 55" stroke="#fff9e6" stroke-width="2.2" stroke-linecap="round" opacity="0.52"/>',
+      '  <path d="M27.2 29.5 C27.2 39, 30.5 47, 35 52" stroke="#fff6dc" stroke-width="0.9" stroke-linecap="round" opacity="0.4"/>',
+      '',
+      '  <!-- Curved inner cavity rim -->',
+      '  <ellipse cx="40" cy="21" rx="26" ry="8.2" fill="url(#goldRimGrad)" stroke="#3f2709" stroke-width="0.6"/>',
+      '  <ellipse cx="40" cy="21.4" rx="23.4" ry="6.4" fill="url(#innerBowlGrad)"/>',
+      '',
+      '  <!-- Dark shimmering wine / elixir meniscus inside bowl -->',
+      '  <g class="liquid-layer">',
+      '    <ellipse class="liquid-fill" cx="40" cy="22.8" rx="21.2" ry="5.1" fill="url(#darkElixirGrad)"/>',
+      '    <path class="liquid-meniscus" d="M22.5 22.6 Q32 19.6, 44 20.6" stroke="#ffcfda" stroke-width="0.9" stroke-linecap="round" opacity="0.48"/>',
+      '    <ellipse cx="32" cy="22.2" rx="4.5" ry="1.1" fill="rgba(255,246,220,0.22)"/>',
+      '  </g>',
+      '',
+      '  <!-- Razor-sharp front white-gold lip highlight -->',
+      '  <path d="M15.5 22.2 Q40 29.4, 64.5 22.2" stroke="#fff8e1" stroke-width="1.05" opacity="0.72"/>',
+      '</svg>'
+    ].join('');
+
+    /* ============================================================
+       2. CRYPTOGRAPHICALLY UNIFORM RANDOM INDEX (Rejection Sampling)
+          limit = 256 - (256 % 6) = 252
+       ============================================================ */
+    function secureRandomIndex(max) {
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint8Array(1);
+          const limit = 256 - (256 % max);
+          let val;
+          do {
+            window.crypto.getRandomValues(buf);
+            val = buf[0];
+          } while (val >= limit);
+          return val % max;
+        }
+      } catch (e) {}
+      return Math.floor(Math.random() * max);
+    }
+
+    /* ============================================================
+       3. OPTIONAL HAPTICS & PURELY TONAL AUDIO (CRYSTAL POUR / LE GLAS)
+       ============================================================ */
+    let drinkAudioCtx = null;
+
+    /**
+     * Plays a single crystalline liquid droplet rising softly in pitch
+     * to evoke liquid filling a cut-crystal goblet.
+     */
+    function scheduleCrystalDroplet(ctx, startTime, duration, fStart, fEnd, peakGain) {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(fStart, startTime);
+      osc.frequency.exponentialRampToValueAtTime(fEnd, startTime + duration * 0.72);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(peakGain, startTime + Math.min(0.012, duration * 0.25));
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration + 0.015);
+    }
+
+    /**
+     * Adds a subtle, pure glass-rim shimmer harmonic (~1420 Hz / ~2840 Hz).
+     */
+    function scheduleCrystalRimShimmer(ctx, startTime) {
+      const partials = [
+        { freq: 1420, gain: 0.022, dur: 0.55 },
+        { freq: 2840, gain: 0.011, dur: 0.36 }
+      ];
+      partials.forEach((p) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.freq, startTime);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(p.gain, startTime + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + p.dur);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + p.dur + 0.02);
+      });
+    }
+
+    /**
+     * Plays a realistic, deep cathedral funeral bell ("le glas") with a muted
+     * clapper strike transient, authentic inharmonic bronze partials relative
+     * to C3 (130.81 Hz), and detuned twin oscillators for bronze beating.
+     */
+    function scheduleFuneralBell(ctx, startTime) {
+      const f0 = 130.81; // C3 fundamental (Prime)
+
+      // Master gain node with soft fade to prevent clipping or clicks
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, startTime);
+      master.gain.linearRampToValueAtTime(0.82, startTime + 0.012);
+      master.gain.setValueAtTime(0.82, startTime + 4.8);
+      master.gain.exponentialRampToValueAtTime(0.0001, startTime + 5.7);
+      master.connect(ctx.destination);
+
+      // 1. Muted clapper strike transient: ~0.04s low-passed noise burst
+      const strikeDur = 0.04;
+      const noiseLen = Math.floor(ctx.sampleRate * strikeDur);
+      const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < noiseLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / noiseLen);
+      }
+      const noiseSrc = ctx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+
+      const strikeFilter = ctx.createBiquadFilter();
+      strikeFilter.type = 'lowpass';
+      strikeFilter.frequency.setValueAtTime(680, startTime);
+      strikeFilter.frequency.exponentialRampToValueAtTime(180, startTime + strikeDur);
+
+      const strikeGain = ctx.createGain();
+      strikeGain.gain.setValueAtTime(0.0001, startTime);
+      strikeGain.gain.linearRampToValueAtTime(0.28, startTime + 0.004);
+      strikeGain.gain.exponentialRampToValueAtTime(0.0001, startTime + strikeDur);
+
+      noiseSrc.connect(strikeFilter);
+      strikeFilter.connect(strikeGain);
+      strikeGain.connect(master);
+      noiseSrc.start(startTime);
+      noiseSrc.stop(startTime + strikeDur + 0.01);
+
+      // Subtle metallic knock around 290 Hz
+      const knockOsc = ctx.createOscillator();
+      knockOsc.type = 'triangle';
+      knockOsc.frequency.setValueAtTime(295, startTime);
+      knockOsc.frequency.exponentialRampToValueAtTime(260, startTime + 0.055);
+      const knockGain = ctx.createGain();
+      knockGain.gain.setValueAtTime(0.0001, startTime);
+      knockGain.gain.linearRampToValueAtTime(0.09, startTime + 0.004);
+      knockGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.065);
+      knockOsc.connect(knockGain);
+      knockGain.connect(master);
+      knockOsc.start(startTime);
+      knockOsc.stop(startTime + 0.075);
+
+      // 2. Authentic inharmonic bronze bell partials with natural decays
+      const partials = [
+        // Hum (0.5 * f0) with twin detuned oscillator (±0.6 Hz)
+        { ratio: 0.5,   detuneHz:  0.0, peak: 0.24, decay: 5.5 },
+        { ratio: 0.5,   detuneHz:  0.6, peak: 0.14, decay: 5.1 },
+        // Prime (1.0 * f0) with twin detuned oscillator (±0.9 Hz)
+        { ratio: 1.0,   detuneHz:  0.0, peak: 0.22, decay: 4.3 },
+        { ratio: 1.0,   detuneHz: -0.9, peak: 0.13, decay: 4.0 },
+        // Minor Third (1.2 * f0) with twin detuned oscillator (±1.5 Hz)
+        { ratio: 1.2,   detuneHz:  0.0, peak: 0.14, decay: 3.4 },
+        { ratio: 1.2,   detuneHz:  1.5, peak: 0.09, decay: 3.1 },
+        // Fifth (1.5 * f0)
+        { ratio: 1.5,   detuneHz:  0.0, peak: 0.09, decay: 2.5 },
+        // Nominal (2.0 * f0)
+        { ratio: 2.0,   detuneHz:  0.0, peak: 0.11, decay: 2.0 },
+        // Higher metallic overtones (2.756 * f0, 4.07 * f0)
+        { ratio: 2.756, detuneHz:  0.0, peak: 0.065, decay: 1.2 },
+        { ratio: 4.07,  detuneHz:  0.0, peak: 0.038, decay: 0.65 }
+      ];
+
+      partials.forEach((p) => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f0 * p.ratio + p.detuneHz, startTime);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(p.peak, startTime + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + p.decay);
+
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(startTime);
+        osc.stop(startTime + p.decay + 0.05);
+      });
+    }
+
+    function playDrinkSound(isPoison) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        if (!drinkAudioCtx) {
+          drinkAudioCtx = new AudioCtx();
+        }
+        if (drinkAudioCtx.state === 'suspended') {
+          drinkAudioCtx.resume().catch(() => {});
+        }
+
+        const now = drinkAudioCtx.currentTime;
+
+        if (!isPoison) {
+          // Safe chalice: crystalline liquid pouring into a crystal goblet
+          const droplets = [
+            { t: 0.00, d: 0.075, f0: 780,  f1: 980,  g: 0.038 },
+            { t: 0.05, d: 0.070, f0: 910,  f1: 1180, g: 0.042 },
+            { t: 0.10, d: 0.068, f0: 1050, f1: 1360, g: 0.040 },
+            { t: 0.15, d: 0.065, f0: 1210, f1: 1580, g: 0.038 },
+            { t: 0.20, d: 0.065, f0: 1390, f1: 1790, g: 0.034 },
+            { t: 0.25, d: 0.070, f0: 1580, f1: 1980, g: 0.030 },
+            { t: 0.30, d: 0.080, f0: 1760, f1: 2100, g: 0.025 }
+          ];
+          droplets.forEach((drop) => {
+            scheduleCrystalDroplet(drinkAudioCtx, now + drop.t, drop.d, drop.f0, drop.f1, drop.g);
+          });
+          // Delicate glass rim shimmer
+          scheduleCrystalRimShimmer(drinkAudioCtx, now + 0.08);
+        } else {
+          // Sealed/poisoned chalice: solemn bronze funeral bell ("le glas")
+          scheduleFuneralBell(drinkAudioCtx, now);
+        }
+      } catch (e) {}
+    }
+
+    function vibrate(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       4. GAME STATE & PROGRESSIVE SENSUAL WHISPERS
+       ============================================================ */
+    let chaliceBtns = [];
+    let poisonIndex = 0;
+    let remainingCount = TOTAL_CHALICES;
+    let safeTurns = 0;
+    let gameOver = false;
+    let isAnimating = false;
+    let whisperTimer = null;
+    let revealTimer = null;
+
+    const SUSPENSE_DURATION_MS = 1600;
+    const ROMAN_NUMERALS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+    const SAFE_WHISPERS = [
+      'Pur — les regards se font plus lourds.',
+      'Pur — le souffle s’accélère.',
+      'Pur — les corps se rapprochent.',
+      'Pur — la peau s’éveille déjà.',
+      'Pur — plus rien ne vous sépare.'
+    ];
+
+    function showWhisper(text) {
+      if (whisperTimer) {
+        clearTimeout(whisperTimer);
+        whisperTimer = null;
+      }
+      whisperEl.textContent = text;
+      whisperEl.classList.add('visible');
+      whisperTimer = setTimeout(() => {
+        whisperEl.classList.remove('visible');
+      }, 2100);
+    }
+
+    function hideWhisper() {
+      if (whisperTimer) {
+        clearTimeout(whisperTimer);
+        whisperTimer = null;
+      }
+      whisperEl.classList.remove('visible');
+    }
+
+    function buildChalices() {
+      for (let i = 0; i < TOTAL_CHALICES; i++) {
+        const angle = (i * 2 * Math.PI) / TOTAL_CHALICES - Math.PI / 2;
+        const x = 50 + Math.cos(angle) * RING_RADIUS_PCT;
+        const y = 50 + Math.sin(angle) * RING_RADIUS_PCT;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chalice-btn';
+        btn.style.left = `${x.toFixed(3)}%`;
+        btn.style.top = `${y.toFixed(3)}%`;
+        btn.setAttribute('aria-label', `Boire au calice ${i + 1}`);
+        btn.innerHTML = CHALICE_SVG;
+
+        btn.addEventListener('click', () => handleChaliceTap(i));
+        ritualRing.appendChild(btn);
+        chaliceBtns.push(btn);
+      }
+    }
+
+    function resetRound() {
+      if (revealTimer) {
+        clearTimeout(revealTimer);
+        revealTimer = null;
+      }
+      poisonIndex = secureRandomIndex(TOTAL_CHALICES);
+      remainingCount = TOTAL_CHALICES;
+      safeTurns = 0;
+      gameOver = false;
+      isAnimating = false;
+
+      document.body.classList.remove('poisoned-state');
+      centerMedallion.classList.remove('sealed');
+      medallionProb.textContent = ROMAN_NUMERALS[remainingCount] || String(remainingCount);
+      reshuffleBtn.classList.remove('visible');
+      hideWhisper();
+
+      chaliceBtns.forEach((btn) => {
+        btn.disabled = false;
+        btn.classList.remove('revealing', 'dimmed', 'drinking-safe', 'safe', 'poisoned', 'faded');
+      });
+    }
+
+    function handleChaliceTap(idx) {
+      if (gameOver || isAnimating) return;
+      const btn = chaliceBtns[idx];
+      if (!btn || btn.disabled) return;
+
+      // Lock input & begin ~1.6s silent suspense sequence
+      isAnimating = true;
+      btn.disabled = true;
+      hideWhisper();
+      vibrate(10);
+
+      btn.classList.add('revealing');
+      chaliceBtns.forEach((other, i) => {
+        if (i !== idx) {
+          other.classList.add('dimmed');
+        }
+      });
+
+      revealTimer = setTimeout(() => {
+        revealTimer = null;
+        btn.classList.remove('revealing');
+        chaliceBtns.forEach((other) => other.classList.remove('dimmed'));
+
+        if (idx === poisonIndex) {
+          gameOver = true;
+          playDrinkSound(true);
+          vibrate([45, 70, 65]);
+
+          btn.classList.add('poisoned');
+          document.body.classList.add('poisoned-state');
+          centerMedallion.classList.add('sealed');
+
+          chaliceBtns.forEach((other, i) => {
+            other.disabled = true;
+            if (i !== idx) {
+              other.classList.add('faded');
+            }
+          });
+
+          setTimeout(() => {
+            reshuffleBtn.classList.add('visible');
+            isAnimating = false;
+          }, 520);
+          return;
+        }
+
+        playDrinkSound(false);
+        vibrate(14);
+        btn.classList.add('drinking-safe');
+        const whisperText = SAFE_WHISPERS[Math.min(safeTurns, SAFE_WHISPERS.length - 1)];
+        safeTurns += 1;
+        remainingCount = Math.max(1, remainingCount - 1);
+        medallionProb.textContent = ROMAN_NUMERALS[remainingCount] || String(remainingCount);
+        showWhisper(whisperText);
+
+        setTimeout(() => {
+          btn.classList.remove('drinking-safe');
+          btn.classList.add('safe');
+          isAnimating = false;
+        }, 420);
+      }, SUSPENSE_DURATION_MS);
+    }
+
+    reshuffleBtn.addEventListener('click', () => {
+      vibrate(12);
+      resetRound();
+    });
+
+    /* ============================================================
+       5. FLOATING GOLD DUST CANVAS (z-index: 1, pointer-events: none)
+       ============================================================ */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const motes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.7 + Math.random() * 1.8,
+        vy: -(0.12 + Math.random() * 0.24),
+        vx: (Math.random() - 0.5) * 0.14,
+        alpha: 0.18 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function animate(time) {
+        ctx.clearRect(0, 0, width, height);
+        motes.forEach((m) => {
+          m.y += m.vy;
+          m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
+          if (m.y < -10) {
+            m.y = height + 10;
+            m.x = Math.random() * width;
+          }
+          const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(232, 207, 138, ${glow.toFixed(3)})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function boot() {
+      buildChalices();
+      resetRound();
+      initDustCanvas();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  </script>
+</body>
+</html>

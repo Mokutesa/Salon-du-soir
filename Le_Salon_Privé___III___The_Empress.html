@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>III · The Empress — Le Salon Privé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #040203;
+      --bg-salon: #110307;
+      --velvet-deep: #180308;
+      --velvet-crimson: #4b0c1c;
+      --gold-ivory: #fff4d4;
+      --gold-bright: #f0d799;
+      --gold-champagne: #c9a24b;
+      --gold-dark: #7a5c1d;
+      --gold-shadow: #2b1d07;
+      --blush: #d9a0a9;
+      --font-display: "Cinzel", "Didot", Georgia, serif;
+      --font-serif: "Cormorant Garamond", "Didot", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-void);
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       1. VENETIAN CHIAROSCURO & GOLD-VEINED BLACK MARBLE TABLE
+       ============================================================ */
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(18px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse 76% 52% at 50% 42%, rgba(168, 92, 36, 0.14) 0%, rgba(75, 12, 28, 0.24) 44%, transparent 76%),
+        linear-gradient(124deg, transparent 18%, rgba(201, 162, 75, 0.08) 18.25%, transparent 18.8%),
+        linear-gradient(56deg, transparent 62%, rgba(240, 215, 153, 0.06) 62.2%, transparent 62.7%),
+        linear-gradient(148deg, transparent 41%, rgba(201, 162, 75, 0.05) 41.15%, transparent 41.6%),
+        linear-gradient(180deg, #060304 0%, #0d0306 48%, #040203 100%);
+    }
+
+    .drapery {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 24vw;
+      max-width: 150px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.78;
+    }
+    .drapery.left {
+      left: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(5, 1, 2, 0.96) 0%,
+        rgba(64, 11, 24, 0.54) 18%,
+        rgba(92, 17, 36, 0.24) 28%,
+        rgba(16, 3, 6, 0.92) 48%
+      );
+      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    }
+    .drapery.right {
+      right: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(16, 3, 6, 0.92) 0%,
+        rgba(92, 17, 36, 0.24) 20%,
+        rgba(64, 11, 24, 0.54) 30%,
+        rgba(5, 1, 2, 0.96) 48%
+      );
+      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    }
+
+    .candle-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 30%, rgba(240, 180, 96, 0.095) 0%, transparent 36%),
+        radial-gradient(circle at 82% 28%, rgba(240, 175, 90, 0.08) 0%, transparent 34%);
+      animation: candleFlicker 5.6s infinite ease-in-out alternate;
+    }
+
+    @keyframes candleFlicker {
+      0%   { opacity: 0.7; }
+      32%  { opacity: 0.98; }
+      60%  { opacity: 0.64; }
+      85%  { opacity: 0.94; }
+      100% { opacity: 0.76; }
+    }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #flakesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Minimal audio toggle button */
+    .audio-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      background: rgba(12, 3, 6, 0.82);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+    .audio-btn.muted {
+      opacity: 0.36;
+      border-color: rgba(217, 160, 169, 0.25);
+      color: var(--blush);
+    }
+
+    /* ============================================================
+       2. MAIN SCENE & STRICT MINIMALIST HEADER
+       ============================================================ */
+    .scene {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+    }
+    .arcana-num {
+      display: block;
+      font-size: 0.86rem;
+      letter-spacing: 0.48em;
+      color: var(--gold-champagne);
+      margin-bottom: 5px;
+      padding-left: 0.48em;
+      opacity: 0.92;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 5vw, 1.82rem);
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-bright) 48%, var(--gold-champagne) 84%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.94));
+      padding-left: 0.26em;
+    }
+
+    /* ============================================================
+       3. VENETIAN MASK STAGE (Eyes Wide Shut)
+       ============================================================ */
+    .mask-stage {
+      position: relative;
+      z-index: 12;
+      width: min(88vw, 356px);
+      aspect-ratio: 4 / 4.75;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.96));
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, filter 0.8s ease;
+    }
+
+    .mask-stage.swapping {
+      opacity: 0;
+      transform: translateY(14px) scale(0.96);
+    }
+
+    .mask-stage.revealed {
+      filter:
+        drop-shadow(0 28px 46px rgba(0, 0, 0, 0.96))
+        drop-shadow(0 0 28px rgba(240, 215, 153, 0.22));
+    }
+
+    /* Layer 1 (Bottom): Deep obsidian/crimson velvet recessed layer with engraved dare */
+    .mask-base-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .dare-layer {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62%;
+      height: 31%;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px 10px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(0.96rem, 3.8vw, 1.18rem);
+      line-height: 1.28;
+      letter-spacing: 0.015em;
+      color: var(--gold-ivory);
+      text-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.96),
+        0 0 16px rgba(240, 215, 153, 0.28);
+      pointer-events: none;
+      transition: text-shadow 0.8s ease;
+    }
+
+    .mask-stage.revealed .dare-layer {
+      text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.95),
+        0 0 22px rgba(240, 215, 153, 0.58);
+    }
+
+    /* Layer 2 (Middle): SCRATCHABLE ivory porcelain lower face canvas */
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 4;
+      cursor: crosshair;
+      touch-action: none;
+      opacity: 1;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #scratchCanvas.dissolved {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Layer 3 (Top): FIXED, non-scratchable ornate antique-gold upper mask */
+    .mask-upper-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       4. SINGLE MINIMAL BUTTON
+       ============================================================ */
+    .btn-new {
+      position: relative;
+      z-index: 15;
+      padding: 13px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(240, 215, 153, 0.14), rgba(75, 12, 28, 0.42));
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.82), inset 0 0 14px rgba(201, 162, 75, 0.12);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+      touch-action: manipulation;
+    }
+    .btn-new:active {
+      transform: scale(0.95);
+      border-color: var(--gold-ivory);
+    }
+  </style>
+</head>
+<body>
+  <!-- Non-blocking Venetian chiaroscuro background layers -->
+  <div class="drapery left"></div>
+  <div class="drapery right"></div>
+  <div class="candle-glow"></div>
+  <canvas id="dustCanvas"></canvas>
+  <canvas id="flakesCanvas"></canvas>
+
+  <!-- Minimal audio toggle button -->
+  <button class="audio-btn" id="audioBtn" type="button" aria-label="Audio">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+    </svg>
+  </button>
+
+  <main class="scene">
+    <header>
+      <span class="arcana-num">III</span>
+      <h1>The Empress</h1>
+    </header>
+
+    <div class="mask-stage" id="maskStage">
+      <!-- LAYER 1: Recessed obsidian/crimson velvet cavity behind the lower face -->
+      <svg class="mask-base-svg" viewBox="0 0 400 475" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="velvetCavity" cx="50%" cy="56%" r="54%">
+            <stop offset="0%" stop-color="#5e1125" />
+            <stop offset="58%" stop-color="#2b0610" />
+            <stop offset="100%" stop-color="#0e0205" />
+          </radialGradient>
+        </defs>
+        <path
+          d="M 62 246 C 64 316, 98 378, 152 418 C 174 434, 186 446, 200 446 C 214 446, 226 434, 248 418 C 302 378, 336 316, 338 246 L 332 232 C 296 274, 250 288, 226 246 C 214 226, 186 226, 174 246 C 150 288, 104 274, 68 232 Z"
+          fill="url(#velvetCavity)"
+          stroke="rgba(201,162,75,0.5)"
+          stroke-width="2"
+        />
+      </svg>
+
+      <!-- Engraved sensual dare text revealed beneath the porcelain face -->
+      <div class="dare-layer" id="dareText"></div>
+
+      <!-- LAYER 2: Scratchable ivory porcelain lower face canvas -->
+      <canvas id="scratchCanvas"></canvas>
+
+      <!-- LAYER 3: FIXED, non-scratchable antique-gold upper half-mask -->
+      <svg class="mask-upper-svg" viewBox="0 0 400 475" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldMaskBase" x1="10%" y1="5%" x2="90%" y2="85%">
+            <stop offset="0%" stop-color="#9e7426" />
+            <stop offset="22%" stop-color="#f5df9f" />
+            <stop offset="48%" stop-color="#c99b3c" />
+            <stop offset="68%" stop-color="#fff0c4" />
+            <stop offset="86%" stop-color="#966c20" />
+            <stop offset="100%" stop-color="#5c3e0d" />
+          </linearGradient>
+
+          <radialGradient id="noseBridgeHighlight" cx="50%" cy="46%" r="22%">
+            <stop offset="0%" stop-color="rgba(255,248,224,0.85)" />
+            <stop offset="60%" stop-color="rgba(240,210,136,0.22)" />
+            <stop offset="100%" stop-color="rgba(240,210,136,0)" />
+          </radialGradient>
+
+          <radialGradient id="eyeShadow" cx="50%" cy="42%" r="60%">
+            <stop offset="0%" stop-color="#040102" />
+            <stop offset="78%" stop-color="#0a0305" />
+            <stop offset="100%" stop-color="#2c1d07" />
+          </radialGradient>
+
+          <linearGradient id="filigreeRim" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff1c2" />
+            <stop offset="35%" stop-color="#b98a2e" />
+            <stop offset="65%" stop-color="#f3d892" />
+            <stop offset="100%" stop-color="#5a3d0c" />
+          </linearGradient>
+
+          <filter id="maskShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.72" />
+          </filter>
+        </defs>
+
+        <!-- Main sculpted antique-gold upper half-mask -->
+        <g filter="url(#maskShadow)">
+          <path
+            d="M 52 146
+               C 50 96, 86 58, 128 60
+               C 156 62, 178 78, 200 104
+               C 222 78, 244 62, 272 60
+               C 314 58, 350 96, 348 146
+               C 346 196, 336 226, 326 244
+               C 292 284, 248 292, 224 252
+               C 214 235, 186 235, 176 252
+               C 152 292, 108 284, 74 244
+               C 64 226, 54 196, 52 146 Z"
+            fill="url(#goldMaskBase)"
+            stroke="url(#filigreeRim)"
+            stroke-width="3.2"
+          />
+
+          <!-- Specular nasal & brow highlight -->
+          <path
+            d="M 162 110 C 178 138, 182 198, 200 226 C 218 198, 222 138, 238 110 C 218 124, 182 124, 162 110 Z"
+            fill="url(#noseBridgeHighlight)"
+          />
+
+          <!-- Ornate baroque scalloped filigree border around the entire upper mask -->
+          <path
+            d="M 52 146
+               C 50 96, 86 58, 128 60
+               C 156 62, 178 78, 200 104
+               C 222 78, 244 62, 272 60
+               C 314 58, 350 96, 348 146
+               C 346 196, 336 226, 326 244
+               C 292 284, 248 292, 224 252
+               C 214 235, 186 235, 176 252
+               C 152 292, 108 284, 74 244
+               C 64 226, 54 196, 52 146 Z"
+            fill="none"
+            stroke="#fff1c4"
+            stroke-width="1.4"
+            stroke-dasharray="4 7"
+            opacity="0.72"
+          />
+
+          <!-- Lower ornate braided gold rim hugging the upper nose bridge -->
+          <path
+            d="M 68 236
+               Q 92 272, 120 278
+               Q 152 286, 172 252
+               Q 200 218, 228 252
+               Q 248 286, 280 278
+               Q 308 272, 332 236"
+            fill="none"
+            stroke="url(#filigreeRim)"
+            stroke-width="11"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 68 236
+               Q 92 272, 120 278
+               Q 152 286, 172 252
+               Q 200 218, 228 252
+               Q 248 286, 280 278
+               Q 308 272, 332 236"
+            fill="none"
+            stroke="#4a3108"
+            stroke-width="2"
+            stroke-dasharray="5 9"
+          />
+
+          <!-- Central baroque brow medallion / crest -->
+          <g transform="translate(200, 96)">
+            <path d="M 0 -22 C 14 -14, 24 -4, 18 10 C 12 22, 0 28, 0 28 C 0 28, -12 22, -18 10 C -24 -4, -14 -14, 0 -22 Z" fill="url(#goldMaskBase)" stroke="#fff1c2" stroke-width="1.2" />
+            <path d="M 0 -13 C 8 -8, 12 -2, 8 8 C 5 14, 0 18, 0 18 C 0 18, -5 14, -8 8 C -12 -2, -8 -8, 0 -13 Z" fill="none" stroke="#5a3d0c" stroke-width="1.2" />
+            <circle cx="0" cy="2" r="3.4" fill="#fff4d4" />
+          </g>
+
+          <!-- Hollow almond eye openings -->
+          <path
+            d="M 96 178 C 114 148, 152 146, 176 174 C 154 202, 118 202, 96 178 Z"
+            fill="url(#eyeShadow)"
+            stroke="#5c3e0d"
+            stroke-width="2.2"
+          />
+          <path
+            d="M 224 174 C 248 146, 286 148, 304 178 C 282 202, 246 202, 224 174 Z"
+            fill="url(#eyeShadow)"
+            stroke="#5c3e0d"
+            stroke-width="2.2"
+          />
+          <!-- Subtle inner gold rim reflection around eyes -->
+          <path d="M 102 180 C 122 199, 152 198, 172 178" fill="none" stroke="rgba(255,242,200,0.5)" stroke-width="1.2" />
+          <path d="M 228 178 C 248 198, 278 199, 298 180" fill="none" stroke="rgba(255,242,200,0.5)" stroke-width="1.2" />
+        </g>
+      </svg>
+    </div>
+
+    <button class="btn-new" id="newTicketBtn" type="button">Nouveau ticket</button>
+  </main>
+
+  <script>
+    /* Curated sensual, bold French dares formatted concisely to fit the lower face contour */
+    const DARES = [
+      "Un massage lent de la nuque, les yeux fermés.",
+      "Embrasser son cou jusqu'au premier frisson.",
+      "Murmurer un secret audacieux à son oreille.",
+      "Retirer un vêtement sans quitter son regard.",
+      "Deux minutes de baisers profonds, mains interdites.",
+      "Effleurer ses lèvres sans encore l'embrasser.",
+      "Laisser l'autre bander tes yeux ce soir.",
+      "Décrire en un souffle ce que tu désires."
+    ];
+
+    const maskStage = document.getElementById('maskStage');
+    const dareText = document.getElementById('dareText');
+    const scratchCanvas = document.getElementById('scratchCanvas');
+    const sCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+    const flakesCanvas = document.getElementById('flakesCanvas');
+    const fCtx = flakesCanvas.getContext('2d');
+    const newTicketBtn = document.getElementById('newTicketBtn');
+    const audioBtn = document.getElementById('audioBtn');
+
+    let lastDareIndex = -1;
+    let isDrawing = false;
+    let isRevealed = false;
+    let isAutoDissolving = false;
+    let lastPoint = null;
+    let scratchMoves = 0;
+    let lastVibrateMs = 0;
+
+    /* ============================================================
+       1. WEB AUDIO API — WARM PINK-NOISE PORCELAIN/CHALK FRICTION
+          Immediate iOS Safari unlock + seamless auto-reveal fade-out
+       ============================================================ */
+    let audioEnabled = true;
+    let audioCtx = null;
+    let audioUnlocked = false;
+    let frictionNode = null;
+    let frictionFilter = null;
+    let frictionGain = null;
+    let frictionDecayTimer = null;
+
+    function unlockAudio() {
+      if (!audioEnabled) return null;
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return null;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        if (!audioUnlocked) {
+          const silent = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = silent;
+          src.connect(audioCtx.destination);
+          src.start(0);
+          audioUnlocked = true;
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function createPinkNoiseBuffer(ctx, durationSec) {
+      const size = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
+      const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < size; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.095;
+        b6 = white * 0.115926;
+      }
+      return buffer;
+    }
+
+    function initFrictionStream() {
+      try {
+        const ctx = unlockAudio();
+        if (!ctx) return null;
+        if (frictionNode && frictionGain) return frictionGain;
+
+        const src = ctx.createBufferSource();
+        src.buffer = createPinkNoiseBuffer(ctx, 2.5);
+        src.loop = true;
+
+        // Warm matte porcelain / thick paper friction (1200-2400 Hz, low Q 0.9)
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1650, ctx.currentTime);
+        bp.Q.setValueAtTime(0.9, ctx.currentTime);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+
+        src.connect(bp);
+        bp.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(0);
+
+        frictionNode = src;
+        frictionFilter = bp;
+        frictionGain = gain;
+        return gain;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateFriction(speed) {
+      try {
+        if (!audioEnabled || isAutoDissolving) return;
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const gain = initFrictionStream();
+        if (!gain) return;
+
+        const now = ctx.currentTime;
+        const norm = Math.min(1, Math.max(0.22, speed / 20));
+        const targetGain = 0.05 + norm * 0.11;
+        const targetFreq = 1350 + norm * 920;
+
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setTargetAtTime(targetGain, now, 0.02);
+
+        if (frictionFilter) {
+          frictionFilter.frequency.cancelScheduledValues(now);
+          frictionFilter.frequency.setTargetAtTime(targetFreq, now, 0.03);
+        }
+
+        clearTimeout(frictionDecayTimer);
+        frictionDecayTimer = setTimeout(() => {
+          if (!isAutoDissolving) silenceFriction(0.055);
+        }, 70);
+      } catch (e) {}
+    }
+
+    function silenceFriction(timeConstant = 0.045) {
+      try {
+        if (!audioCtx || !frictionGain) return;
+        const now = audioCtx.currentTime;
+        frictionGain.gain.cancelScheduledValues(now);
+        frictionGain.gain.setTargetAtTime(0.0001, now, timeConstant);
+      } catch (e) {}
+    }
+
+    /* Smoothly sustain and fade out the friction across the 0.9s auto-reveal dissolution */
+    function fadeOutFrictionForReveal() {
+      try {
+        clearTimeout(frictionDecayTimer);
+        isAutoDissolving = true;
+        if (!audioEnabled) return;
+        const ctx = unlockAudio();
+        if (!ctx) return;
+        const gain = initFrictionStream();
+        if (!gain) return;
+
+        const now = ctx.currentTime;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(Math.max(0.06, gain.gain.value), now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+
+        setTimeout(() => {
+          isAutoDissolving = false;
+        }, 920);
+      } catch (e) {
+        isAutoDissolving = false;
+      }
+    }
+
+    function vibrate(pattern) {
+      try {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+      } catch (e) {}
+    }
+
+    /* Eagerly unlock iOS audio on the very first touch anywhere on the document */
+    document.addEventListener('pointerdown', () => {
+      unlockAudio();
+      initFrictionStream();
+    }, { once: false, passive: true });
+    document.addEventListener('touchstart', () => {
+      unlockAudio();
+      initFrictionStream();
+    }, { once: false, passive: true });
+
+    audioBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioEnabled = !audioEnabled;
+      audioBtn.classList.toggle('muted', !audioEnabled);
+      if (!audioEnabled) {
+        clearTimeout(frictionDecayTimer);
+        silenceFriction(0.02);
+      }
+    });
+
+    /* ============================================================
+       2. SCRATCHABLE IVORY PORCELAIN LOWER FACE (400 x 475 viewBox)
+       ============================================================ */
+    const VB_W = 400;
+    const VB_H = 475;
+
+    function traceLowerFacePath(ctx) {
+      ctx.beginPath();
+      ctx.moveTo(62, 246);
+      ctx.bezierCurveTo(64, 316, 98, 378, 152, 418);
+      ctx.bezierCurveTo(174, 434, 186, 446, 200, 446);
+      ctx.bezierCurveTo(214, 446, 226, 434, 248, 418);
+      ctx.bezierCurveTo(302, 378, 336, 316, 338, 246);
+      ctx.lineTo(332, 232);
+      ctx.bezierCurveTo(296, 274, 250, 288, 226, 246);
+      ctx.bezierCurveTo(214, 226, 186, 226, 174, 246);
+      ctx.bezierCurveTo(150, 288, 104, 274, 68, 232);
+      ctx.closePath();
+    }
+
+    function pickNextDare() {
+      let idx = Math.floor(Math.random() * DARES.length);
+      if (DARES.length > 1 && idx === lastDareIndex) {
+        idx = (idx + 1) % DARES.length;
+      }
+      lastDareIndex = idx;
+      return DARES[idx];
+    }
+
+    function paintPorcelainLowerFace() {
+      const rect = maskStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = rect.width > 10 ? Math.floor(rect.width) : 340;
+      const h = rect.height > 10 ? Math.floor(rect.height) : 404;
+
+      scratchCanvas.width = w * dpr;
+      scratchCanvas.height = h * dpr;
+
+      const scaleX = (w * dpr) / VB_W;
+      const scaleY = (h * dpr) / VB_H;
+
+      sCtx.save();
+      sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+      sCtx.scale(scaleX, scaleY);
+
+      // Strictly clip to the lower porcelain face contour beneath the gold mask
+      traceLowerFacePath(sCtx);
+      sCtx.clip();
+
+      // Pale ivory porcelain base shading
+      const faceGrad = sCtx.createRadialGradient(200, 318, 18, 200, 340, 155);
+      faceGrad.addColorStop(0.0, '#fff9ed');
+      faceGrad.addColorStop(0.45, '#f2e6cf');
+      faceGrad.addColorStop(0.78, '#cdb793');
+      faceGrad.addColorStop(1.0, '#8c744e');
+      sCtx.fillStyle = faceGrad;
+      sCtx.fillRect(0, 200, VB_W, 275);
+
+      // Soft sculpted cheek shadow along the jawline
+      const jawShadow = sCtx.createLinearGradient(62, 340, 338, 340);
+      jawShadow.addColorStop(0.0, 'rgba(62, 42, 18, 0.36)');
+      jawShadow.addColorStop(0.18, 'rgba(62, 42, 18, 0)');
+      jawShadow.addColorStop(0.82, 'rgba(62, 42, 18, 0)');
+      jawShadow.addColorStop(1.0, 'rgba(62, 42, 18, 0.36)');
+      sCtx.fillStyle = jawShadow;
+      sCtx.fillRect(0, 200, VB_W, 275);
+
+      // Delicate lower nose tip & nostrils beneath the gold rim
+      const noseTip = sCtx.createRadialGradient(200, 286, 4, 200, 290, 30);
+      noseTip.addColorStop(0, 'rgba(255,252,244,0.92)');
+      noseTip.addColorStop(1, 'rgba(170,142,102,0)');
+      sCtx.fillStyle = noseTip;
+      sCtx.beginPath();
+      sCtx.ellipse(200, 290, 28, 20, 0, 0, Math.PI * 2);
+      sCtx.fill();
+
+      sCtx.fillStyle = 'rgba(72, 50, 24, 0.55)';
+      sCtx.beginPath();
+      sCtx.ellipse(185, 302, 7.5, 4.2, 0.25, 0, Math.PI * 2);
+      sCtx.ellipse(215, 302, 7.5, 4.2, -0.25, 0, Math.PI * 2);
+      sCtx.fill();
+
+      // Subtle sculpted porcelain lips
+      sCtx.strokeStyle = 'rgba(110, 82, 48, 0.42)';
+      sCtx.lineWidth = 2.4;
+      sCtx.lineCap = 'round';
+      sCtx.beginPath();
+      sCtx.moveTo(156, 352);
+      sCtx.quadraticCurveTo(182, 344, 200, 351);
+      sCtx.quadraticCurveTo(218, 344, 244, 352);
+      sCtx.stroke();
+
+      sCtx.fillStyle = 'rgba(140, 108, 68, 0.14)';
+      sCtx.beginPath();
+      sCtx.moveTo(158, 352);
+      sCtx.quadraticCurveTo(200, 366, 242, 352);
+      sCtx.quadraticCurveTo(200, 357, 158, 352);
+      sCtx.fill();
+
+      // Subtle porcelain highlight on the chin
+      const chinGrad = sCtx.createRadialGradient(200, 398, 4, 200, 398, 36);
+      chinGrad.addColorStop(0, 'rgba(255, 250, 238, 0.72)');
+      chinGrad.addColorStop(1, 'rgba(255, 250, 238, 0)');
+      sCtx.fillStyle = chinGrad;
+      sCtx.beginPath();
+      sCtx.ellipse(200, 398, 36, 24, 0, 0, Math.PI * 2);
+      sCtx.fill();
+
+      sCtx.restore();
+    }
+
+    function setupTicket() {
+      isRevealed = false;
+      isAutoDissolving = false;
+      scratchMoves = 0;
+      clearTimeout(frictionDecayTimer);
+      silenceFriction(0.02);
+      maskStage.classList.remove('revealed');
+      scratchCanvas.classList.remove('dissolved');
+      dareText.textContent = pickNextDare();
+      paintPorcelainLowerFace();
+    }
+
+    /* ============================================================
+       3. FALLING IVORY-AND-GOLD DUST PARTICLES
+       ============================================================ */
+    let flakes = [];
+    let flakeAnimRunning = false;
+
+    function resizeFlakesCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      flakesCanvas.width = window.innerWidth * dpr;
+      flakesCanvas.height = window.innerHeight * dpr;
+      fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnDustFlakes(clientX, clientY, count = 4) {
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: clientX + (Math.random() - 0.5) * 16,
+          y: clientY + (Math.random() - 0.5) * 12,
+          vx: (Math.random() - 0.5) * 2.0,
+          vy: -(0.5 + Math.random() * 1.2),
+          w: 2.0 + Math.random() * 3.8,
+          h: 1.5 + Math.random() * 2.8,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          alpha: 0.92,
+          shade: Math.random() > 0.32 ? '#f7eedc' : '#e6cb85'
+        });
+      }
+      if (!flakeAnimRunning) {
+        flakeAnimRunning = true;
+        requestAnimationFrame(animateFlakes);
+      }
+    }
+
+    function animateFlakes() {
+      fCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let i = flakes.length - 1; i >= 0; i--) {
+        const f = flakes[i];
+        f.vy += 0.13;
+        f.vx *= 0.985;
+        f.x += f.vx;
+        f.y += f.vy;
+        f.rot += f.vrot;
+        f.alpha -= 0.017;
+
+        if (f.alpha <= 0 || f.y > window.innerHeight + 20) {
+          flakes.splice(i, 1);
+          continue;
+        }
+
+        fCtx.save();
+        fCtx.translate(f.x, f.y);
+        fCtx.rotate(f.rot);
+        fCtx.globalAlpha = f.alpha;
+        fCtx.fillStyle = f.shade;
+        fCtx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
+        fCtx.restore();
+      }
+
+      if (flakes.length > 0) {
+        requestAnimationFrame(animateFlakes);
+      } else {
+        flakeAnimRunning = false;
+      }
+    }
+
+    /* ============================================================
+       4. SCRATCH INTERACTION (STRICTLY ON LOWER PORCELAIN FACE)
+       ============================================================ */
+    function getPointerPos(e) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      const touch = e.touches && e.touches[0] ? e.touches[0] : e;
+      return {
+        x: touch.clientX - rect.left,
+        y: touch.clientY - rect.top,
+        clientX: touch.clientX,
+        clientY: touch.clientY
+      };
+    }
+
+    function isInsideLowerFace(localX, localY) {
+      const rect = scratchCanvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      const vx = (localX / rect.width) * VB_W;
+      const vy = (localY / rect.height) * VB_H;
+      return vy >= 225 && vy <= 452 && vx >= 58 && vx <= 342;
+    }
+
+    function scratchLine(from, to) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sCtx.save();
+      sCtx.scale(dpr, dpr);
+      sCtx.globalCompositeOperation = 'destination-out';
+      sCtx.lineCap = 'round';
+      sCtx.lineJoin = 'round';
+
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const dist = Math.hypot(dx, dy);
+      const steps = Math.max(1, Math.ceil(dist / 5));
+
+      for (let i = 0; i <= steps; i++) {
+        const px = from.x + (dx * i) / steps;
+        const py = from.y + (dy * i) / steps;
+        const radius = 19 + Math.random() * 5;
+        sCtx.beginPath();
+        sCtx.arc(px, py, radius, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+      sCtx.restore();
+    }
+
+    function checkRevealPercentage() {
+      if (isRevealed) return;
+      try {
+        const w = scratchCanvas.width;
+        const h = scratchCanvas.height;
+        const startY = Math.floor(h * 0.51);
+        const endY = Math.floor(h * 0.94);
+        const startX = Math.floor(w * 0.16);
+        const endX = Math.floor(w * 0.84);
+
+        const imgData = sCtx.getImageData(startX, startY, endX - startX, endY - startY).data;
+        let remaining = 0;
+        let cleared = 0;
+        const step = 18 * 4;
+        for (let i = 3; i < imgData.length; i += step) {
+          if (imgData[i] > 20) remaining++;
+          else cleared++;
+        }
+
+        // Compare against approximate porcelain lower-face pixel ratio (~0.52 of bounding box)
+        const totalFaceEstimate = (remaining + cleared) * 0.52;
+        const scratchedEstimate = Math.max(0, totalFaceEstimate - remaining);
+        const ratio = scratchedEstimate / Math.max(1, totalFaceEstimate);
+
+        if (ratio >= 0.62) {
+          isRevealed = true;
+          scratchCanvas.classList.add('dissolved');
+          maskStage.classList.add('revealed');
+          fadeOutFrictionForReveal();
+          vibrate([15, 32, 12]);
+        }
+      } catch (e) {}
+    }
+
+    function onStart(e) {
+      if (isRevealed) return;
+      unlockAudio();
+      initFrictionStream();
+      const pos = getPointerPos(e);
+      if (!isInsideLowerFace(pos.x, pos.y)) return;
+
+      e.preventDefault();
+      isDrawing = true;
+      lastPoint = pos;
+      scratchLine(pos, pos);
+      spawnDustFlakes(pos.clientX, pos.clientY, 3);
+      updateFriction(10);
+    }
+
+    function onMove(e) {
+      if (!isDrawing || isRevealed) return;
+      e.preventDefault();
+      const pos = getPointerPos(e);
+      const dist = Math.hypot(pos.x - lastPoint.x, pos.y - lastPoint.y);
+      if (dist < 2) return;
+
+      scratchLine(lastPoint, pos);
+      spawnDustFlakes(pos.clientX, pos.clientY, dist > 14 ? 5 : 2);
+      updateFriction(dist);
+
+      const now = performance.now();
+      if (now - lastVibrateMs > 78) {
+        vibrate(8);
+        lastVibrateMs = now;
+      }
+
+      lastPoint = pos;
+      scratchMoves++;
+      if (scratchMoves % 9 === 0) {
+        checkRevealPercentage();
+      }
+    }
+
+    function onEnd() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPoint = null;
+      clearTimeout(frictionDecayTimer);
+      checkRevealPercentage();
+      if (!isAutoDissolving) {
+        silenceFriction(0.045);
+      }
+    }
+
+    scratchCanvas.addEventListener('pointerdown', onStart, { passive: false });
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
+
+    /* Completely SILENT New Ticket transition */
+    newTicketBtn.addEventListener('click', () => {
+      vibrate(10);
+      maskStage.classList.add('swapping');
+      setTimeout(() => {
+        setupTicket();
+        maskStage.classList.remove('swapping');
+      }, 360);
+    });
+
+    /* ============================================================
+       5. SUBTLE FLOATING GOLD DUST PARTICLES (z-index: 0)
+       ============================================================ */
+    function initDustCanvas() {
+      const canvas = document.getElementById('dustCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        resizeFlakesCanvas();
+        if (!isRevealed) paintPorcelainLowerFace();
+      });
+
+      const motes = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 0.7 + Math.random() * 1.8,
+        vy: -(0.12 + Math.random() * 0.25),
+        vx: (Math.random() - 0.5) * 0.14,
+        alpha: 0.18 + Math.random() * 0.42,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      function animate(time) {
+        ctx.clearRect(0, 0, width, height);
+        motes.forEach(m => {
+          m.y += m.vy;
+          m.x += m.vx + Math.sin(time * 0.0007 + m.phase) * 0.12;
+          if (m.y < -10) {
+            m.y = height + 10;
+            m.x = Math.random() * width;
+          }
+          const glow = m.alpha * (0.6 + 0.4 * Math.sin(time * 0.0014 + m.phase));
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(240, 215, 153, ${glow.toFixed(3)})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    function boot() {
+      resizeFlakesCanvas();
+      setupTicket();
+      initDustCanvas();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  </script>
+</body>
+</html>
