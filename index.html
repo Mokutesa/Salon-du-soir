@@ -83,6 +83,20 @@
     }
     .topbar-btn:hover { border-color: var(--gold-ivory); background: rgba(201, 162, 75, 0.22); }
 
+    .btn-epilogue-reopen {
+      display: none;
+      pointer-events: auto;
+      background: linear-gradient(135deg, rgba(122, 20, 46, 0.78), rgba(24, 4, 10, 0.95));
+      border: 1px solid rgba(240, 215, 153, 0.78);
+      color: var(--gold-ivory);
+      font-family: var(--font-serif);
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 0 18px rgba(201, 162, 75, 0.24);
+      white-space: nowrap;
+    }
+    .btn-epilogue-reopen.visible { display: inline-flex; align-items: center; justify-content: center; }
+
     .music-note-btn {
       pointer-events: auto;
       width: 34px; height: 34px; padding: 0; border-radius: 50%;
@@ -286,6 +300,34 @@
     .gm-status { font-size: 12px; color: var(--gold-ivory); min-height: 18px; margin-top: 8px; }
     .gm-engine-box { background: rgba(8,4,6,0.78); border: 1px solid rgba(201,162,75,0.3); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.55; color: var(--gold-bright); text-align: center; }
     .gm-check { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--gold-ivory); cursor: pointer; margin-bottom: 10px; }
+
+    /* Écran d'Épilogue théâtral */
+    .epilogue-overlay {
+      position: fixed; inset: 0; z-index: 140;
+      display: flex; align-items: center; justify-content: center;
+      padding: max(22px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 42%, rgba(122, 20, 46, 0.36) 0%, rgba(17, 3, 7, 0.94) 56%, rgba(4, 2, 3, 0.99) 100%);
+      backdrop-filter: blur(8px);
+      animation: fadeIn 0.45s ease;
+    }
+    .epilogue-card {
+      width: 100%; max-width: 560px; max-height: 90dvh; overflow-y: auto;
+      padding: 30px 22px 24px; border-radius: 18px;
+      border: 1.5px solid rgba(240, 215, 153, 0.68);
+      outline: 1px solid rgba(201, 162, 75, 0.25); outline-offset: -8px;
+      background: linear-gradient(175deg, rgba(28, 7, 13, 0.98) 0%, rgba(8, 2, 4, 0.99) 100%);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.96), 0 0 46px rgba(201, 162, 75, 0.16);
+      text-align: center;
+    }
+    .epilogue-kicker { font-size: 11px; letter-spacing: 0.38em; text-transform: uppercase; color: var(--gold-champagne); }
+    .epilogue-title { margin: 8px 0 6px; font-weight: 400; font-size: clamp(1.4rem, 5vw, 2rem); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ivory); }
+    .epilogue-seals { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 14px 0 16px; }
+    .epilogue-seal { padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(240, 215, 153, 0.55); background: rgba(84, 15, 33, 0.38); font-size: 11px; letter-spacing: 0.2em; color: var(--gold-ivory); }
+    .epilogue-quote { margin: 0 auto 16px; max-width: 42ch; font-style: italic; font-size: 15px; line-height: 1.55; color: rgba(255, 243, 207, 0.92); }
+    .epilogue-chronicle { display: grid; gap: 7px; text-align: left; margin: 0 0 18px; padding: 13px 15px; border-radius: 12px; border: 1px solid rgba(201, 162, 75, 0.28); background: rgba(5, 2, 3, 0.72); font-size: 14px; color: var(--gold-bright); }
+    .epilogue-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .epilogue-actions .topbar-btn { padding: 10px 14px; }
   </style>
 </head>
 <body>
@@ -300,6 +342,7 @@
       <button id="btnBack" class="topbar-btn hidden" type="button">← Portail</button>
     </div>
     <div class="topbar-group">
+      <button id="epilogueReopenBtn" class="btn-epilogue-reopen" type="button">Épilogue</button>
       <button id="btnAudioQuick" class="music-note-btn" type="button" title="Musique d'ambiance" aria-label="Activer ou couper la musique">♪</button>
       <button id="btnSettings" class="topbar-btn" type="button" onclick="window.openSettings()">⚙ Settings / GM</button>
     </div>
@@ -512,6 +555,21 @@
     </div>
   </section>
 
+  <div id="epilogueOverlay" class="epilogue-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="epilogueTitle">
+    <div class="epilogue-card">
+      <div class="epilogue-kicker">Sept Sceaux Rompus</div>
+      <h2 class="epilogue-title" id="epilogueTitle">L’Épilogue du Salon</h2>
+      <div class="epilogue-seals" id="epilogueSeals"></div>
+      <p class="epilogue-quote" id="epilogueQuote"></p>
+      <div class="epilogue-chronicle" id="epilogueChronicle"></div>
+      <div class="epilogue-actions">
+        <button id="epilogueCloseBtn" class="topbar-btn" type="button">Contempler le Portail</button>
+        <button id="epilogueExportBtn" class="topbar-btn" type="button">Exporter le Registre</button>
+        <button id="epilogueResetBtn" class="topbar-btn" type="button">Nouveau Pacte</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'le_salon_prive_pact_v1';
     const DOORS_KEY = 'le_salon_prive_doors_v2';
@@ -519,6 +577,7 @@
     const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
     const PATH_PROGRESS_KEY = 'le_salon_prive_path_progress_v1';
     const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
+    const EPILOGUE_META_KEY = 'le_salon_prive_epilogue_meta_v1';
 
     const DEFAULT_ROUND_THRESHOLD = 3;
 
@@ -570,8 +629,10 @@
       defaultThreshold: DEFAULT_ROUND_THRESHOLD,
       perDoor: Object.fromEntries(DEFAULT_DOORS.map(d => [d.num, DEFAULT_ROUND_THRESHOLD]))
     };
+    let epilogueMeta = {};
     let pactStep = 0;
     let activeDoorNum = null;
+    let epilogueAutoShown = false;
 
     const viewPact = document.getElementById('viewPact');
     const viewPortal = document.getElementById('viewPortal');
@@ -581,6 +642,8 @@
     const btnBack = document.getElementById('btnBack');
     const btnSettings = document.getElementById('btnSettings');
     const btnAudioQuick = document.getElementById('btnAudioQuick');
+    const epilogueReopenBtn = document.getElementById('epilogueReopenBtn');
+    const epilogueOverlay = document.getElementById('epilogueOverlay');
     const ambientAudio = document.getElementById('ambientAudio');
 
     function clampThreshold(val, fallback = DEFAULT_ROUND_THRESHOLD) {
@@ -730,12 +793,27 @@
     function syncPathProgressWithEngine(engine) {
       if (pathProgress.signature !== engine.signature) {
         pathProgress = { currentIndex: 0, completed: [], gmOverride: pathProgress.gmOverride || false, signature: engine.signature };
+        epilogueMeta = {};
+        epilogueAutoShown = false;
         savePathProgress();
+        try { localStorage.removeItem(EPILOGUE_META_KEY); } catch (_) {}
       }
     }
 
     function savePathProgress() { try { localStorage.setItem(PATH_PROGRESS_KEY, JSON.stringify(pathProgress)); } catch (_) {} }
+    function saveEpilogueMeta() { try { localStorage.setItem(EPILOGUE_META_KEY, JSON.stringify(epilogueMeta)); } catch (_) {} }
     function setStatus(msg) { const el = document.getElementById('gmSaveStatus'); if (el) el.textContent = msg; }
+
+    function areAllPathDoorsComplete(engine = computePactEngine()) {
+      const doneSet = new Set(pathProgress.completed || []);
+      return engine.order.length > 0 && engine.order.every(num => doneSet.has(num));
+    }
+
+    function syncEpilogueButton() {
+      const done = areAllPathDoorsComplete();
+      epilogueReopenBtn.classList.toggle('visible', done);
+      if (!done) epilogueAutoShown = false;
+    }
 
     function loadAll() {
       try {
@@ -755,9 +833,7 @@
           if (t && typeof t === 'object') customTexts = { ...JSON.parse(JSON.stringify(DEFAULT_TEXTS)), ...t };
         }
         const rawTh = localStorage.getItem(THRESHOLDS_KEY);
-        if (rawTh) {
-          thresholds = normalizeThresholds(JSON.parse(rawTh));
-        }
+        if (rawTh) thresholds = normalizeThresholds(JSON.parse(rawTh));
         const rawProg = localStorage.getItem(PATH_PROGRESS_KEY);
         if (rawProg) {
           const pr = JSON.parse(rawProg);
@@ -769,6 +845,11 @@
               signature: String(pr.signature || '')
             };
           }
+        }
+        const rawMeta = localStorage.getItem(EPILOGUE_META_KEY);
+        if (rawMeta) {
+          const em = JSON.parse(rawMeta);
+          if (em && typeof em === 'object') epilogueMeta = em;
         }
         const rawA = localStorage.getItem(AUDIO_KEY);
         if (rawA) {
@@ -795,6 +876,7 @@
         localStorage.setItem(THRESHOLDS_KEY, JSON.stringify(thresholds));
       } catch (_) {}
       savePathProgress();
+      saveEpilogueMeta();
       postConfigToFrame();
     }
 
@@ -818,22 +900,100 @@
     }
     gameFrame.addEventListener('load', postConfigToFrame);
 
-    function markDoorComplete(doorNum) {
+    function recordEpilogueMeta(doorNum, data) {
+      if (!doorNum) return;
+      epilogueMeta[doorNum] = {
+        at: Date.now(),
+        debtCount: typeof data?.debtCount === 'number' ? data.debtCount : null,
+        dealsCount: Array.isArray(data?.dealsLog) ? data.dealsLog.length : null,
+        trialRecord: data?.trialRecord || null,
+        chargesAccumulated: typeof data?.chargesAccumulated === 'number' ? data.chargesAccumulated : null,
+        cupOfferedUsed: Boolean(data?.cupOfferedUsed),
+        lettersCount: Array.isArray(data?.sealedLetters) ? data.sealedLetters.length : null
+      };
+      saveEpilogueMeta();
+    }
+
+    function markDoorComplete(doorNum, data = null) {
       if (!doorNum) return;
       const engine = computePactEngine();
       syncPathProgressWithEngine(engine);
+      recordEpilogueMeta(doorNum, data);
       const idx = engine.order.indexOf(doorNum);
       if (idx !== -1) {
         if (!pathProgress.completed.includes(doorNum)) pathProgress.completed.push(doorNum);
         if (idx >= pathProgress.currentIndex) pathProgress.currentIndex = Math.min(engine.order.length, idx + 1);
         savePathProgress();
       }
+      syncEpilogueButton();
+    }
+
+    function openEpilogue() {
+      const engine = computePactEngine();
+      const p1 = normalizePlayer(players[0], 'Simon');
+      const p2 = normalizePlayer(players[1], 'Stéphanie');
+
+      document.getElementById('epilogueSeals').innerHTML =
+        engine.order.map(num => `<span class="epilogue-seal">${num} · SCELLÉ</span>`).join('');
+
+      document.getElementById('epilogueQuote').textContent = engine.pace === 'slow-burn'
+        ? '« Les bougies ont fondu jusqu’à l’étain ; ce qui s’est dit dans l’ombre n’appartient plus qu’à la nuit. »'
+        : engine.pace === 'fast-cut'
+          ? '« Sept coups frappés, sept seuils franchis : le silence du salon garde la mesure. »'
+          : '« Chaque porte a rendu son écho ; le rideau tombe sans rien effacer de la veillée. »';
+
+      const lines = [`Pacte scellé entre ${p1.name} (${p1.role}) et ${p2.name} (${p2.role}) — ${engine.scenarioName}.`];
+      if (epilogueMeta.IV) lines.push(`IV · The Devil : ${epilogueMeta.IV.dealsCount ?? 0} offres tranchées, dette ${epilogueMeta.IV.debtCount ?? 0}.`);
+      if (epilogueMeta.VII?.trialRecord) {
+        const tr = epilogueMeta.VII.trialRecord;
+        lines.push(`VII · Strength : ${tr.challenge} (${tr.score}%) — ${tr.won ? 'coffre ouvert' : 'gage dû'}.`);
+      }
+      if (epilogueMeta.VIII) lines.push(`VIII · The Moon : ${epilogueMeta.VIII.lettersCount ?? 0} courriers scellés jusqu’à la révélation.`);
+      if (epilogueMeta.X) lines.push(`X · Judgement : charge ${epilogueMeta.X.chargesAccumulated ?? 0}${epilogueMeta.X.cupOfferedUsed ? ', calice offert' : ''}.`);
+
+      document.getElementById('epilogueChronicle').innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+      epilogueOverlay.classList.remove('hidden');
     }
 
     window.addEventListener('message', (event) => {
       const data = event && event.data;
       if (!data || data.type !== 'SALON_DOOR_COMPLETE') return;
-      markDoorComplete(data.doorNum || activeDoorNum);
+      const doorNum = data.doorNum || activeDoorNum;
+      markDoorComplete(doorNum, data);
+      if (areAllPathDoorsComplete() && !epilogueAutoShown) {
+        epilogueAutoShown = true;
+        setTimeout(() => {
+          showView('portal');
+          openEpilogue();
+        }, 700);
+      }
+    });
+
+    epilogueReopenBtn.addEventListener('click', () => {
+      if (areAllPathDoorsComplete()) openEpilogue();
+    });
+    document.getElementById('epilogueCloseBtn').addEventListener('click', () => {
+      epilogueOverlay.classList.add('hidden');
+    });
+    document.getElementById('epilogueExportBtn').addEventListener('click', () => {
+      const payload = { version: 5, exportedAt: new Date().toISOString(), players, pactEngine: computePactEngine(), pathProgress, thresholds, epilogueMeta };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'salon-prive-registre.json';
+      a.click();
+    });
+    document.getElementById('epilogueResetBtn').addEventListener('click', () => {
+      const engine = computePactEngine();
+      pathProgress = { currentIndex: 0, completed: [], gmOverride: pathProgress.gmOverride, signature: engine.signature };
+      epilogueMeta = {};
+      epilogueAutoShown = false;
+      savePathProgress();
+      saveEpilogueMeta();
+      epilogueOverlay.classList.add('hidden');
+      syncEpilogueButton();
+      renderPathBanner();
+      renderDoors();
     });
 
     function updateAudioBtn() { btnAudioQuick.classList.toggle('playing', !ambientAudio.paused && Boolean(ambientAudio.src)); }
@@ -877,6 +1037,7 @@
       document.getElementById('portalPlayers').textContent = `${p1.name} & ${p2.name}`;
       document.getElementById('pathTitle').textContent = engine.scenarioName;
       document.getElementById('pathMeta').textContent = `${doneCount} / ${total}`;
+      syncEpilogueButton();
     }
 
     function showView(name) {
@@ -1065,14 +1226,18 @@
     document.getElementById('gmResetPathBtn').onclick = () => {
       const engine = computePactEngine();
       pathProgress = { currentIndex: 0, completed: [], gmOverride: pathProgress.gmOverride, signature: engine.signature };
+      epilogueMeta = {};
+      epilogueAutoShown = false;
       savePathProgress();
+      saveEpilogueMeta();
+      syncEpilogueButton();
       populateGMForm();
       setStatus('Progression du chemin réinitialisée.');
     };
 
     document.getElementById('gmExportJson').onclick = () => {
       collectGMState();
-      const payload = { version: 5, exportedAt: new Date().toISOString(), players, pactEngine: computePactEngine(), pathProgress, thresholds, doors, customTexts, audio: { url: document.getElementById('gmAudioUrl').value.trim(), volume: ambientAudio.volume } };
+      const payload = { version: 5, exportedAt: new Date().toISOString(), players, pactEngine: computePactEngine(), pathProgress, thresholds, epilogueMeta, doors, customTexts, audio: { url: document.getElementById('gmAudioUrl').value.trim(), volume: ambientAudio.volume } };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1100,12 +1265,14 @@
               signature: String(data.pathProgress.signature || '')
             };
           }
+          if (data.epilogueMeta && typeof data.epilogueMeta === 'object') epilogueMeta = data.epilogueMeta;
           if (data.audio) {
             if (typeof data.audio.volume === 'number') ambientAudio.volume = data.audio.volume;
             if (data.audio.url) { document.getElementById('gmAudioUrl').value = data.audio.url; ambientAudio.src = data.audio.url; }
             saveAudioPrefs(data.audio.url || '', ambientAudio.volume);
           }
           saveAll();
+          syncEpilogueButton();
           populateGMForm();
           setStatus('Configuration JSON importée et sauvegardée.');
         } catch (_) { setStatus('Fichier JSON invalide.'); }
@@ -1116,15 +1283,19 @@
     document.getElementById('gmSaveBtn').onclick = () => { collectGMState(); showView('portal'); };
     document.getElementById('gmResetAllBtn').onclick = () => {
       if (!confirm('Effacer toutes les sauvegardes locales ?')) return;
-      [STORAGE_KEY, DOORS_KEY, AUDIO_KEY, CUSTOM_TEXTS_KEY, PATH_PROGRESS_KEY, THRESHOLDS_KEY].forEach(k => localStorage.removeItem(k));
+      [STORAGE_KEY, DOORS_KEY, AUDIO_KEY, CUSTOM_TEXTS_KEY, PATH_PROGRESS_KEY, THRESHOLDS_KEY, EPILOGUE_META_KEY].forEach(k => localStorage.removeItem(k));
       players = [null, null];
       doors = DEFAULT_DOORS.map(d => ({ ...d }));
       customTexts = JSON.parse(JSON.stringify(DEFAULT_TEXTS));
       thresholds = { defaultThreshold: DEFAULT_ROUND_THRESHOLD, perDoor: Object.fromEntries(DEFAULT_DOORS.map(d => [d.num, DEFAULT_ROUND_THRESHOLD])) };
       pathProgress = { currentIndex: 0, completed: [], gmOverride: false, signature: '' };
+      epilogueMeta = {};
+      epilogueAutoShown = false;
+      epilogueOverlay.classList.add('hidden');
       ambientAudio.pause();
       ambientAudio.removeAttribute('src');
       updateAudioBtn();
+      syncEpilogueButton();
       pactStep = 0;
       renderPactStep();
       showView('pact');
@@ -1166,12 +1337,14 @@
         }
         grid.appendChild(slot);
       });
+      syncEpilogueButton();
     }
 
     populateSinSelects();
     if (loadAll()) showView('portal');
     else { renderPactStep(); showView('pact'); }
     updateAudioBtn();
+    syncEpilogueButton();
   </script>
 </body>
 </html>
