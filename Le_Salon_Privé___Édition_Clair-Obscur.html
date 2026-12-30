@@ -39,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* SCÈNE COMPLÈTE : CLAIR-OBSCUR VÉNITIEN */
     body {
       position: relative;
       display: flex;
@@ -54,7 +53,6 @@
         linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 52%, var(--bg-void) 100%);
     }
 
-    /* Tentures en velours carmin dans la pénombre latérale */
     .drapery {
       position: fixed;
       top: 0;
@@ -92,7 +90,6 @@
       -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
     }
 
-    /* Lueur de bougie vacillante */
     .candle-glow {
       position: fixed;
       inset: 0;
@@ -112,7 +109,6 @@
       100% { opacity: 0.76; transform: scale(1); }
     }
 
-    /* Poussière d'or flottante */
     .dust-layer {
       position: fixed;
       inset: 0;
@@ -134,7 +130,6 @@
       100% { transform: translateY(-90px) translateX(18px); opacity: 0; }
     }
 
-    /* Icône muet discrète en haut à droite */
     .audio-btn {
       position: fixed;
       top: 14px;
@@ -159,7 +154,6 @@
       color: var(--blush);
     }
 
-    /* Scène théâtrale principale */
     .scene {
       position: relative;
       z-index: 5;
@@ -171,7 +165,6 @@
       margin-top: 8px;
     }
 
-    /* Ensemble Cabinet + Levier (décalé proprement pour centrer l'objet) */
     .machine-assembly {
       position: relative;
       width: 100%;
@@ -183,7 +176,6 @@
       z-index: 10;
     }
 
-    /* Corniche / Couronne moulurée supérieure en laiton */
     .crown-molding {
       position: relative;
       width: 84%;
@@ -216,7 +208,6 @@
       margin-left: 0.35em;
     }
 
-    /* Cabinet sculptural en laque obsidienne & biseaux or */
     .cabinet {
       position: relative;
       width: 100%;
@@ -227,23 +218,19 @@
         linear-gradient(162deg, #1b060d 0%, #070204 42%, #13040a 100%);
       border: 2px solid var(--gold-champagne);
       box-shadow:
-        /* Flancs biseautés donnant le volume 3D */
         -5px 0 0 #090305,
         -6px 0 0 rgba(201, 162, 75, 0.35),
         5px 0 0 #090305,
         6px 0 0 rgba(201, 162, 75, 0.45),
-        /* Double filet or intérieur/extérieur */
         0 0 0 1px var(--gold-dark),
         0 0 0 4px #060203,
         0 0 0 5px rgba(201, 162, 75, 0.48),
-        /* Ombres d'occlusion et lueur de bougie */
         0 20px 44px rgba(0, 0, 0, 0.95),
         inset 0 2px 12px rgba(240, 215, 153, 0.24),
         inset 0 -16px 28px rgba(0, 0, 0, 0.94);
       z-index: 10;
     }
 
-    /* Ombre portée dynamique projetée par le levier sur le flanc droit */
     .lever-cast-shadow {
       position: absolute;
       top: 26%;
@@ -261,7 +248,6 @@
       opacity: 0.94;
     }
 
-    /* Filigranes SVG Art Déco aux 4 coins */
     .filigree {
       position: absolute;
       width: 22px;
@@ -275,7 +261,6 @@
     .filigree.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
     .filigree.br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
 
-    /* Marquise minimaliste en velours profond */
     .marquee {
       position: relative;
       margin: 0 auto 14px;
@@ -303,7 +288,6 @@
       padding-left: 0.28em;
     }
 
-    /* Baie profondément encastrée en laiton brossé */
     .viewport-bezel {
       position: relative;
       padding: 8px;
@@ -325,11 +309,10 @@
       box-shadow:
         inset 0 22px 32px rgba(0, 0, 0, 0.98),
         inset 0 -22px 32px rgba(0, 0, 0, 0.98),
-        inset 0 0 18px rgba(201, 130, 45, 0.14); /* éclairage interne ambré */
+        inset 0 0 18px rgba(201, 130, 45, 0.14);
       overflow: hidden;
     }
 
-    /* Reflet diagonal de verre bombé */
     .glass-sheen {
       position: absolute;
       inset: 0;
@@ -347,7 +330,6 @@
       z-index: 9;
     }
 
-    /* Ligne de paiement centrale dorée avec flèches en laiton */
     .payline {
       position: absolute;
       left: 0;
@@ -373,7 +355,6 @@
     .payline::before { left: 0; border-left: 7px solid var(--gold-bright); }
     .payline::after  { right: 0; border-right: 7px solid var(--gold-bright); }
 
-    /* Cylindres 3D (8 facettes rotateX) */
     .reel-slot {
       position: relative;
       height: 148px;
@@ -434,7 +415,6 @@
       background: linear-gradient(180deg, rgba(46, 8, 20, 0.4), rgba(14, 3, 7, 0.74));
     }
 
-    /* LEVIER MÉCANIQUE 3D HAUTE ORFÈVRERIE */
     .lever-assembly {
       position: absolute;
       right: 0;
@@ -451,6 +431,7 @@
       z-index: 9;
     }
     .lever-assembly:active { cursor: grabbing; }
+    .lever-assembly.sealed { cursor: default; pointer-events: none; opacity: 0.55; }
 
     .lever-plate {
       position: relative;
@@ -570,7 +551,6 @@
       justify-content: center;
     }
 
-    /* Blason / Monogramme doré incrusté sur la sphère */
     .knob-crest {
       width: 10px;
       height: 10px;
@@ -582,9 +562,6 @@
       opacity: 0.85;
     }
 
-    /* ============================================================
-       ÉCRIN / SOCLE BISEAUTÉ EN VELOURS CARMIN & LAITON
-       ============================================================ */
     .pedestal-wrap {
       position: relative;
       width: 96%;
@@ -626,9 +603,6 @@
         0 6px 12px rgba(0, 0, 0, 0.95);
     }
 
-    /* ============================================================
-       TABLE EN MARBRE NOIR VEINÉ D'OR + REFLET RÉALISTE
-       ============================================================ */
     .marble-table {
       position: relative;
       width: 118vw;
@@ -637,13 +611,10 @@
       margin-top: -18px;
       z-index: 4;
       background:
-        /* Reflet doux de l'or du cabinet sur le marbre poli */
         radial-gradient(ellipse 46% 36% at 44% 12%, rgba(201, 162, 75, 0.22) 0%, rgba(92, 17, 36, 0.14) 42%, transparent 78%),
-        /* Veines dorées subtiles */
         linear-gradient(118deg, transparent 22%, rgba(201, 162, 75, 0.16) 22.4%, transparent 23.2%),
         linear-gradient(64deg, transparent 58%, rgba(240, 215, 153, 0.11) 58.3%, transparent 59%),
         linear-gradient(142deg, transparent 44%, rgba(201, 162, 75, 0.08) 44.3%, transparent 45%),
-        /* Base obsidienne marbrée */
         linear-gradient(180deg, #0c090a 0%, #060405 55%, #030202 100%);
       border-top: 1px solid rgba(201, 162, 75, 0.35);
       transform: perspective(360px) rotateX(48deg);
@@ -652,9 +623,6 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       PLAQUE DE RÉSULTAT GRAVÉE EN LAITON (FLOTTANTE SOUS L'ÉCRIN)
-       ============================================================ */
     .result-plaque {
       position: relative;
       z-index: 20;
@@ -683,6 +651,7 @@
       cursor: pointer;
       transition: border-color 0.45s ease, box-shadow 0.45s ease;
     }
+    .result-plaque.sealed { cursor: default; pointer-events: none; opacity: 0.65; }
 
     .result-plaque.revealed {
       border-color: var(--gold-bright);
@@ -701,13 +670,11 @@
   </style>
 </head>
 <body>
-  <!-- Atmosphère Eyes Wide Shut : tentures, bougies, poussière d'or -->
   <div class="drapery left"></div>
   <div class="drapery right"></div>
   <div class="candle-glow"></div>
   <div class="dust-layer" id="dustLayer"></div>
 
-  <!-- Icône audio discrète -->
   <button class="audio-btn" id="audioBtn" onclick="toggleAudio()" aria-label="Audio">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -716,14 +683,12 @@
   </button>
 
   <main class="scene">
-    <!-- Cabinet 3D + Levier latéral -->
     <div class="machine-assembly" id="assembly">
       <div class="crown-molding"></div>
 
       <div class="cabinet">
         <div class="lever-cast-shadow"></div>
 
-        <!-- Filigranes SVG Art Déco -->
         <svg class="filigree tl" viewBox="0 0 32 32" fill="none" stroke="#c9a24b" stroke-width="1.3">
           <path d="M2 22V6C2 3.8 3.8 2 6 2H22" />
           <path d="M6 16V8C6 6.9 6.9 6 8 6H16" stroke-opacity="0.6" />
@@ -756,7 +721,6 @@
         </div>
       </div>
 
-      <!-- Levier latéral octogonal 3D -->
       <div class="lever-assembly" id="lever" aria-label="Levier">
         <div class="lever-plate">
           <span class="rivet tl"></span>
@@ -774,25 +738,28 @@
       </div>
     </div>
 
-    <!-- Écrin-socle biseauté en velours bordeaux et laiton -->
     <div class="pedestal-wrap">
       <div class="pedestal-top"></div>
       <div class="pedestal-front"></div>
     </div>
 
-    <!-- Table en marbre noir veiné d'or -->
     <div class="marble-table"></div>
 
-    <!-- Plaque de résultat gravée (également cliquable pour relancer) -->
     <div class="result-plaque" id="resultPlaque" onclick="spinMachine()">✦  ·  ✦  ·  ✦</div>
   </main>
 
   <script>
-    const REELS_DATA = [
+    const DOOR_NUM = 'IV';
+    const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
+    const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
+
+    const DEFAULT_REELS_DATA = [
       ['Embrasser', 'Mordiller', 'Caresser', 'Lécher', 'Souffler', 'Effleurer', 'Attacher', 'Masser'],
       ['Cou', 'Oreille', 'Cuisses', 'Nuque', 'Bas du dos', 'Fesses', 'Torse', 'Lèvres'],
       ['30 sec', '1 min', '2 min', 'Au ralenti', 'Yeux bandés', 'Sans les mains', 'Doucement', 'Intense']
     ];
+
+    let reelsData = DEFAULT_REELS_DATA.map(r => r.slice());
 
     const FACETS = 8;
     const FACE_ANGLE = 360 / FACETS;
@@ -800,7 +767,71 @@
     const currentAngles = [0, 0, 0];
     let isSpinning = false;
 
-    /* Génération de la poussière d'or flottante */
+    let salonConfig = { thresholds: { defaultThreshold: 3, perDoor: {} } };
+    let spinsDone = 0;
+    let doorCompletedSent = false;
+    let doorSealed = false;
+
+    try {
+      const rawTh = localStorage.getItem(THRESHOLDS_KEY);
+      if (rawTh) {
+        const parsed = JSON.parse(rawTh);
+        if (parsed && typeof parsed === 'object') salonConfig.thresholds = parsed;
+      }
+      const rawTx = localStorage.getItem(CUSTOM_TEXTS_KEY);
+      if (rawTx) {
+        const tx = JSON.parse(rawTx);
+        if (Array.isArray(tx?.slotsR1) && tx.slotsR1.length) reelsData[0] = tx.slotsR1.slice();
+        if (Array.isArray(tx?.slotsR2) && tx.slotsR2.length) reelsData[1] = tx.slotsR2.slice();
+        if (Array.isArray(tx?.slotsR3) && tx.slotsR3.length) reelsData[2] = tx.slotsR3.slice();
+      }
+    } catch (_) {}
+
+    function getTargetRounds() {
+      const perDoor = salonConfig?.thresholds?.perDoor?.[DOOR_NUM];
+      const def = salonConfig?.thresholds?.defaultThreshold;
+      const n = Number.parseInt(perDoor ?? def ?? 3, 10);
+      return Number.isNaN(n) ? 3 : Math.max(1, Math.min(20, n));
+    }
+
+    function notifyDoorComplete() {
+      if (doorCompletedSent) return;
+      doorCompletedSent = true;
+      doorSealed = true;
+      const lever = document.getElementById('lever');
+      const plaque = document.getElementById('resultPlaque');
+      if (lever) lever.classList.add('sealed');
+      if (plaque) {
+        plaque.classList.add('sealed');
+        plaque.textContent = 'Scellée';
+      }
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          doorNum: DOOR_NUM,
+          roundsDone: spinsDone,
+          targetRounds: getTargetRounds()
+        }, '*');
+      } catch (_) {}
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'GAME_MASTER_CONFIG') return;
+      salonConfig = { ...salonConfig, ...data };
+      const tx = data.customTexts;
+      let changed = false;
+      if (tx && typeof tx === 'object') {
+        if (Array.isArray(tx.slotsR1) && tx.slotsR1.length) { reelsData[0] = tx.slotsR1.slice(); changed = true; }
+        if (Array.isArray(tx.slotsR2) && tx.slotsR2.length) { reelsData[1] = tx.slotsR2.slice(); changed = true; }
+        if (Array.isArray(tx.slotsR3) && tx.slotsR3.length) { reelsData[2] = tx.slotsR3.slice(); changed = true; }
+      }
+      if (changed) initReels();
+      if (spinsDone >= getTargetRounds()) {
+        notifyDoorComplete();
+      }
+    });
+
     function initDust() {
       const layer = document.getElementById('dustLayer');
       for (let i = 0; i < 18; i++) {
@@ -817,7 +848,6 @@
       }
     }
 
-    /* Web Audio API : cliquetis mécaniques & carillon doré */
     let audioEnabled = true;
     let audioCtx = null;
 
@@ -877,21 +907,24 @@
     }
 
     function initReels() {
-      REELS_DATA.forEach((items, rIdx) => {
+      reelsData.forEach((items, rIdx) => {
         const el = document.getElementById('reel' + (rIdx + 1));
         el.innerHTML = '';
-        items.forEach((label, fIdx) => {
+        const list = items.length ? items : DEFAULT_REELS_DATA[rIdx];
+        const count = list.length;
+        const stepAngle = 360 / count;
+        for (let fIdx = 0; fIdx < count; fIdx++) {
           const face = document.createElement('div');
           face.className = 'reel-face';
-          face.textContent = label;
-          face.style.transform = `rotateX(${fIdx * FACE_ANGLE}deg) translateZ(${RADIUS}px)`;
+          face.textContent = list[fIdx];
+          face.style.transform = `rotateX(${fIdx * stepAngle}deg) translateZ(${RADIUS}px)`;
           el.appendChild(face);
-        });
+        }
       });
     }
 
     function spinMachine() {
-      if (isSpinning) return;
+      if (isSpinning || doorSealed) return;
       isSpinning = true;
 
       const assembly = document.getElementById('assembly');
@@ -912,13 +945,16 @@
         setTimeout(() => playTick(530 + (i % 3) * 65), t);
       });
 
-      REELS_DATA.forEach((items, rIdx) => {
+      reelsData.forEach((items, rIdx) => {
         const el = document.getElementById('reel' + (rIdx + 1));
-        const targetIdx = Math.floor(Math.random() * items.length);
-        chosen[rIdx] = items[targetIdx];
+        const list = items.length ? items : DEFAULT_REELS_DATA[rIdx];
+        const count = list.length;
+        const stepAngle = 360 / count;
+        const targetIdx = Math.floor(Math.random() * count);
+        chosen[rIdx] = list[targetIdx];
 
         const baseTurns = 360 * (4 + rIdx * 2);
-        const targetMod = (360 - targetIdx * FACE_ANGLE) % 360;
+        const targetMod = (360 - targetIdx * stepAngle) % 360;
         const currMod = ((currentAngles[rIdx] % 360) + 360) % 360;
         const delta = baseTurns + ((targetMod - currMod + 360) % 360);
 
@@ -935,13 +971,17 @@
         playChime();
         vibrate([25, 45, 35]);
         isSpinning = false;
+        spinsDone += 1;
+
+        if (spinsDone >= getTargetRounds()) {
+          notifyDoorComplete();
+        }
       }, durations[2] + 90);
     }
 
-    /* Glissement vers le bas ou clic sur la sphère carmin */
     const leverEl = document.getElementById('lever');
     let dragStartY = null;
-    leverEl.addEventListener('pointerdown', e => { dragStartY = e.clientY; });
+    leverEl.addEventListener('pointerdown', e => { if (!doorSealed) dragStartY = e.clientY; });
     leverEl.addEventListener('pointerup', () => {
       if (dragStartY !== null) {
         dragStartY = null;
