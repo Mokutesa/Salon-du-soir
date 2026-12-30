@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>IV · Don’t Deal with the Devil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-void: #050203;
@@ -18,278 +21,239 @@
       --gold-dark: #5c4314;
       --gold-shadow: #291c06;
       --blush: #d9a0a9;
-      --font-1930: "Playfair Display", "Bodoni MT", "Didot", "Times New Roman", serif;
-      --font-serif: "Didot", "Bodoni MT", Georgia, "Times New Roman", serif;
+      --font-deco: "Limelight", "Bodoni MT", "Didot", Georgia, serif;
+      --font-1930: "Playfair Display", "Bodoni MT", "Didot", Georgia, serif;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-color: var(--bg-void);
-      color: var(--gold-bright);
-      font-family: var(--font-serif);
-      overflow-x: hidden;
+      margin: 0; padding: 0; min-height: 100vh;
+      background-color: var(--bg-void); color: var(--gold-bright);
+      font-family: var(--font-1930); overflow-x: hidden;
     }
 
     body {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 18px 10px 30px;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 18px 10px 30px;
       background:
         radial-gradient(ellipse 75% 48% at 50% 24%, rgba(168, 92, 36, 0.14) 0%, rgba(74, 14, 28, 0.28) 42%, transparent 74%),
         radial-gradient(ellipse 100% 60% at 50% 100%, rgba(5, 2, 3, 1) 18%, rgba(20, 4, 8, 0.92) 72%),
         linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 52%, var(--bg-void) 100%);
     }
 
-    .drapery {
-      position: fixed; top: 0; bottom: 0; width: 24vw; max-width: 140px;
-      pointer-events: none; z-index: 0; opacity: 0.72;
-    }
-    .drapery.left {
-      left: 0;
-      background: repeating-linear-gradient(90deg, rgba(5,1,2,0.95) 0%, rgba(58,10,22,0.55) 18%, rgba(92,17,36,0.26) 28%, rgba(16,3,6,0.92) 48%);
-      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
-    }
-    .drapery.right {
-      right: 0;
-      background: repeating-linear-gradient(90deg, rgba(16,3,6,0.92) 0%, rgba(92,17,36,0.26) 20%, rgba(58,10,22,0.55) 30%, rgba(5,1,2,0.95) 48%);
-      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
-      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
-    }
+    .drapery { position: fixed; top: 0; bottom: 0; width: 24vw; max-width: 140px; pointer-events: none; z-index: 0; opacity: 0.72; }
+    .drapery.left { left: 0; background: repeating-linear-gradient(90deg, rgba(5,1,2,0.95) 0%, rgba(58,10,22,0.55) 18%, rgba(92,17,36,0.26) 28%, rgba(16,3,6,0.92) 48%); mask-image: linear-gradient(90deg, #000 0%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%); }
+    .drapery.right { right: 0; background: repeating-linear-gradient(90deg, rgba(16,3,6,0.92) 0%, rgba(92,17,36,0.26) 20%, rgba(58,10,22,0.55) 30%, rgba(5,1,2,0.95) 48%); mask-image: linear-gradient(270deg, #000 0%, transparent 100%); -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%); }
 
     .candle-glow {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 18% 36%, rgba(240, 180, 96, 0.085) 0%, transparent 34%),
-        radial-gradient(circle at 82% 32%, rgba(240, 175, 90, 0.075) 0%, transparent 32%);
+      background: radial-gradient(circle at 18% 36%, rgba(240, 180, 96, 0.085) 0%, transparent 34%), radial-gradient(circle at 82% 32%, rgba(240, 175, 90, 0.075) 0%, transparent 32%);
       animation: candleFlicker 5.4s infinite ease-in-out alternate;
     }
     @keyframes candleFlicker { 0% { opacity: 0.72; } 50% { opacity: 0.98; } 100% { opacity: 0.76; } }
 
     .dust-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
-    .dust-mote {
-      position: absolute; border-radius: 50%;
-      background: radial-gradient(circle, rgba(240, 215, 153, 0.9) 0%, rgba(201, 162, 75, 0) 72%);
-      animation: floatMote linear infinite; opacity: 0;
-    }
-    @keyframes floatMote {
-      0% { transform: translateY(0) translateX(0); opacity: 0; }
-      20% { opacity: 0.55; }
-      80% { opacity: 0.35; }
-      100% { transform: translateY(-90px) translateX(18px); opacity: 0; }
-    }
+    .dust-mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(240, 215, 153, 0.9) 0%, rgba(201, 162, 75, 0) 72%); animation: floatMote linear infinite; opacity: 0; }
+    @keyframes floatMote { 0% { transform: translateY(0) translateX(0); opacity: 0; } 20% { opacity: 0.55; } 80% { opacity: 0.35; } 100% { transform: translateY(-90px) translateX(18px); opacity: 0; } }
 
     .audio-btn {
       position: fixed; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%;
       border: 1px solid rgba(201, 162, 75, 0.35); background: rgba(12, 3, 6, 0.72);
-      color: var(--gold-bright); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; z-index: 30;
+      color: var(--gold-bright); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 30;
     }
     .audio-btn.muted { opacity: 0.38; color: var(--blush); }
 
-    .scene {
-      position: relative; z-index: 5; width: 100%; max-width: 416px;
-      display: flex; flex-direction: column; align-items: center; margin-top: 8px;
-    }
+    .scene { position: relative; z-index: 5; width: 100%; max-width: 428px; display: flex; flex-direction: column; align-items: center; margin-top: 6px; }
 
-    .machine-assembly {
-      position: relative; width: 100%; max-width: 396px;
-      display: flex; flex-direction: column; align-items: center;
-      padding-right: 48px; z-index: 10;
-    }
+    .machine-assembly { position: relative; width: 100%; max-width: 408px; display: flex; flex-direction: column; align-items: center; padding-right: 52px; z-index: 10; }
 
+    /* Fronton étagé Art Déco */
+    .crown-step-1 {
+      width: 66%; height: 11px; border-radius: 14px 14px 2px 2px;
+      background: linear-gradient(180deg, var(--gold-ivory), var(--gold-champagne) 55%, var(--gold-shadow));
+      border: 1px solid rgba(255, 243, 207, 0.55);
+    }
     .crown-molding {
-      position: relative; width: 84%; height: 22px; margin-bottom: -3px;
-      border-radius: 18px 18px 4px 4px;
-      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-bright) 14%, var(--gold-champagne) 36%, var(--gold-dark) 78%, var(--gold-shadow) 100%);
+      width: 88%; height: 26px; margin-bottom: -2px; border-radius: 14px 14px 4px 4px;
+      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-champagne) 38%, var(--gold-dark) 82%, var(--gold-shadow) 100%);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.85), inset 0 2px 3px rgba(255,250,232,0.55);
       display: flex; align-items: center; justify-content: center; z-index: 12;
     }
     .crown-molding::after {
-      content: "IV  ·  ☽  ·  IV";
-      font-size: 0.68rem; letter-spacing: 0.34em; color: var(--gold-shadow); margin-left: 0.34em;
+      content: "✦  IV  ·  ☽  ·  IV  ✦"; font-family: var(--font-deco); font-size: 0.62rem;
+      letter-spacing: 0.22em; color: var(--gold-shadow);
     }
 
+    /* Châssis mécanique avec pilastres et boulons */
     .cabinet {
-      position: relative; width: 100%; border-radius: 20px 20px 10px 10px; padding: 18px 14px 18px;
+      position: relative; width: 100%; border-radius: 14px 14px 10px 10px; padding: 16px 16px 18px;
       background:
-        repeating-linear-gradient(125deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px),
-        linear-gradient(162deg, #1b060d 0%, #070204 42%, #13040a 100%);
+        repeating-linear-gradient(90deg, rgba(201,162,75,0.06) 0px, rgba(201,162,75,0.06) 2px, transparent 2px, transparent 14px),
+        linear-gradient(162deg, #22070f 0%, #090204 45%, #16040b 100%);
       border: 2px solid var(--gold-champagne);
-      box-shadow: -5px 0 0 #090305, 5px 0 0 #090305, 0 0 0 1px var(--gold-dark), 0 20px 44px rgba(0,0,0,0.95), inset 0 2px 12px rgba(240,215,153,0.24);
+      box-shadow:
+        -8px 0 0 #14080b, -10px 0 0 rgba(201,162,75,0.35),
+        8px 0 0 #14080b, 10px 0 0 rgba(201,162,75,0.45),
+        0 24px 48px rgba(0,0,0,0.96), inset 0 2px 12px rgba(240,215,153,0.22);
       z-index: 10;
     }
 
+    .corner-bolt {
+      position: absolute; width: 9px; height: 9px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6d6 0%, #c9a24b 58%, #291c06 100%);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.95); z-index: 15;
+    }
+    .corner-bolt.tl { top: 8px; left: 8px; }
+    .corner-bolt.tr { top: 8px; right: 8px; }
+    .corner-bolt.bl { bottom: 8px; left: 8px; }
+    .corner-bolt.br { bottom: 8px; right: 8px; }
+
     .marquee {
-      position: relative; margin: 0 auto 10px; padding: 11px 12px;
-      border-radius: 36px 36px 8px 8px;
-      background: radial-gradient(circle at 50% 45%, rgba(92,17,36,0.96) 0%, var(--velvet-dark) 70%, #0d0205 100%);
-      border: 1px solid rgba(201,162,75,0.72); text-align: center;
+      margin: 0 auto 10px; padding: 10px 10px; border-radius: 10px;
+      background: radial-gradient(circle at 50% 40%, rgba(122,16,42,0.92) 0%, var(--velvet-dark) 75%, #090103 100%);
+      border: 1.5px solid rgba(240,215,153,0.75);
+      box-shadow: inset 0 0 16px rgba(0,0,0,0.9), 0 4px 12px rgba(0,0,0,0.75);
+      text-align: center;
     }
     .marquee-title {
-      margin: 0; font-family: var(--font-1930); font-style: italic; font-weight: 700;
-      font-size: clamp(0.92rem, 3.8vw, 1.18rem); letter-spacing: 0.14em;
-      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-bright) 52%, var(--gold-champagne) 90%);
+      margin: 0; font-family: var(--font-deco); font-weight: 400;
+      font-size: clamp(0.84rem, 3.6vw, 1.08rem); letter-spacing: 0.12em;
+      background: linear-gradient(180deg, var(--gold-ivory) 0%, var(--gold-bright) 55%, var(--gold-champagne) 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
 
+    /* Barre mécanique : jetons diégétiques + voyant de dette */
     .diegetic-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin: 0 auto 12px; padding: 0 4px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 0 auto 11px; padding: 5px 10px; border-radius: 6px;
+      background: rgba(5, 2, 3, 0.85); border: 1px solid rgba(201,162,75,0.34);
     }
     .diegetic-tokens { display: flex; align-items: center; gap: 6px; }
     .token-pip {
-      width: 11px; height: 11px; border-radius: 50%;
-      border: 1px solid rgba(240,215,153,0.7);
-      background: radial-gradient(circle at 35% 30%, #fff3cf 0%, #c9a24b 65%, #3b260a 100%);
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 1px solid rgba(240,215,153,0.78);
+      background: radial-gradient(circle at 35% 30%, #fff3cf 0%, #c9a24b 62%, #3b260a 100%);
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    .token-pip.spent { opacity: 0.22; transform: scale(0.8); filter: grayscale(1); background: #1a0c10; }
-    .debt-meter {
-      font-family: var(--font-1930); font-style: italic; font-size: 0.72rem;
-      letter-spacing: 0.1em; color: var(--blush);
+    .token-pip.spent { opacity: 0.2; transform: scale(0.78); filter: grayscale(1); background: #1a0c10; }
+    .debt-lamp {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-1930); font-style: italic; font-size: 0.72rem; color: var(--blush);
     }
+    .lamp-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #4a121b;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+    }
+    .lamp-dot.lit { background: #ff3b5c; box-shadow: 0 0 10px #ff3b5c; }
 
+    /* Cadre de rouleaux avec séparateurs métalliques */
     .viewport-bezel {
-      position: relative; padding: 8px; border-radius: 13px;
-      background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold-bright) 14%, var(--gold-shadow) 48%, var(--gold-champagne) 86%, var(--gold-shadow) 100%);
+      position: relative; padding: 7px; border-radius: 10px;
+      background: linear-gradient(180deg, var(--gold-dark) 0%, var(--gold-bright) 15%, var(--gold-shadow) 50%, var(--gold-champagne) 86%, var(--gold-shadow) 100%);
     }
     .glass-window {
-      position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
-      padding: 8px 5px; border-radius: 8px; background: #030102; overflow: hidden;
+      position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 8px 6px; border-radius: 6px; background: #030102; overflow: hidden;
     }
     .glass-sheen {
       position: absolute; inset: 0;
-      background: linear-gradient(118deg, transparent 14%, rgba(240,215,153,0.08) 25%, rgba(255,255,255,0.16) 29%, transparent 36%);
+      background: linear-gradient(118deg, transparent 14%, rgba(240,215,153,0.1) 25%, rgba(255,255,255,0.18) 29%, transparent 36%);
       pointer-events: none; z-index: 9;
     }
     .payline {
-      position: absolute; left: 0; right: 0; top: 50%; height: 40px; transform: translateY(-50%);
-      border-top: 1px solid rgba(240,215,153,0.56); border-bottom: 1px solid rgba(240,215,153,0.56);
+      position: absolute; left: 0; right: 0; top: 50%; height: 48px; transform: translateY(-50%);
+      border-top: 1.5px solid rgba(240,215,153,0.68); border-bottom: 1.5px solid rgba(240,215,153,0.68);
       pointer-events: none; z-index: 7;
     }
+
+    .reel-col { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .reel-tag { font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(240,215,153,0.62); }
+
     .reel-slot {
-      position: relative; height: 148px; perspective: 720px; overflow: hidden; border-radius: 5px;
-      background: linear-gradient(180deg, #050102 0%, #260913 50%, #050102 100%);
-      box-shadow: inset 0 0 0 1px rgba(201,162,75,0.36);
+      position: relative; width: 100%; height: 144px; perspective: 720px; overflow: hidden; border-radius: 5px;
+      background: linear-gradient(180deg, #050102 0%, #2a0a14 50%, #050102 100%);
+      box-shadow: inset 0 0 0 1px rgba(201,162,75,0.42), inset 0 14px 18px rgba(0,0,0,0.92), inset 0 -14px 18px rgba(0,0,0,0.92);
     }
     .reel-cylinder { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(0deg); }
     .reel-face {
-      position: absolute; left: 0; right: 0; top: 50%; height: 38px; margin-top: -19px;
-      display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 3px;
-      font-family: var(--font-1930); font-size: clamp(0.62rem, 2.45vw, 0.74rem); line-height: 1.08;
-      color: var(--gold-bright); backface-visibility: hidden;
-      border-top: 1px solid rgba(201,162,75,0.22); border-bottom: 1px solid rgba(201,162,75,0.22);
-      background: linear-gradient(180deg, rgba(46,8,20,0.4), rgba(14,3,7,0.74));
+      position: absolute; left: 0; right: 0; top: 50%; height: 46px; margin-top: -23px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(1.75rem, 6.8vw, 2.25rem);
+      backface-visibility: hidden;
+      background: radial-gradient(circle, rgba(240,215,153,0.12) 0%, rgba(14,3,7,0.82) 75%);
+      border-top: 1px solid rgba(201,162,75,0.2); border-bottom: 1px solid rgba(201,162,75,0.2);
     }
 
+    /* Levier mécanique */
     .lever-assembly {
       position: absolute; right: 0; top: 54%; transform: translateY(-50%);
-      width: 54px; height: 204px; display: flex; align-items: center; justify-content: flex-start;
+      width: 56px; height: 208px; display: flex; align-items: center; justify-content: flex-start;
       cursor: grab; touch-action: none; perspective: 640px; z-index: 9;
     }
     .lever-assembly.sealed { cursor: default; pointer-events: none; opacity: 0.45; }
     .lever-plate {
-      position: relative; width: 34px; height: 98px; margin-left: -4px;
+      position: relative; width: 34px; height: 102px; margin-left: -4px;
       background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-champagne) 44%, var(--gold-dark) 82%, #4a3510 100%);
       clip-path: polygon(26% 0%, 74% 0%, 100% 12%, 100% 88%, 74% 100%, 26% 100%, 0% 88%, 0% 12%);
       display: flex; align-items: center; justify-content: center;
     }
-    .lever-track {
-      position: relative; width: 9px; height: 60px; border-radius: 5px;
-      background: linear-gradient(90deg, #020101 0%, #14080b 50%, #020101 100%);
-    }
+    .lever-track { position: relative; width: 9px; height: 62px; border-radius: 5px; background: #070204; }
     .lever-arm-wrap {
-      position: absolute; left: 12px; bottom: 84px; width: 42px; height: 124px;
-      transform-origin: 4px 114px; transition: transform 0.44s cubic-bezier(0.24, 1.48, 0.44, 1);
-      transform-style: preserve-3d;
+      position: absolute; left: 12px; bottom: 86px; width: 42px; height: 126px;
+      transform-origin: 4px 116px; transition: transform 0.44s cubic-bezier(0.24, 1.48, 0.44, 1); transform-style: preserve-3d;
     }
-    .machine-assembly.lever-active .lever-arm-wrap {
-      transform: rotateX(74deg) translateY(20px); transition: transform 0.22s cubic-bezier(0.4, 0, 0.75, 0.2);
-    }
+    .machine-assembly.lever-active .lever-arm-wrap { transform: rotateX(74deg) translateY(20px); transition: transform 0.22s cubic-bezier(0.4, 0, 0.75, 0.2); }
     .lever-shaft {
-      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 10px; height: 100px;
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 10px; height: 102px;
       clip-path: polygon(22% 0%, 78% 0%, 100% 100%, 0% 100%);
       background: linear-gradient(90deg, var(--gold-shadow) 0%, var(--gold-dark) 18%, var(--gold-bright) 42%, var(--gold-champagne) 70%, var(--gold-shadow) 100%);
     }
     .lever-knob {
-      position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 36px; height: 36px; border-radius: 50%;
+      position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 38px; height: 38px; border-radius: 50%;
       background: radial-gradient(circle at 38% 36%, var(--crimson-spec) 0%, var(--crimson-lacquer) 38%, var(--velvet-crimson) 72%, #1d030a 100%);
-      border: 1px solid rgba(201,162,75,0.62);
+      border: 1.5px solid rgba(240,215,153,0.72);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.94), inset 0 2px 5px rgba(255,220,230,0.35);
     }
 
-    .pedestal-wrap {
-      position: relative; width: 96%; margin-top: -2px; padding-right: 48px; z-index: 8;
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .pedestal-top {
-      width: 104%; height: 16px; border-radius: 6px 6px 2px 2px;
-      background: linear-gradient(180deg, rgba(107,17,40,0.92) 0%, var(--velvet-crimson) 48%, var(--velvet-dark) 100%);
-      border-top: 2px solid var(--gold-bright);
-    }
-    .pedestal-front {
-      width: 108%; height: 22px; margin-top: -2px; border-radius: 2px 2px 6px 6px;
-      background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-champagne) 16%, var(--gold-dark) 30%, #1c050c 32%, #2e0712 68%, #100206 100%);
-    }
+    /* Socle de machine */
+    .pedestal-wrap { position: relative; width: 98%; margin-top: -2px; padding-right: 52px; z-index: 8; display: flex; flex-direction: column; align-items: center; }
+    .pedestal-top { width: 104%; height: 16px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, rgba(107,17,40,0.92) 0%, var(--velvet-crimson) 48%, var(--velvet-dark) 100%); border-top: 2px solid var(--gold-bright); }
+    .pedestal-front { width: 108%; height: 24px; margin-top: -2px; border-radius: 2px 2px 8px 8px; background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-champagne) 16%, var(--gold-dark) 30%, #1c050c 32%, #2e0712 68%, #100206 100%); }
 
     .marble-table {
-      position: relative; width: 118vw; max-width: 560px; height: 118px; margin-top: -18px; z-index: 4;
-      background:
-        radial-gradient(ellipse 46% 36% at 44% 12%, rgba(201,162,75,0.22) 0%, rgba(92,17,36,0.14) 42%, transparent 78%),
-        linear-gradient(180deg, #0c090a 0%, #060405 55%, #030202 100%);
-      border-top: 1px solid rgba(201,162,75,0.35);
-      transform: perspective(360px) rotateX(48deg); transform-origin: top center; pointer-events: none;
+      position: relative; width: 118vw; max-width: 560px; height: 114px; margin-top: -18px; z-index: 4;
+      background: radial-gradient(ellipse 46% 36% at 44% 12%, rgba(201,162,75,0.22) 0%, rgba(92,17,36,0.14) 42%, transparent 78%), linear-gradient(180deg, #0c090a 0%, #060405 55%, #030202 100%);
+      border-top: 1px solid rgba(201,162,75,0.35); transform: perspective(360px) rotateX(48deg); transform-origin: top center; pointer-events: none;
     }
 
+    /* Plaque de traduction en phrase */
     .deal-panel {
-      position: relative; z-index: 20; width: 95%; max-width: 374px; margin-top: -42px;
-      padding: 15px 16px; border-radius: 8px;
-      background: linear-gradient(180deg, #16090c 0%, #090305 100%);
+      position: relative; z-index: 20; width: 95%; max-width: 382px; margin-top: -44px;
+      padding: 14px 16px; border-radius: 8px;
+      background: linear-gradient(180deg, #1b0b10 0%, #090305 100%);
       border: 1.5px solid var(--gold-champagne);
+      outline: 1px solid rgba(240,215,153,0.28); outline-offset: -4px;
+      box-shadow: 0 18px 34px rgba(0,0,0,0.95);
       text-align: center; display: flex; flex-direction: column; gap: 11px;
     }
-
+    .deal-symbols { font-size: 1.25rem; letter-spacing: 0.45em; opacity: 0.92; }
     .deal-sentence {
-      min-height: 48px; display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-1930); font-style: italic;
-      font-size: clamp(0.92rem, 3.5vw, 1.06rem); color: var(--gold-ivory); line-height: 1.38;
+      min-height: 44px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-1930); font-style: italic; font-size: clamp(0.92rem, 3.5vw, 1.05rem);
+      color: var(--gold-ivory); line-height: 1.38;
     }
-
     .deal-actions { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
     .deal-actions.hidden { display: none; }
-
     .btn-deal, .btn-counter, .btn-refuse {
-      flex: 1; min-width: 96px; padding: 9px 10px; border-radius: 999px;
-      font-family: var(--font-1930); font-size: 0.74rem; letter-spacing: 0.12em;
+      flex: 1; min-width: 92px; padding: 9px 10px; border-radius: 999px;
+      font-family: var(--font-deco); font-size: 0.68rem; letter-spacing: 0.1em;
       text-transform: uppercase; cursor: pointer;
     }
-    .btn-deal {
-      border: 1px solid var(--gold-champagne);
-      background: linear-gradient(135deg, rgba(201,162,75,0.28), rgba(90,14,22,0.65));
-      color: var(--gold-ivory);
-    }
-    .btn-counter {
-      border: 1px solid rgba(240,215,153,0.45);
-      background: rgba(24,10,15,0.9);
-      color: var(--gold-bright);
-    }
+    .btn-deal { border: 1px solid var(--gold-champagne); background: linear-gradient(135deg, rgba(201,162,75,0.28), rgba(90,14,22,0.65)); color: var(--gold-ivory); }
+    .btn-counter { border: 1px solid rgba(240,215,153,0.45); background: rgba(24,10,15,0.9); color: var(--gold-bright); }
     .btn-counter:disabled { opacity: 0.35; cursor: not-allowed; }
-    .btn-refuse {
-      border: 1px solid rgba(217,160,169,0.45);
-      background: rgba(18,6,10,0.9);
-      color: var(--blush);
-    }
+    .btn-refuse { border: 1px solid rgba(217,160,169,0.45); background: rgba(18,6,10,0.9); color: var(--blush); }
   </style>
 </head>
 <body>
@@ -307,25 +271,44 @@
 
   <main class="scene">
     <div class="machine-assembly" id="assembly">
+      <div class="crown-step-1"></div>
       <div class="crown-molding"></div>
 
       <div class="cabinet">
+        <span class="corner-bolt tl"></span>
+        <span class="corner-bolt tr"></span>
+        <span class="corner-bolt bl"></span>
+        <span class="corner-bolt br"></span>
+
         <div class="marquee">
           <h1 class="marquee-title">Don’t Deal with the Devil</h1>
         </div>
 
         <div class="diegetic-bar">
           <div class="diegetic-tokens" id="diegeticTokens" aria-label="Jetons restants"></div>
-          <div class="debt-meter" id="debtMeter">Dette : 0</div>
+          <div class="debt-lamp">
+            <span class="lamp-dot" id="lamp1"></span>
+            <span class="lamp-dot" id="lamp2"></span>
+            <span id="debtMeter">Dette 0</span>
+          </div>
         </div>
 
         <div class="viewport-bezel">
           <div class="glass-window">
             <div class="payline"></div>
             <div class="glass-sheen"></div>
-            <div class="reel-slot"><div class="reel-cylinder" id="reel1"></div></div>
-            <div class="reel-slot"><div class="reel-cylinder" id="reel2"></div></div>
-            <div class="reel-slot"><div class="reel-cylinder" id="reel3"></div></div>
+            <div class="reel-col">
+              <span class="reel-tag">Faveur</span>
+              <div class="reel-slot"><div class="reel-cylinder" id="reel1"></div></div>
+            </div>
+            <div class="reel-col">
+              <span class="reel-tag">Contrainte</span>
+              <div class="reel-slot"><div class="reel-cylinder" id="reel2"></div></div>
+            </div>
+            <div class="reel-col">
+              <span class="reel-tag">Dette</span>
+              <div class="reel-slot"><div class="reel-cylinder" id="reel3"></div></div>
+            </div>
           </div>
         </div>
       </div>
@@ -347,6 +330,7 @@
     <div class="marble-table"></div>
 
     <div class="deal-panel" id="dealPanel">
+      <div class="deal-symbols" id="dealSymbols">👑 · 🤐 · ⛓️</div>
       <div class="deal-sentence" id="dealSentence" onclick="spinMachine()">Tire le levier pour entendre l’offre du Diable.</div>
       <div class="deal-actions hidden" id="dealActions">
         <button class="btn-deal" id="btnSign" type="button">Signer</button>
@@ -361,45 +345,42 @@
     const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
 
     const FAVORS = [
-      'l’initiative du prochain tour',
-      'un aveu sans détour',
-      'le droit d’imposer le rythme',
-      'la levée d’un interdit',
-      'un silence complice',
-      'le dernier mot de la scène'
+      { icon: '👑', text: 'l’initiative du prochain tour' },
+      { icon: '🗝️', text: 'un secret sans détour' },
+      { icon: '🕯️', text: 'un silence complice' },
+      { icon: '⚡', text: 'le droit d’imposer le rythme' },
+      { icon: '🎭', text: 'la levée d’un interdit' },
+      { icon: '🥂', text: 'le dernier mot de la scène' }
     ];
     const CONSTRAINTS = [
-      'en restant sans un mot',
-      'sans quitter l’autre du regard',
-      'en apnée pendant dix secondes',
-      'sans poser les mains',
-      'à voix basse uniquement',
-      'sans reculer d’un pouce'
+      { icon: '🤐', text: 'en restant sans un mot' },
+      { icon: '👁️', text: 'sans quitter l’autre du regard' },
+      { icon: '🫁', text: 'en apnée dix secondes' },
+      { icon: '🧤', text: 'sans poser les mains' },
+      { icon: '🌑', text: 'à voix basse uniquement' },
+      { icon: '⏳', text: 'sans reculer d’un pouce' }
     ];
     const DEBTS = [
-      'une dette payable au prochain tour',
-      'un gage à l’ordre de l’autre',
-      'l’inversion des rôles',
-      'un tour offert d’office',
-      'un secret à découvrir',
-      'la mise doublée'
+      { icon: '⛓️', text: 'une dette au prochain tour' },
+      { icon: '🪞', text: 'l’inversion des rôles' },
+      { icon: '🔥', text: 'la mise doublée' },
+      { icon: '📜', text: 'un gage à l’ordre de l’autre' },
+      { icon: '🩸', text: 'le sceau brisé' },
+      { icon: '⚖️', text: 'un tour offert d’office' }
     ];
 
     const RADIUS = 54;
     const currentAngles = [0, 0, 0];
-    let isSpinning = false;
-    let awaitingDecision = false;
-    let currentOffer = null;
-    let dealsResolved = 0;
-    let debtCount = 0;
-    let rerollsLeft = 1;
-    let dealsLog = [];
-    let doorCompletedSent = false;
-    let doorSealed = false;
+    let isSpinning = false, awaitingDecision = false, currentOffer = null;
+    let dealsResolved = 0, debtCount = 0, rerollsLeft = 1, dealsLog = [];
+    let doorCompletedSent = false, doorSealed = false;
     let salonConfig = { thresholds: { defaultThreshold: 3, perDoor: {} } };
 
     const tokensEl = document.getElementById('diegeticTokens');
     const debtMeterEl = document.getElementById('debtMeter');
+    const lamp1 = document.getElementById('lamp1');
+    const lamp2 = document.getElementById('lamp2');
+    const dealSymbolsEl = document.getElementById('dealSymbols');
     const dealSentenceEl = document.getElementById('dealSentence');
     const dealActionsEl = document.getElementById('dealActions');
     const btnSign = document.getElementById('btnSign');
@@ -430,14 +411,11 @@
         pip.className = `token-pip ${i >= remaining ? 'spent' : ''}`;
         tokensEl.appendChild(pip);
       }
-      debtMeterEl.textContent = `Dette : ${debtCount}`;
+      debtMeterEl.textContent = `Dette ${debtCount}`;
+      lamp1.classList.toggle('lit', debtCount >= 1);
+      lamp2.classList.toggle('lit', debtCount >= 2);
       btnCounter.disabled = rerollsLeft <= 0 || doorSealed;
       btnCounter.textContent = rerollsLeft > 0 ? `Relancer (${rerollsLeft})` : 'Relance épuisée';
-    }
-
-    function buildOfferSentence(offer, forced = false) {
-      const prefix = forced ? 'Le Diable tranche : ' : '';
-      return `${prefix}Tu obtiens ${offer.favor} ${offer.constraint} — sinon tu laisses ${offer.debt}.`;
     }
 
     function notifyDoorComplete() {
@@ -475,8 +453,7 @@
         const size = 2 + Math.random() * 3.2;
         mote.style.width = `${size}px`; mote.style.height = `${size}px`;
         mote.style.left = `${Math.random() * 100}%`; mote.style.top = `${30 + Math.random() * 68}%`;
-        mote.style.animationDuration = `${7 + Math.random() * 9}s`;
-        mote.style.animationDelay = `${Math.random() * 7}s`;
+        mote.style.animationDuration = `${7 + Math.random() * 9}s`; mote.style.animationDelay = `${Math.random() * 7}s`;
         layer.appendChild(mote);
       }
     }
@@ -484,25 +461,19 @@
     let audioEnabled = true, audioCtx = null;
     function ensureAudio() {
       if (!audioEnabled) return null;
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
+      if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
     function playTick(pitch = 560) {
-      const ctx = ensureAudio();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      const ctx = ensureAudio(); if (!ctx) return;
+      const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = 'triangle'; osc.frequency.setValueAtTime(pitch, now); osc.frequency.exponentialRampToValueAtTime(135, now + 0.045);
       gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
       osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.055);
     }
     function playChime() {
-      const ctx = ensureAudio();
-      if (!ctx) return;
+      const ctx = ensureAudio(); if (!ctx) return;
       const now = ctx.currentTime;
       [523.25, 659.25, 783.99].forEach((freq, i) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain();
@@ -513,10 +484,7 @@
         osc.connect(gain); gain.connect(ctx.destination); osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.96);
       });
     }
-    function toggleAudio() {
-      audioEnabled = !audioEnabled;
-      document.getElementById('audioBtn').classList.toggle('muted', !audioEnabled);
-    }
+    function toggleAudio() { audioEnabled = !audioEnabled; document.getElementById('audioBtn').classList.toggle('muted', !audioEnabled); }
     function vibrate(p) { if (navigator.vibrate) navigator.vibrate(p); }
 
     function initReels() {
@@ -524,10 +492,10 @@
         const el = document.getElementById('reel' + (rIdx + 1));
         el.innerHTML = '';
         const stepAngle = 360 / items.length;
-        items.forEach((label, fIdx) => {
+        items.forEach((item, fIdx) => {
           const face = document.createElement('div');
           face.className = 'reel-face';
-          face.textContent = label.slice(0, 18);
+          face.textContent = item.icon;
           face.style.transform = `rotateX(${fIdx * stepAngle}deg) translateZ(${RADIUS}px)`;
           el.appendChild(face);
         });
@@ -569,7 +537,10 @@
       setTimeout(() => {
         currentOffer = { favor: chosen[0], constraint: chosen[1], debt: chosen[2] };
         const forced = debtCount >= 2;
-        dealSentenceEl.textContent = buildOfferSentence(currentOffer, forced);
+        dealSymbolsEl.textContent = `${chosen[0].icon} · ${chosen[1].icon} · ${chosen[2].icon}`;
+        dealSentenceEl.textContent = forced
+          ? `Le Diable tranche : tu obtiens ${chosen[0].text} ${chosen[1].text}.`
+          : `Tu obtiens ${chosen[0].text} ${chosen[1].text} — sinon tu laisses ${chosen[2].text}.`;
         dealActionsEl.classList.remove('hidden');
         btnRefuse.style.display = forced ? 'none' : 'block';
         playChime(); vibrate([25, 45, 35]);
