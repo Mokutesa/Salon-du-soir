@@ -166,11 +166,11 @@
     .field input, .field textarea, .field select {
       width: 100%; background: rgba(8,4,6,0.88);
       border: 1px solid rgba(201,162,75,0.32); border-radius: 10px;
-      color: var(--gold-ivory); font-family: var(--font-serif); font-size: 15px;
+      color: var(--gold-ivory); font-family: var(--font-serif); font-size: 14px;
       padding: 11px 13px; outline: none; user-select: text;
     }
     .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--gold-ivory); }
-    .field textarea { resize: vertical; min-height: 62px; }
+    .field textarea { resize: vertical; min-height: 92px; line-height: 1.45; }
     .btn-gold {
       width: 100%; padding: 14px 18px; margin-top: 8px; border-radius: 999px;
       border: 1px solid var(--gold-champagne);
@@ -227,7 +227,7 @@
       box-shadow: 0 8px 22px rgba(0,0,0,0.7);
     }
 
-    /* Grille des 10 portes vénitiennes */
+    /* Grille des 10 portes vénitiennes (ordre crescendo) */
     .doors-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px; width: 100%;
     }
@@ -271,13 +271,12 @@
     .door-leaf.right .brass-ring-handle { left: 6px; }
     .door-nameplate {
       position: absolute; top: 12%; left: 50%; transform: translateX(-50%);
-      width: 84%; padding: 7px 4px 8px; border-radius: 24px 24px 6px 6px;
+      width: 84%; padding: 9px 6px 10px; border-radius: 24px 24px 6px 6px;
       background: linear-gradient(180deg, rgba(24,7,12,0.96), rgba(10,3,5,0.98));
       border: 1px solid rgba(201,162,75,0.72); text-align: center; z-index: 6;
     }
-    .plate-num { display: block; font-size: 0.65rem; letter-spacing: 0.24em; color: var(--gold-champagne); margin-bottom: 2px; }
-    .plate-arcana { display: block; font-size: 0.7rem; color: var(--gold-ivory); line-height: 1.15; }
-    .plate-sub { display: block; font-size: 0.6rem; font-style: italic; color: rgba(240,215,153,0.68); margin-top: 2px; }
+    .plate-num { display: block; font-size: 0.72rem; letter-spacing: 0.26em; color: var(--gold-champagne); margin-bottom: 3px; }
+    .plate-arcana { display: block; font-size: 0.76rem; color: var(--gold-ivory); line-height: 1.22; letter-spacing: 0.04em; }
 
     /* Vue iframe plein écran pour chaque porte originale */
     #frameView {
@@ -289,7 +288,7 @@
 
     /* ===== PANNEAU SETTINGS & GAME MASTER ===== */
     .gm-panel {
-      width: 100%; max-width: 720px; margin-top: 10px;
+      width: 100%; max-width: 780px; margin-top: 10px;
       background: rgba(16, 7, 10, 0.95);
       border: 1px solid rgba(201, 162, 75, 0.42);
       border-radius: 18px; padding: 24px 20px 28px;
@@ -313,8 +312,16 @@
       display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .gm-door-item {
-      display: grid; grid-template-columns: 42px 1fr 1fr; gap: 8px; align-items: center;
+      display: grid; grid-template-columns: 42px 1fr 1fr auto; gap: 8px; align-items: center;
       margin-bottom: 8px;
+    }
+    @media (max-width: 520px) {
+      .gm-door-item {
+        grid-template-columns: 38px 1fr auto;
+      }
+      .gm-door-item .gm-sub-input {
+        grid-column: 2 / 4;
+      }
     }
     .gm-door-num {
       text-align: center; font-size: 13px; color: var(--gold-champagne);
@@ -326,6 +333,14 @@
       color: var(--gold-ivory); font-family: var(--font-serif); font-size: 13px;
       padding: 8px 10px; user-select: text;
     }
+    .gm-open-btn {
+      background: rgba(84,15,33,0.6); border: 1px solid rgba(201,162,75,0.45);
+      color: var(--gold-ivory); font-family: var(--font-serif);
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 8px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .gm-open-btn:hover { border-color: var(--gold-ivory); background: rgba(201,162,75,0.2); }
+    .gm-open-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .audio-bar {
       display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
       background: rgba(8,4,6,0.65); border: 1px solid rgba(201,162,75,0.24);
@@ -336,6 +351,17 @@
     }
     .gm-note {
       font-size: 12px; font-style: italic; color: rgba(240,215,153,0.62); margin-top: 6px;
+    }
+    .gm-text-card {
+      background: rgba(8,4,6,0.55); border: 1px solid rgba(201,162,75,0.22);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+    }
+    .gm-text-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; gap: 8px;
+    }
+    .gm-text-title {
+      font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright);
     }
   </style>
 </head>
@@ -430,7 +456,7 @@
       <div class="pact-ornament">Contrôle absolu du Salon</div>
       <h2 class="pact-title" style="font-size:24px;">Settings &amp; Game Master</h2>
       <p class="pact-sub" style="margin-bottom:10px;">
-        Modifie librement les joueurs, les secrets du Pacte, les titres des portes et la musique d’ambiance.
+        Accède directement à chaque mini-jeu, modifie les joueurs, les portes (cartes de Tarot en anglais) et chaque texte d’action.
       </p>
 
       <!-- Musique d'ambiance -->
@@ -474,10 +500,96 @@
         </div>
       </div>
 
-      <!-- Édition manuelle des portes (Game Master) -->
+      <!-- Accès direct aux mini-jeux & édition des portes (ordre crescendo) -->
       <div class="gm-section">
-        <h3>🗝 Game Master — Intitulés des 10 portes</h3>
+        <h3>🗝 Game Master — Portes (Tarot anglais) &amp; Accès direct</h3>
+        <div class="gm-note" style="margin-bottom:10px;">
+          Seul le texte de la carte de Tarot (colonne 1) s’affiche sur les portes du portail. La colonne 2 te sert de mémo interne. Clique sur « Ouvrir » pour entrer directement dans un mini-jeu.
+        </div>
         <div id="gmDoorsList"></div>
+      </div>
+
+      <!-- Édition de chaque texte d'action (Dés, Roue, etc.) -->
+      <div class="gm-section">
+        <h3>✦ Game Master — Textes d’actions &amp; gages</h3>
+        <div class="gm-note" style="margin-bottom:12px;">
+          Une action par ligne. Ces listes sont enregistrées dans <code>localStorage</code> et transmises aux mini-jeux via <code>postMessage</code> dès leur ouverture.
+        </div>
+
+        <div class="gm-text-card">
+          <div class="gm-text-header">
+            <span class="gm-text-title">I · The Magician — Les Dés</span>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___I___The_Magician.html')">Ouvrir</button>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="gmDiceActions">Actions du dé 1 (6 lignes recommandées)</label>
+            <textarea id="gmDiceActions"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="gmDiceZones">Zones du dé 2 (10 lignes recommandées)</label>
+            <textarea id="gmDiceZones"></textarea>
+          </div>
+        </div>
+
+        <div class="gm-text-card">
+          <div class="gm-text-header">
+            <span class="gm-text-title">II · Wheel of Fortune — La Roue</span>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___II___Wheel_of_Fortune.html')">Ouvrir</button>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="gmWheelDares">Segments de la roue (12 lignes recommandées)</label>
+            <textarea id="gmWheelDares"></textarea>
+          </div>
+        </div>
+
+        <div class="gm-text-card">
+          <div class="gm-text-header">
+            <span class="gm-text-title">IV · The Devil — Machine à sous 3D</span>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___Édition_Clair-Obscur.html')">Ouvrir</button>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="gmSlotsR1">Rouleau 1 — Verbes (8 lignes)</label>
+            <textarea id="gmSlotsR1"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="gmSlotsR2">Rouleau 2 — Zones (8 lignes)</label>
+            <textarea id="gmSlotsR2"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="gmSlotsR3">Rouleau 3 — Durées / Intensité (8 lignes)</label>
+            <textarea id="gmSlotsR3"></textarea>
+          </div>
+        </div>
+
+        <div class="gm-text-card">
+          <div class="gm-text-header">
+            <span class="gm-text-title">VIII · The Moon — Confessions (3 niveaux)</span>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___VIII___La_Lune.html')">Ouvrir</button>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="gmMoonDouce">Questions — Douce</label>
+            <textarea id="gmMoonDouce"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="gmMoonTroublante">Questions — Troublante</label>
+            <textarea id="gmMoonTroublante"></textarea>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="gmMoonSansFiltre">Questions — Sans filtre</label>
+            <textarea id="gmMoonSansFiltre"></textarea>
+          </div>
+        </div>
+
+        <div class="gm-text-card" style="margin-bottom:0;">
+          <div class="gm-text-header">
+            <span class="gm-text-title">X · Judgement — Le Calice</span>
+            <button class="gm-open-btn" type="button" onclick="openGame('Le_Salon_Privé___X___Le_Calice.html')">Ouvrir</button>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="gmCaliceWhispers">Murmures progressifs (5 lignes)</label>
+            <textarea id="gmCaliceWhispers"></textarea>
+          </div>
+        </div>
       </div>
 
       <div class="gm-row" style="margin-top:20px;">
@@ -492,24 +604,63 @@
 
   <script>
     const STORAGE_KEY = 'le_salon_prive_pact_v1';
-    const DOORS_KEY = 'le_salon_prive_doors_v1';
+    const DOORS_KEY = 'le_salon_prive_doors_v2';
     const AUDIO_KEY = 'le_salon_prive_audio_v1';
+    const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
 
+    /* Ordre crescendo : des épreuves rapides vers les plus intenses.
+       Seuls "num" et "arcana" (carte de Tarot en anglais) s'affichent sur les portes. */
     const DEFAULT_DOORS = [
-      { num: 'I',    arcana: 'The Magician',        sub: 'Les Dés',                file: 'Le_Salon_Privé___I___The_Magician.html' },
-      { num: 'II',   arcana: 'Wheel of Fortune',    sub: 'La Roue',                file: 'Le_Salon_Privé___II___Wheel_of_Fortune.html' },
-      { num: 'III',  arcana: 'The Empress',         sub: 'Tickets à gratter',      file: '' },
-      { num: 'IV',   arcana: 'The Devil',           sub: 'La Machine à sous 3D',   file: 'Le_Salon_Privé___Édition_Clair-Obscur.html' },
-      { num: 'V',    arcana: 'The Lovers',          sub: 'Strip-Poker',            file: 'Le_Salon_Privé___V___The_Lovers.html' },
-      { num: 'VI',   arcana: 'Temperance',          sub: 'Le Sablier',             file: '' },
-      { num: 'VII',  arcana: 'Strength',            sub: 'La Force · Dessins',     file: 'Le_Salon_Privé___VII___La_Force.html' },
-      { num: 'VIII', arcana: 'The Moon',            sub: 'Confessions',            file: 'Le_Salon_Privé___VIII___La_Lune.html' },
-      { num: 'IX',   arcana: 'Le Tarot de l’Ombre', sub: 'Tirage 3 lames',         file: 'Le_Salon_Privé___IX___Le_Tarot_de_l_Ombre.html' },
-      { num: 'X',    arcana: 'Le Calice',           sub: 'Roulette Russe',         file: 'Le_Salon_Privé___X___Le_Calice.html' }
+      { num: 'I',    arcana: 'The Magician',       sub: 'Les Dés (rapide)',              file: 'Le_Salon_Privé___I___The_Magician.html' },
+      { num: 'II',   arcana: 'Wheel of Fortune',   sub: 'La Roue (rapide)',              file: 'Le_Salon_Privé___II___Wheel_of_Fortune.html' },
+      { num: 'III',  arcana: 'The Empress',        sub: 'Tickets à gratter',             file: '' },
+      { num: 'IV',   arcana: 'The Devil',          sub: 'Machine à sous 3D',             file: 'Le_Salon_Privé___Édition_Clair-Obscur.html' },
+      { num: 'V',    arcana: 'The Lovers',         sub: 'Strip-Poker (5 cartes)',        file: 'Le_Salon_Privé___V___The_Lovers.html' },
+      { num: 'VI',   arcana: 'Temperance',         sub: 'Le Sablier',                    file: '' },
+      { num: 'VII',  arcana: 'Strength',           sub: 'La Force · Dessins (90 s)',     file: 'Le_Salon_Privé___VII___La_Force.html' },
+      { num: 'VIII', arcana: 'The Moon',           sub: 'Confessions',                   file: 'Le_Salon_Privé___VIII___La_Lune.html' },
+      { num: 'IX',   arcana: 'The High Priestess', sub: 'Le Tarot de l’Ombre (3 lames)', file: 'Le_Salon_Privé___IX___Le_Tarot_de_l_Ombre.html' },
+      { num: 'X',    arcana: 'Judgement',          sub: 'Le Calice (Roulette Russe)',    file: 'Le_Salon_Privé___X___Le_Calice.html' }
     ];
+
+    const DEFAULT_TEXTS = {
+      diceActions: ['Embrasser', 'Mordiller', 'Caresser', 'Effleurer', 'Lécher', 'Masser'],
+      diceZones: ['Cou', 'Nuque', 'Lèvres', 'Oreille', 'Épaules', 'Ventre', 'Dos', 'Hanches', 'Cuisses', 'Poitrine'],
+      wheelDares: [
+        'Effeuillage', 'Baiser interdit', 'Les yeux bandés', 'Au cou',
+        'Deux minutes', 'Mains liées', 'À genoux', 'Chuchoter',
+        'Morsure douce', 'Sous le drap', 'Lente caresse', 'Carte blanche'
+      ],
+      slotsR1: ['Embrasser', 'Mordiller', 'Caresser', 'Lécher', 'Souffler', 'Effleurer', 'Attacher', 'Masser'],
+      slotsR2: ['Cou', 'Oreille', 'Cuisses', 'Nuque', 'Bas du dos', 'Fesses', 'Torse', 'Lèvres'],
+      slotsR3: ['30 sec', '1 min', '2 min', 'Au ralenti', 'Yeux bandés', 'Sans les mains', 'Doucement', 'Intense'],
+      moonDouce: [
+        "Quel petit détail chez quelqu'un te désarme immédiatement ?",
+        "Quel souvenir nocturne reviens-tu parfois revivre en silence ?",
+        "Quelle phrase aimerais-tu entendre ce soir ?"
+      ],
+      moonTroublante: [
+        "As-tu déjà prolongé un silence exprès pour voir ce que l'autre ferait ?",
+        "Quelle tentation t'a récemment surpris(e) par sa force ?",
+        "Quelle frontière invisible as-tu déjà frôlée sans la franchir ?"
+      ],
+      moonSansFiltre: [
+        "Quelle est la pensée la plus inavouable que tu aies eue cette semaine ?",
+        "Quel désir gardes-tu encore derrière une porte fermée ?",
+        "Qu'est-ce que tu n'avouerais qu'à la lueur d'une seule bougie ?"
+      ],
+      caliceWhispers: [
+        'Pur — les regards se font plus lourds.',
+        'Pur — le souffle s’accélère.',
+        'Pur — les corps se rapprochent.',
+        'Pur — la peau s’éveille déjà.',
+        'Pur — plus rien ne vous sépare.'
+      ]
+    };
 
     let players = [null, null];
     let doors = DEFAULT_DOORS.map(d => ({ ...d }));
+    let customTexts = JSON.parse(JSON.stringify(DEFAULT_TEXTS));
     let pactStep = 0;
 
     const viewPact = document.getElementById('viewPact');
@@ -538,6 +689,13 @@
             doors = d.map((item, i) => ({ ...DEFAULT_DOORS[i], ...item }));
           }
         }
+        const rawT = localStorage.getItem(CUSTOM_TEXTS_KEY);
+        if (rawT) {
+          const t = JSON.parse(rawT);
+          if (t && typeof t === 'object') {
+            customTexts = { ...JSON.parse(JSON.stringify(DEFAULT_TEXTS)), ...t };
+          }
+        }
         const rawA = localStorage.getItem(AUDIO_KEY);
         if (rawA) {
           const a = JSON.parse(rawA);
@@ -563,9 +721,25 @@
     function saveDoors() {
       try { localStorage.setItem(DOORS_KEY, JSON.stringify(doors)); } catch (_) {}
     }
+    function saveCustomTexts() {
+      try { localStorage.setItem(CUSTOM_TEXTS_KEY, JSON.stringify(customTexts)); } catch (_) {}
+    }
     function saveAudioPrefs(url, volume) {
       try { localStorage.setItem(AUDIO_KEY, JSON.stringify({ url, volume })); } catch (_) {}
     }
+
+    /* Envoie les réglages Game Master à l'iframe quand un jeu se charge */
+    gameFrame.addEventListener('load', () => {
+      try {
+        if (gameFrame.contentWindow && gameFrame.src && !gameFrame.src.endsWith('about:blank')) {
+          gameFrame.contentWindow.postMessage({
+            type: 'GAME_MASTER_CONFIG',
+            players,
+            customTexts
+          }, '*');
+        }
+      } catch (_) {}
+    });
 
     /* ===== AUDIO D'AMBIANCE (Note de musique On / Off) ===== */
     function updateAudioBtn() {
@@ -708,6 +882,13 @@
     };
 
     /* ===== GAME MASTER ===== */
+    function parseLines(id, fallback) {
+      const el = document.getElementById(id);
+      if (!el) return fallback;
+      const lines = el.value.split('\n').map(s => s.trim()).filter(Boolean);
+      return lines.length ? lines : fallback;
+    }
+
     function populateGMForm() {
       const p1 = players[0] || { name: '', role: '', scene: '', trigger: '' };
       const p2 = players[1] || { name: '', role: '', scene: '', trigger: '' };
@@ -721,20 +902,34 @@
       document.getElementById('gmP2Trigger').value = p2.trigger || '';
 
       const list = document.getElementById('gmDoorsList');
-      if (!list) return;
-      list.innerHTML = '';
-      doors.forEach((d, i) => {
-        const row = document.createElement('div');
-        row.className = 'gm-door-item';
-        const arcana = String(d.arcana || '').replace(/"/g, '&quot;');
-        const sub = String(d.sub || '').replace(/"/g, '&quot;');
-        row.innerHTML = `
-          <div class="gm-door-num">${d.num}</div>
-          <input type="text" data-di="${i}" data-field="arcana" value="${arcana}" aria-label="Arcane ${d.num}" />
-          <input type="text" data-di="${i}" data-field="sub" value="${sub}" aria-label="Sous-titre ${d.num}" />
-        `;
-        list.appendChild(row);
-      });
+      if (list) {
+        list.innerHTML = '';
+        doors.forEach((d, i) => {
+          const row = document.createElement('div');
+          row.className = 'gm-door-item';
+          const arcana = String(d.arcana || '').replace(/"/g, '&quot;');
+          const sub = String(d.sub || '').replace(/"/g, '&quot;');
+          const safeFile = String(d.file || '').replace(/'/g, "\\'");
+          row.innerHTML = `
+            <div class="gm-door-num">${d.num}</div>
+            <input type="text" data-di="${i}" data-field="arcana" value="${arcana}" aria-label="Tarot ${d.num}" />
+            <input type="text" class="gm-sub-input" data-di="${i}" data-field="sub" value="${sub}" aria-label="Mémo ${d.num}" />
+            <button type="button" class="gm-open-btn" ${d.file ? '' : 'disabled'} onclick="openGame('${safeFile}')">Ouvrir</button>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      document.getElementById('gmDiceActions').value = (customTexts.diceActions || DEFAULT_TEXTS.diceActions).join('\n');
+      document.getElementById('gmDiceZones').value = (customTexts.diceZones || DEFAULT_TEXTS.diceZones).join('\n');
+      document.getElementById('gmWheelDares').value = (customTexts.wheelDares || DEFAULT_TEXTS.wheelDares).join('\n');
+      document.getElementById('gmSlotsR1').value = (customTexts.slotsR1 || DEFAULT_TEXTS.slotsR1).join('\n');
+      document.getElementById('gmSlotsR2').value = (customTexts.slotsR2 || DEFAULT_TEXTS.slotsR2).join('\n');
+      document.getElementById('gmSlotsR3').value = (customTexts.slotsR3 || DEFAULT_TEXTS.slotsR3).join('\n');
+      document.getElementById('gmMoonDouce').value = (customTexts.moonDouce || DEFAULT_TEXTS.moonDouce).join('\n');
+      document.getElementById('gmMoonTroublante').value = (customTexts.moonTroublante || DEFAULT_TEXTS.moonTroublante).join('\n');
+      document.getElementById('gmMoonSansFiltre').value = (customTexts.moonSansFiltre || DEFAULT_TEXTS.moonSansFiltre).join('\n');
+      document.getElementById('gmCaliceWhispers').value = (customTexts.caliceWhispers || DEFAULT_TEXTS.caliceWhispers).join('\n');
     }
 
     document.getElementById('gmSaveBtn').onclick = () => {
@@ -760,16 +955,33 @@
         }
       });
       saveDoors();
+
+      customTexts = {
+        diceActions: parseLines('gmDiceActions', DEFAULT_TEXTS.diceActions),
+        diceZones: parseLines('gmDiceZones', DEFAULT_TEXTS.diceZones),
+        wheelDares: parseLines('gmWheelDares', DEFAULT_TEXTS.wheelDares),
+        slotsR1: parseLines('gmSlotsR1', DEFAULT_TEXTS.slotsR1),
+        slotsR2: parseLines('gmSlotsR2', DEFAULT_TEXTS.slotsR2),
+        slotsR3: parseLines('gmSlotsR3', DEFAULT_TEXTS.slotsR3),
+        moonDouce: parseLines('gmMoonDouce', DEFAULT_TEXTS.moonDouce),
+        moonTroublante: parseLines('gmMoonTroublante', DEFAULT_TEXTS.moonTroublante),
+        moonSansFiltre: parseLines('gmMoonSansFiltre', DEFAULT_TEXTS.moonSansFiltre),
+        caliceWhispers: parseLines('gmCaliceWhispers', DEFAULT_TEXTS.caliceWhispers)
+      };
+      saveCustomTexts();
+
       showView('portal');
     };
 
     document.getElementById('gmResetAllBtn').onclick = () => {
-      if (!confirm('Effacer tout le Pacte, les réglages audio et restaurer les titres des portes ?')) return;
+      if (!confirm('Effacer tout le Pacte, les réglages audio, les textes personnalisés et restaurer les portes ?')) return;
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(DOORS_KEY);
       localStorage.removeItem(AUDIO_KEY);
+      localStorage.removeItem(CUSTOM_TEXTS_KEY);
       players = [null, null];
       doors = DEFAULT_DOORS.map(d => ({ ...d }));
+      customTexts = JSON.parse(JSON.stringify(DEFAULT_TEXTS));
       ambientAudio.pause();
       ambientAudio.removeAttribute('src');
       updateAudioBtn();
@@ -778,7 +990,7 @@
       showView('pact');
     };
 
-    /* ===== PORTES ===== */
+    /* ===== PORTES (UNIQUEMENT CHIFFRE ROMAIN + CARTE DE TAROT EN ANGLAIS) ===== */
     function renderDoors() {
       const grid = document.getElementById('doorsGrid');
       grid.innerHTML = '';
@@ -793,7 +1005,6 @@
               <div class="door-nameplate">
                 <span class="plate-num">${d.num}</span>
                 <span class="plate-arcana">${d.arcana}</span>
-                <span class="plate-sub">${d.sub}</span>
               </div>
             </div>
           </div>`;
