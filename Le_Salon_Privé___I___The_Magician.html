@@ -38,9 +38,6 @@
       overflow-x: hidden;
     }
 
-    /* ============================================================
-       1. VENETIAN CHIAROSCURO ATMOSPHERE (Eyes Wide Shut)
-       ============================================================ */
     body {
       position: relative;
       display: flex;
@@ -55,7 +52,6 @@
         linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 52%, var(--bg-void) 100%);
     }
 
-    /* Deep crimson velvet drapery in shadows */
     .drapery {
       position: fixed;
       top: 0;
@@ -91,7 +87,6 @@
       -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
     }
 
-    /* Flickering warm candlelight glow */
     .candle-glow {
       position: fixed;
       inset: 0;
@@ -111,7 +106,6 @@
       100% { opacity: 0.76; }
     }
 
-    /* Floating subtle gold dust particles */
     #dustCanvas {
       position: fixed;
       inset: 0;
@@ -121,7 +115,6 @@
       z-index: 1;
     }
 
-    /* Minimal mute icon */
     .audio-btn {
       position: fixed;
       top: 14px;
@@ -146,9 +139,6 @@
       color: var(--blush);
     }
 
-    /* ============================================================
-       2. STRICT MINIMALIST HEADER (I / THE MAGICIAN)
-       ============================================================ */
     .scene {
       position: relative;
       z-index: 5;
@@ -186,9 +176,6 @@
       padding-left: 0.26em;
     }
 
-    /* ============================================================
-       3. OCTAGONAL OBSIDIAN & BRASS DICE TRAY (CRIMSON VELVET)
-       ============================================================ */
     .tray-wrapper {
       position: relative;
       width: min(348px, 92vw);
@@ -200,8 +187,11 @@
       z-index: 10;
       touch-action: manipulation;
     }
+    .tray-wrapper.sealed {
+      cursor: default;
+      pointer-events: none;
+    }
 
-    /* Outer drop shadow grounding the tray on the marble table */
     .tray-wrapper::after {
       content: "";
       position: absolute;
@@ -215,7 +205,6 @@
       z-index: -1;
     }
 
-    /* Brushed-brass beveled octagonal outer rim */
     .tray-brass-rim {
       position: relative;
       width: 100%;
@@ -235,7 +224,6 @@
       justify-content: center;
     }
 
-    /* Obsidian-lacquered frame */
     .tray-obsidian-frame {
       position: relative;
       width: 100%;
@@ -248,7 +236,6 @@
       justify-content: center;
     }
 
-    /* Corner brass rivets */
     .tray-rivet {
       position: absolute;
       width: 6px;
@@ -264,7 +251,6 @@
     .tray-rivet.bl { bottom: 8px; left: 19%; }
     .tray-rivet.br { bottom: 8px; right: 19%; }
 
-    /* Inner gold inlay bevel */
     .tray-inner-bevel {
       position: relative;
       width: 100%;
@@ -277,7 +263,6 @@
       justify-content: center;
     }
 
-    /* Plush crimson velvet lining */
     .tray-velvet {
       position: relative;
       width: 100%;
@@ -299,9 +284,6 @@
       overflow: visible;
     }
 
-    /* ============================================================
-       4. TWO HEAVY 3D OBSIDIAN-LACQUERED IVORY DICE
-       ============================================================ */
     .die-anchor {
       position: relative;
       width: var(--die-size);
@@ -391,9 +373,6 @@
     .f-top    { transform: rotateX(90deg) translateZ(var(--die-half)); }
     .f-bottom { transform: rotateX(-90deg) translateZ(var(--die-half)); }
 
-    /* ============================================================
-       5. BLACK MARBLE TABLE VEINED WITH GOLD
-       ============================================================ */
     .marble-table {
       position: relative;
       width: 118vw;
@@ -414,9 +393,6 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       6. ENGRAVED OBSIDIAN-AND-BRASS PLAQUE & MINIMAL BUTTON
-       ============================================================ */
     .controls {
       position: relative;
       z-index: 20;
@@ -489,13 +465,11 @@
   </style>
 </head>
 <body>
-  <!-- Atmosphere -->
   <div class="drapery left"></div>
   <div class="drapery right"></div>
   <div class="candle-glow"></div>
   <canvas id="dustCanvas"></canvas>
 
-  <!-- Minimal Mute Icon -->
   <button class="audio-btn" id="audioBtn" type="button" aria-label="Audio">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -509,7 +483,6 @@
       <h1>The Magician</h1>
     </header>
 
-    <!-- Octagonal Obsidian & Brass Dice Tray -->
     <div class="tray-wrapper" id="trayTrigger">
       <div class="tray-brass-rim">
         <div class="tray-obsidian-frame">
@@ -533,10 +506,8 @@
       </div>
     </div>
 
-    <!-- Black Marble Table Veined with Gold -->
     <div class="marble-table"></div>
 
-    <!-- Engraved Plaque & Minimal Roll Button -->
     <div class="controls">
       <div class="result-plaque" id="resultPlaque">✦ · ✦</div>
       <button class="btn-roll" id="rollBtn" type="button">Lancer</button>
@@ -544,18 +515,32 @@
   </main>
 
   <script>
-    const DIE_1 = ['Embrasser', 'Mordiller', 'Caresser', 'Effleurer', 'Lécher', 'Masser'];
-    const DIE_2_POOL = ['Cou', 'Nuque', 'Lèvres', 'Oreille', 'Épaules', 'Ventre', 'Dos', 'Hanches', 'Cuisses', 'Poitrine'];
+    const DOOR_NUM = 'I';
+    const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
+    const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
+
+    const DEFAULT_DIE_1 = ['Embrasser', 'Mordiller', 'Caresser', 'Effleurer', 'Lécher', 'Masser'];
+    const DEFAULT_DIE_2_POOL = ['Cou', 'Nuque', 'Lèvres', 'Oreille', 'Épaules', 'Ventre', 'Dos', 'Hanches', 'Cuisses', 'Poitrine'];
+
+    let die1Faces = DEFAULT_DIE_1.slice();
+    let die2Pool = DEFAULT_DIE_2_POOL.slice();
 
     const FACE_ROTATIONS = [
-      { rx: 0,   ry: 0 },    // front
-      { rx: 0,   ry: 180 },  // back
-      { rx: 0,   ry: -90 },  // right
-      { rx: 0,   ry: 90 },   // left
-      { rx: -90, ry: 0 },    // top
-      { rx: 90,  ry: 0 }     // bottom
+      { rx: 0,   ry: 0 },
+      { rx: 0,   ry: 180 },
+      { rx: 0,   ry: -90 },
+      { rx: 0,   ry: 90 },
+      { rx: -90, ry: 0 },
+      { rx: 90,  ry: 0 }
     ];
     const FACE_CLASSES = ['f-front', 'f-back', 'f-right', 'f-left', 'f-top', 'f-bottom'];
+
+    let salonConfig = {
+      thresholds: { defaultThreshold: 3, perDoor: {} }
+    };
+    let rollsDone = 0;
+    let doorCompletedSent = false;
+    let doorSealed = false;
 
     let isRolling = false;
     const state = [
@@ -563,8 +548,77 @@
       { rx: -14, ry: -16 }
     ];
 
-    // Current 6 visible labels on die 2
-    let currentDie2Faces = DIE_2_POOL.slice(0, 6);
+    let currentDie2Faces = die2Pool.slice(0, 6);
+
+    try {
+      const rawTh = localStorage.getItem(THRESHOLDS_KEY);
+      if (rawTh) {
+        const parsed = JSON.parse(rawTh);
+        if (parsed && typeof parsed === 'object') salonConfig.thresholds = parsed;
+      }
+      const rawTx = localStorage.getItem(CUSTOM_TEXTS_KEY);
+      if (rawTx) {
+        const parsedTx = JSON.parse(rawTx);
+        if (Array.isArray(parsedTx?.diceActions) && parsedTx.diceActions.length >= 6) {
+          die1Faces = parsedTx.diceActions.slice(0, 6);
+        }
+        if (Array.isArray(parsedTx?.diceZones) && parsedTx.diceZones.length >= 6) {
+          die2Pool = parsedTx.diceZones.slice();
+          currentDie2Faces = die2Pool.slice(0, 6);
+        }
+      }
+    } catch (_) {}
+
+    function getTargetRounds() {
+      const perDoor = salonConfig?.thresholds?.perDoor?.[DOOR_NUM];
+      const def = salonConfig?.thresholds?.defaultThreshold;
+      const n = Number.parseInt(perDoor ?? def ?? 3, 10);
+      return Number.isNaN(n) ? 3 : Math.max(1, Math.min(20, n));
+    }
+
+    function notifyDoorComplete() {
+      if (doorCompletedSent) return;
+      doorCompletedSent = true;
+      doorSealed = true;
+      const btn = document.getElementById('rollBtn');
+      const tray = document.getElementById('trayTrigger');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Scellée';
+      }
+      if (tray) tray.classList.add('sealed');
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          doorNum: DOOR_NUM,
+          roundsDone: rollsDone,
+          targetRounds: getTargetRounds()
+        }, '*');
+      } catch (_) {}
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'GAME_MASTER_CONFIG') return;
+      salonConfig = { ...salonConfig, ...data };
+      let changed = false;
+      if (Array.isArray(data.customTexts?.diceActions) && data.customTexts.diceActions.length >= 6) {
+        die1Faces = data.customTexts.diceActions.slice(0, 6);
+        changed = true;
+      }
+      if (Array.isArray(data.customTexts?.diceZones) && data.customTexts.diceZones.length >= 6) {
+        die2Pool = data.customTexts.diceZones.slice();
+        currentDie2Faces = die2Pool.slice(0, 6);
+        changed = true;
+      }
+      if (changed) {
+        buildDie('cube1', die1Faces);
+        buildDie('cube2', currentDie2Faces);
+      }
+      if (rollsDone >= getTargetRounds()) {
+        notifyDoorComplete();
+      }
+    });
 
     function buildDie(cubeId, labels) {
       const cube = document.getElementById(cubeId);
@@ -578,10 +632,6 @@
       });
     }
 
-    /* ============================================================
-       CUSTOM WEB AUDIO API: HEAVY IVORY DICE ON VELVET & WOOD TRAY
-       No plastic beeps, no artificial sine drops.
-       ============================================================ */
     let audioEnabled = true;
     let audioCtx = null;
 
@@ -610,7 +660,6 @@
       return buffer;
     }
 
-    /* Layered mineral clack (1800-2400Hz bandpass) simulating ivory hitting ivory */
     function playIvoryClack(delaySec = 0, intensity = 1) {
       try {
         const ctx = ensureAudio();
@@ -638,14 +687,12 @@
       } catch (e) {}
     }
 
-    /* Low damped velvet thud (150Hz dropping to 55Hz) + hollow wood tray resonance */
     function playVelvetThud(delaySec = 0, intensity = 1) {
       try {
         const ctx = ensureAudio();
         if (!ctx) return;
         const t = ctx.currentTime + delaySec;
 
-        // 1. Damped mass hitting velvet felt (filtered low noise + soft body)
         const noise = ctx.createBufferSource();
         noise.buffer = createNoiseBuffer(ctx, 0.16);
         const lp = ctx.createBiquadFilter();
@@ -665,7 +712,6 @@
         noise.start(t);
         noise.stop(t + 0.16);
 
-        // 2. Subtle hollow wood tray resonance
         const wood = ctx.createBufferSource();
         wood.buffer = createNoiseBuffer(ctx, 0.22);
         const wbp = ctx.createBiquadFilter();
@@ -702,7 +748,7 @@
     }
 
     function rollDice() {
-      if (isRolling) return;
+      if (isRolling || doorSealed) return;
       isRolling = true;
 
       const btn = document.getElementById('rollBtn');
@@ -718,20 +764,17 @@
         plaque.textContent = '·  ·  ·';
       }
 
-      // Always pick a valid face index (0..5) for both cubes
       const idx1 = Math.floor(Math.random() * 6);
       const idx2 = Math.floor(Math.random() * 6);
 
-      // Randomly select a body part from the full extended pool and place it on the winning face of die 2
-      const chosenZone = DIE_2_POOL[Math.floor(Math.random() * DIE_2_POOL.length)];
-      currentDie2Faces = DIE_2_POOL.slice(0, 6);
+      const chosenZone = die2Pool[Math.floor(Math.random() * die2Pool.length)];
+      currentDie2Faces = die2Pool.slice(0, 6);
       currentDie2Faces[idx2] = chosenZone;
       const cube2Faces = cube2 ? cube2.querySelectorAll('.face') : [];
       if (cube2Faces.length === 6) {
         cube2Faces[idx2].textContent = chosenZone;
       }
 
-      // Staggered ivory clack sequence as dice leave the hand
       playIvoryClack(0.0, 0.95);
       playIvoryClack(0.08, 0.72);
       playIvoryClack(0.19, 0.58);
@@ -753,7 +796,6 @@
           cube.style.transition = `transform ${duration}ms cubic-bezier(0.14, 0.88, 0.22, 1.04)`;
           cube.style.transform = `rotateX(${nextRx}deg) rotateY(${nextRy}deg) rotateZ(${nextRz}deg)`;
 
-          // Primary heavy landing on crimson velvet
           setTimeout(() => {
             anchor.classList.remove('lifted');
             playVelvetThud(0, 1.0);
@@ -761,44 +803,43 @@
             vibrate(28);
           }, Math.round(duration * 0.52));
 
-          // Mid-tumble ivory knock & wood tray resonance
           setTimeout(() => {
             playVelvetThud(0, 0.62);
             playIvoryClack(0.03, 0.48);
             vibrate(18);
           }, Math.round(duration * 0.70));
 
-          // Soft secondary bounce
           setTimeout(() => {
             playVelvetThud(0, 0.36);
             playIvoryClack(0.02, 0.28);
             vibrate(10);
           }, Math.round(duration * 0.85));
 
-          // Final resting settle
           setTimeout(() => {
             playVelvetThud(0, 0.18);
           }, Math.round(duration * 0.96));
         }, delay);
       };
 
-      // Die 1 settles around ~2.1s, Die 2 settles around ~2.4s
       spinDie(0, cube1, anchor1, idx1, 2100, 0);
       spinDie(1, cube2, anchor2, idx2, 2220, 180);
 
-      // Guaranteed state reset so the user can always roll repeatedly
       setTimeout(() => {
         try {
           if (plaque) {
-            plaque.textContent = buildDare(DIE_1[idx1], chosenZone);
+            plaque.textContent = buildDare(die1Faces[idx1 % die1Faces.length], chosenZone);
             plaque.classList.add('revealed');
           }
           vibrate([18, 36, 22]);
         } catch (e) {
-          // Safe fallback: never block unlocking the roll state
         } finally {
-          if (btn) btn.disabled = false;
+          rollsDone += 1;
           isRolling = false;
+          if (rollsDone >= getTargetRounds()) {
+            notifyDoorComplete();
+          } else if (btn) {
+            btn.disabled = false;
+          }
         }
       }, 2480);
     }
@@ -806,7 +847,6 @@
     document.getElementById('trayTrigger').addEventListener('click', rollDice);
     document.getElementById('rollBtn').addEventListener('click', rollDice);
 
-    /* Subtle floating gold dust particles on canvas */
     function initDustCanvas() {
       const canvas = document.getElementById('dustCanvas');
       if (!canvas) return;
@@ -849,7 +889,7 @@
       requestAnimationFrame(animate);
     }
 
-    buildDie('cube1', DIE_1);
+    buildDie('cube1', die1Faces);
     buildDie('cube2', currentDie2Faces);
     window.addEventListener('load', initDustCanvas);
   </script>
