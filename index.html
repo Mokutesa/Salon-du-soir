@@ -216,12 +216,14 @@
     }
     @media (min-width: 780px) { .doors-grid { grid-template-columns: repeat(4, 1fr); gap: 24px 18px; } }
     .door-slot { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-    .door-slot.locked { cursor: not-allowed; opacity: 0.56; }
+    .door-slot.unplayed { filter: grayscale(0.88) brightness(0.76); }
+    .door-slot.locked { cursor: not-allowed; opacity: 0.62; }
     .door-slot.completed .door-arch-frame {
       box-shadow: 0 18px 34px rgba(0,0,0,0.94), 0 0 18px rgba(201, 162, 75, 0.35);
     }
+    .door-slot.active-door { filter: none; }
     .door-slot.active-door .door-arch-frame {
-      box-shadow: 0 18px 34px rgba(0,0,0,0.94), 0 0 26px rgba(255, 243, 207, 0.34);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.94), 0 0 26px rgba(255, 243, 207, 0.32);
       border-color: var(--gold-ivory);
     }
     .door-arch-frame {
@@ -255,7 +257,7 @@
       color: var(--gold-ivory); background: rgba(84,15,33,0.75); border: 1px solid rgba(201,162,75,0.5);
       border-radius: 999px; padding: 2px 9px;
     }
-    .door-slot.locked .door-state-pill { background: rgba(14, 6, 9, 0.85); color: rgba(240,215,153,0.55); border-color: rgba(201,162,75,0.25); }
+    .door-slot.unplayed .door-state-pill { background: rgba(38, 38, 42, 0.85); color: rgba(215, 215, 220, 0.72); border-color: rgba(160, 160, 170, 0.35); }
     .door-slot.completed .door-state-pill { background: rgba(201,162,75,0.22); color: var(--gold-ivory); border-color: var(--gold-ivory); }
 
     #frameView { position: fixed; inset: 0; z-index: 80; background: #050203; }
@@ -307,7 +309,7 @@
     <div class="pact-wrap">
       <div class="pact-ornament">Avant d’ouvrir les portes</div>
       <h1 class="pact-title">Le Pacte</h1>
-      <p class="pact-sub">Chacun confie son rôle et ses envies secrètes à l’abri des regards. Tout est en liste fermée (7 péchés · 343 profils).</p>
+      <p class="pact-sub">Chacun confie son rôle et ses envies secrètes à l’abri des regards.</p>
       <div class="pact-steps">
         <div id="dot1" class="pact-dot active"></div>
         <div id="dot2" class="pact-dot"></div>
@@ -320,7 +322,7 @@
         </div>
 
         <div class="field">
-          <label for="pRole">1 · Ton rôle secret ce soir (7 péchés)</label>
+          <label for="pRole">1 · Ton rôle secret ce soir</label>
           <div id="pillsRole" class="sin-pills"></div>
           <select id="pRole" required></select>
           <div id="hintRole" class="field-hint"></div>
@@ -433,13 +435,13 @@
         <div class="gm-grid-2">
           <div>
             <div class="field"><label for="gmP1Name">Joueur I — Prénom</label><input id="gmP1Name" type="text" placeholder="Simon" /></div>
-            <div class="field"><label for="gmP1Role">Rôle secret (7 péchés)</label><select id="gmP1Role"></select></div>
+            <div class="field"><label for="gmP1Role">Rôle secret</label><select id="gmP1Role"></select></div>
             <div class="field"><label for="gmP1Scene">Scène / ambiance</label><select id="gmP1Scene"></select></div>
             <div class="field"><label for="gmP1Trigger">Geste / mot déclencheur</label><select id="gmP1Trigger"></select></div>
           </div>
           <div>
             <div class="field"><label for="gmP2Name">Joueur II — Prénom</label><input id="gmP2Name" type="text" placeholder="Stéphanie" /></div>
-            <div class="field"><label for="gmP2Role">Rôle secret (7 péchés)</label><select id="gmP2Role"></select></div>
+            <div class="field"><label for="gmP2Role">Rôle secret</label><select id="gmP2Role"></select></div>
             <div class="field"><label for="gmP2Scene">Scène / ambiance</label><select id="gmP2Scene"></select></div>
             <div class="field"><label for="gmP2Trigger">Geste / mot déclencheur</label><select id="gmP2Trigger"></select></div>
           </div>
@@ -541,6 +543,8 @@
       { num: 'X',    arcana: 'Judgement',          sub: 'Le Calice (Roulette Russe)',    file: 'Le_Salon_Privé___X___Le_Calice.html' }
     ];
 
+    const ROMAN_ORDER = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
     const DEFAULT_TEXTS = {
       diceActions: ['Embrasser', 'Mordiller', 'Caresser', 'Effleurer', 'Lécher', 'Masser'],
       diceZones: ['Cou', 'Nuque', 'Lèvres', 'Oreille', 'Épaules', 'Ventre', 'Dos', 'Hanches', 'Cuisses', 'Poitrine'],
@@ -583,17 +587,17 @@
           const opt = document.createElement('option');
           opt.value = s.id;
           opt.textContent = isRole
-            ? `${s.label} · ${s.roleTitle} (Dom ${s.dominance}/7)`
+            ? `${s.label} · ${s.roleTitle}`
             : isScene
-              ? `${s.place} (${s.label})`
-              : `${s.trigger} (${s.label})`;
+              ? s.place
+              : s.trigger;
           el.appendChild(opt);
         });
       });
 
-      renderPills('pillsRole', 'pRole', s => `${s.label} · ${s.dominance}/7`, s => s.roleTitle);
-      renderPills('pillsScene', 'pScene', s => s.label, s => s.place);
-      renderPills('pillsTrigger', 'pTrigger', s => s.label, s => s.trigger);
+      renderPills('pillsRole', 'pRole', s => s.label, s => s.roleTitle);
+      renderPills('pillsScene', 'pScene', s => s.place, () => '');
+      renderPills('pillsTrigger', 'pTrigger', s => s.trigger, () => '');
       updateDiagBar();
     }
 
@@ -601,7 +605,7 @@
       const bar = document.getElementById('diagBar');
       if (!bar) return;
       const count = document.querySelectorAll('#pRole option, #pScene option, #pTrigger option').length;
-      bar.textContent = `7 péchés chargés · ${count} options actives · 343 profils/joueur`;
+      bar.textContent = `${count} choix disponibles`;
     }
 
     function renderPills(containerId, selectId, topFn, subFn) {
@@ -614,7 +618,8 @@
         btn.type = 'button';
         btn.className = `sin-pill ${sel.value === s.id ? 'active' : ''}`;
         btn.dataset.sin = s.id;
-        btn.innerHTML = `<span>${topFn(s)}</span><span class="sin-pill-sub">${subFn(s)}</span>`;
+        const sub = subFn(s);
+        btn.innerHTML = `<span>${topFn(s)}</span>${sub ? `<span class="sin-pill-sub">${sub}</span>` : ''}`;
         btn.addEventListener('click', () => {
           sel.value = s.id;
           syncPactUI();
@@ -664,21 +669,6 @@
       };
     }
 
-    function seededShuffle(arr, seedStr) {
-      let h = 2166136261;
-      for (let i = 0; i < seedStr.length; i++) {
-        h ^= seedStr.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
-        const j = Math.abs(h) % (i + 1);
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
     function computePactEngine() {
       const p1 = normalizePlayer(players[0], 'Simon');
       const p2 = normalizePlayer(players[1], 'Stéphanie');
@@ -702,8 +692,6 @@
       }
 
       const signature = `${p1.roleSinId}-${p1.placeSinId}-${p1.triggerSinId}|${p2.roleSinId}-${p2.placeSinId}-${p2.triggerSinId}`;
-      const displayOrder = seededShuffle(order, signature);
-
       const pace = (p1.placeSinId === 'sloth' || p2.placeSinId === 'sloth') ? 'slow-burn' : (p1.placeSinId === 'wrath' || p2.placeSinId === 'wrath') ? 'fast-cut' : 'balanced';
       const echoWeights = {};
       DEFAULT_DOORS.forEach(d => { echoWeights[d.num] = 1; });
@@ -714,7 +702,6 @@
         scores: { p1: p1.dominanceScore, p2: p2.dominanceScore },
         delta, mode, modeLabel, dominantPlayer, pace,
         order,
-        displayOrder,
         signature,
         echoWeights,
         activeTriggers: [
@@ -731,10 +718,7 @@
       }
     }
 
-    function savePathProgress() {
-      try { localStorage.setItem(PATH_PROGRESS_KEY, JSON.stringify(pathProgress)); } catch (_) {}
-    }
-
+    function savePathProgress() { try { localStorage.setItem(PATH_PROGRESS_KEY, JSON.stringify(pathProgress)); } catch (_) {} }
     function setStatus(msg) { const el = document.getElementById('gmSaveStatus'); if (el) el.textContent = msg; }
 
     function loadAll() {
@@ -863,7 +847,7 @@
       const doneCount = pathProgress.completed.length;
       const total = engine.order.length;
       document.getElementById('pathTitle').textContent = `Chemin scellé · ${engine.modeLabel}`;
-      document.getElementById('pathMeta').textContent = `${p1.name} & ${p2.name} · Cadence : ${engine.pace} · ${doneCount}/${total} scellées`;
+      document.getElementById('pathMeta').textContent = `${p1.name} & ${p2.name} · Cadence : ${engine.pace} · ${doneCount}/${total} jouées`;
     }
 
     function showView(name) {
@@ -895,7 +879,7 @@
         const orderIndex = engine.order.indexOf(doorNum);
         const isCompleted = pathProgress.completed.includes(doorNum);
         if (orderIndex > pathProgress.currentIndex && !isCompleted) {
-          alert('Cette porte est encore scellée. Suivez le chemin dans l’ordre.');
+          alert('Cette porte est encore verrouillée. Cherchez la bonne porte dans l’ordre du chemin.');
           return;
         }
       }
@@ -1117,7 +1101,11 @@
       const grid = document.getElementById('doorsGrid');
       grid.innerHTML = '';
 
-      engine.displayOrder.forEach(num => {
+      const orderedNums = engine.order
+        .slice()
+        .sort((a, b) => ROMAN_ORDER.indexOf(a) - ROMAN_ORDER.indexOf(b));
+
+      orderedNums.forEach(num => {
         const d = doorMap[num];
         if (!d) return;
         const orderIndex = engine.order.indexOf(num);
@@ -1125,9 +1113,9 @@
         const isUnlocked = pathProgress.gmOverride || isCompleted || orderIndex <= pathProgress.currentIndex;
         const isActive = !isCompleted && orderIndex === pathProgress.currentIndex;
 
-        const stateLabel = isCompleted ? 'Scellée' : (isUnlocked ? 'Ouverte' : 'Verrouillée');
+        const stateLabel = isCompleted ? 'Jouée' : (isUnlocked ? 'À ouvrir' : 'Verrouillée');
         const slot = document.createElement('div');
-        slot.className = `door-slot ${isCompleted ? 'completed' : ''} ${isActive ? 'active-door' : ''} ${!isUnlocked ? 'locked' : ''}`;
+        slot.className = `door-slot ${!isCompleted ? 'unplayed' : 'completed'} ${isActive ? 'active-door' : ''} ${!isUnlocked ? 'locked' : ''}`;
         slot.innerHTML = `
           <div class="door-arch-frame">
             <div class="door-cavity">
