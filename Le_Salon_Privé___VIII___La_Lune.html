@@ -58,9 +58,6 @@
       padding: max(20px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
     }
 
-    /* ============================================================
-       1. DECORATIVE BACKGROUND LAYERS (Strictly non-blocking)
-       ============================================================ */
     .bg-marble {
       position: fixed;
       inset: 0;
@@ -145,9 +142,6 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       2. MAIN INTERACTIVE CONTAINER
-       ============================================================ */
     .scene {
       position: relative;
       z-index: 20;
@@ -190,9 +184,6 @@
       padding-left: 0.28em;
     }
 
-    /* ============================================================
-       3. INTENSITY SELECTOR (3 Engraved Brass Seals)
-       ============================================================ */
     .intensity-bar {
       position: relative;
       z-index: 30;
@@ -225,9 +216,7 @@
       transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
     }
 
-    .intensity-btn:active {
-      transform: scale(0.95);
-    }
+    .intensity-btn:active { transform: scale(0.95); }
 
     .intensity-btn.active {
       color: var(--gold-ivory);
@@ -236,12 +225,6 @@
       box-shadow: 0 0 18px rgba(232, 207, 160, 0.24), inset 0 0 10px rgba(255, 246, 220, 0.1);
     }
 
-    /* ============================================================
-       4. ENVELOPE & STRICT 3-PHASE CHOREOGRAPHY STAGE
-          Phase A (0-550ms):   Seal fades, flap rotates open (z:1)
-          Phase B (550-1050ms): Letter slides straight UP clear of pocket (z:2)
-          Phase C (1050-1500ms): Letter elevates to z:20 & centers IN FRONT
-       ============================================================ */
     .stage {
       position: relative;
       z-index: 25;
@@ -276,7 +259,6 @@
       transform: translateY(14px) scale(0.96);
     }
 
-    /* Inner dark lining (z:1) */
     .envelope-inner {
       position: absolute;
       inset: 2px;
@@ -286,7 +268,6 @@
       pointer-events: none;
     }
 
-    /* Confession Card: strictly sequenced through Phase A -> B -> C */
     .confession-card {
       position: absolute;
       left: 14px;
@@ -315,7 +296,6 @@
       cursor: pointer;
     }
 
-    /* Phase B: slide straight up clear of the top edge of the pocket (z:2) */
     .envelope-shell.phase-b .confession-card {
       z-index: 2;
       opacity: 1;
@@ -323,7 +303,6 @@
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
 
-    /* Phase C: elevate to z-index 20 (absolute foreground) & glide in front of open envelope */
     .envelope-shell.phase-c .confession-card {
       z-index: 20;
       opacity: 1;
@@ -356,7 +335,6 @@
       text-wrap: balance;
     }
 
-    /* Front envelope pocket (z:3) */
     .envelope-pocket {
       position: absolute;
       inset: 0;
@@ -397,7 +375,6 @@
       pointer-events: none;
     }
 
-    /* Top Flap: z:4 while closed, rotates open in Phase A and drops to z:1 */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -430,7 +407,6 @@
       z-index: 1;
     }
 
-    /* Interactive 3D Crimson Wax Seal Button */
     .wax-seal-btn {
       position: absolute;
       top: 84px;
@@ -458,9 +434,8 @@
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.3s ease;
     }
 
-    .wax-seal-btn:active {
-      transform: translateX(-50%) scale(0.92);
-    }
+    .wax-seal-btn:active { transform: translateX(-50%) scale(0.92); }
+    .wax-seal-btn:disabled { opacity: 0.45; cursor: default; pointer-events: none; }
 
     .wax-seal-btn::before {
       content: "";
@@ -487,7 +462,6 @@
       pointer-events: none;
     }
 
-    /* Invisible full-envelope tap area while sealed */
     .envelope-tap-overlay {
       position: absolute;
       inset: 0;
@@ -501,14 +475,12 @@
     }
     .envelope-shell.phase-a .envelope-tap-overlay,
     .envelope-shell.phase-b .envelope-tap-overlay,
-    .envelope-shell.phase-c .envelope-tap-overlay {
+    .envelope-shell.phase-c .envelope-tap-overlay,
+    .envelope-shell.sealed .envelope-tap-overlay {
       pointer-events: none;
       display: none;
     }
 
-    /* ============================================================
-       5. FALLBACK BUTTON, VERDICT SEALS & BRASS COUNTER
-       ============================================================ */
     .verdict-area {
       position: relative;
       z-index: 30;
@@ -538,13 +510,9 @@
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.75);
       transition: opacity 0.3s ease, transform 0.14s ease, border-color 0.2s ease;
     }
-    .open-fallback-btn:active {
-      transform: scale(0.95);
-      border-color: var(--gold-ivory);
-    }
-    .open-fallback-btn.hidden {
-      display: none;
-    }
+    .open-fallback-btn:active { transform: scale(0.95); border-color: var(--gold-ivory); }
+    .open-fallback-btn:disabled { opacity: 0.48; cursor: default; pointer-events: none; }
+    .open-fallback-btn.hidden { display: none; }
 
     .verdict-row {
       width: 100%;
@@ -584,9 +552,7 @@
       transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .verdict-btn:active {
-      transform: scale(0.95);
-    }
+    .verdict-btn:active { transform: scale(0.95); }
 
     .btn-fullmoon {
       border: 1px solid var(--gold-champagne);
@@ -602,7 +568,6 @@
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.82);
     }
 
-    /* Engraved Brass Counter Plaque */
     .counter-plaque {
       display: inline-flex;
       align-items: center;
@@ -623,21 +588,11 @@
       pointer-events: none;
     }
 
-    .counter-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .counter-sep {
-      width: 1px;
-      height: 12px;
-      background: rgba(201, 162, 75, 0.32);
-    }
+    .counter-item { display: inline-flex; align-items: center; gap: 7px; }
+    .counter-sep { width: 1px; height: 12px; background: rgba(201, 162, 75, 0.32); }
   </style>
 </head>
 <body>
-  <!-- Decorative non-blocking background layers -->
   <div class="bg-marble"></div>
   <div class="bg-drapes"></div>
   <div class="candle-glow"></div>
@@ -649,19 +604,16 @@
       <h1>La Lune</h1>
     </header>
 
-    <!-- Intensity Selector -->
     <nav class="intensity-bar" aria-label="Intensité">
       <button class="intensity-btn active" type="button" data-tier="douce">Douce</button>
       <button class="intensity-btn" type="button" data-tier="troublante">Troublante</button>
       <button class="intensity-btn" type="button" data-tier="sans_filtre">Sans filtre</button>
     </nav>
 
-    <!-- Centerpiece Sealed Parchment Envelope -->
     <div class="stage">
       <div class="envelope-shell" id="envelopeShell">
         <div class="envelope-inner"></div>
 
-        <!-- Sliding Confession Card (no intensity label, no cursor bar) -->
         <article class="confession-card" id="confessionCard" aria-live="polite">
           <span class="card-ornament">☽ · ✦ · ☾</span>
           <p class="card-question" id="cardQuestion"></p>
@@ -672,10 +624,8 @@
         <div class="envelope-bottom-rim"></div>
         <div class="envelope-flap"></div>
 
-        <!-- Full-envelope tap overlay while sealed -->
         <button class="envelope-tap-overlay" id="envelopeTap" type="button" aria-label="Briser le sceau"></button>
 
-        <!-- 3D Crimson Wax Seal -->
         <button class="wax-seal-btn" id="waxSealBtn" type="button" aria-label="Briser le sceau de cire">
           <svg viewBox="0 0 64 64" fill="none">
             <path
@@ -690,7 +640,6 @@
       </div>
     </div>
 
-    <!-- Fallback Open Button, Verdict Seals & Engraved Brass Counter -->
     <section class="verdict-area">
       <button class="open-fallback-btn" id="openFallbackBtn" type="button">Briser le sceau</button>
 
@@ -720,10 +669,11 @@
   </main>
 
   <script>
-    /* ============================================================
-       1. CURATED FRENCH CONFESSION DECKS (12 per tier = 36 total)
-       ============================================================ */
-    const DECKS = {
+    const DOOR_NUM = 'VIII';
+    const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
+    const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
+
+    const DEFAULT_DECKS = {
       douce: [
         "Quel petit détail chez quelqu'un te désarme immédiatement ?",
         "Quel souvenir nocturne reviens-tu parfois revivre en silence ?",
@@ -768,19 +718,75 @@
       ]
     };
 
-    /* ============================================================
-       2. CRYPTOGRAPHIC FISHER-YATES SHUFFLE BAG PER INTENSITY
-       ============================================================ */
-    const bags = {
-      douce: [],
-      troublante: [],
-      sans_filtre: []
+    const DECKS = {
+      douce: DEFAULT_DECKS.douce.slice(),
+      troublante: DEFAULT_DECKS.troublante.slice(),
+      sans_filtre: DEFAULT_DECKS.sans_filtre.slice()
     };
-    const lastIndex = {
-      douce: -1,
-      troublante: -1,
-      sans_filtre: -1
-    };
+
+    const bags = { douce: [], troublante: [], sans_filtre: [] };
+    const lastIndex = { douce: -1, troublante: -1, sans_filtre: -1 };
+
+    let salonConfig = { thresholds: { defaultThreshold: 3, perDoor: {} } };
+    let confessionsDone = 0;
+    let doorCompletedSent = false;
+    let doorSealed = false;
+
+    try {
+      const rawTh = localStorage.getItem(THRESHOLDS_KEY);
+      if (rawTh) {
+        const parsed = JSON.parse(rawTh);
+        if (parsed && typeof parsed === 'object') salonConfig.thresholds = parsed;
+      }
+      const rawTx = localStorage.getItem(CUSTOM_TEXTS_KEY);
+      if (rawTx) {
+        const tx = JSON.parse(rawTx);
+        if (Array.isArray(tx?.moonDouce) && tx.moonDouce.length) DECKS.douce = tx.moonDouce.slice();
+        if (Array.isArray(tx?.moonTroublante) && tx.moonTroublante.length) DECKS.troublante = tx.moonTroublante.slice();
+        if (Array.isArray(tx?.moonSansFiltre) && tx.moonSansFiltre.length) DECKS.sans_filtre = tx.moonSansFiltre.slice();
+      }
+    } catch (_) {}
+
+    function getTargetRounds() {
+      const perDoor = salonConfig?.thresholds?.perDoor?.[DOOR_NUM];
+      const def = salonConfig?.thresholds?.defaultThreshold;
+      const n = Number.parseInt(perDoor ?? def ?? 3, 10);
+      return Number.isNaN(n) ? 3 : Math.max(1, Math.min(20, n));
+    }
+
+    function notifyDoorComplete() {
+      if (doorCompletedSent) return;
+      doorCompletedSent = true;
+      doorSealed = true;
+      envelopeShell.classList.add('sealed');
+      waxSealBtn.disabled = true;
+      openFallbackBtn.disabled = true;
+      openFallbackBtn.textContent = 'Scellée';
+      openFallbackBtn.classList.remove('hidden');
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          doorNum: DOOR_NUM,
+          roundsDone: confessionsDone,
+          targetRounds: getTargetRounds()
+        }, '*');
+      } catch (_) {}
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'GAME_MASTER_CONFIG') return;
+      salonConfig = { ...salonConfig, ...data };
+      const tx = data.customTexts;
+      if (tx && typeof tx === 'object') {
+        if (Array.isArray(tx.moonDouce) && tx.moonDouce.length) { DECKS.douce = tx.moonDouce.slice(); bags.douce = []; }
+        if (Array.isArray(tx.moonTroublante) && tx.moonTroublante.length) { DECKS.troublante = tx.moonTroublante.slice(); bags.troublante = []; }
+        if (Array.isArray(tx.moonSansFiltre) && tx.moonSansFiltre.length) { DECKS.sans_filtre = tx.moonSansFiltre.slice(); bags.sans_filtre = []; }
+      }
+      if (confessionsDone >= getTargetRounds()) {
+        notifyDoorComplete();
+      }
+    });
 
     function cryptoRandomInt(maxExclusive) {
       try {
@@ -812,26 +818,16 @@
     }
 
     function drawQuestion(tier) {
-      if (bags[tier].length === 0) {
-        refillBag(tier);
-      }
+      if (bags[tier].length === 0) refillBag(tier);
       const idx = bags[tier].pop();
       lastIndex[tier] = idx;
       return DECKS[tier][idx];
     }
 
-    /* ============================================================
-       3. HAPTICS ONLY (TOTAL SILENCE)
-       ============================================================ */
     function vibrate(pattern) {
-      try {
-        if (navigator.vibrate) navigator.vibrate(pattern);
-      } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
     }
 
-    /* ============================================================
-       4. UI STATE, 3-PHASE OPENING CHOREOGRAPHY & CURSORLESS TYPEWRITER
-       ============================================================ */
     const envelopeShell = document.getElementById('envelopeShell');
     const confessionCard = document.getElementById('confessionCard');
     const waxSealBtn = document.getElementById('waxSealBtn');
@@ -909,7 +905,7 @@
     }
 
     function breakSeal() {
-      if (isOpened || isResetting) return;
+      if (isOpened || isResetting || doorSealed) return;
       isOpened = true;
       clearAllTimers();
       vibrate([12, 24]);
@@ -919,22 +915,18 @@
       verdictRow.classList.remove('visible');
       openFallbackBtn.classList.add('hidden');
 
-      // Phase A (0 -> 550ms): Wax seal fades, flap rotates open (z:1) while card stays tucked inside (z:2)
       envelopeShell.classList.add('phase-a');
 
-      // Phase B (550ms -> 1050ms): Letter slides straight upward clear of the pocket edge
       phaseTimers.push(setTimeout(() => {
         if (!isOpened) return;
         envelopeShell.classList.add('phase-b');
       }, 550));
 
-      // Phase C (1050ms -> 1500ms): Letter elevates to z:20 and centers cleanly IN FRONT of the envelope
       phaseTimers.push(setTimeout(() => {
         if (!isOpened) return;
         envelopeShell.classList.add('phase-c');
       }, 1050));
 
-      // Once settled in the foreground, begin cursorless character-by-character reveal
       phaseTimers.push(setTimeout(() => {
         if (!isOpened) return;
         startTypewriter(question);
@@ -954,7 +946,13 @@
         isOpened = false;
         void envelopeShell.offsetWidth;
         envelopeShell.classList.remove('resetting');
-        openFallbackBtn.classList.remove('hidden');
+        if (!doorSealed) {
+          openFallbackBtn.classList.remove('hidden');
+        } else {
+          openFallbackBtn.classList.remove('hidden');
+          openFallbackBtn.disabled = true;
+          openFallbackBtn.textContent = 'Scellée';
+        }
         isResetting = false;
       }, 360);
     }
@@ -969,6 +967,11 @@
       } else {
         eclipseTotal += 1;
         eclipseCount.textContent = String(eclipseTotal);
+      }
+
+      confessionsDone += 1;
+      if (confessionsDone >= getTargetRounds()) {
+        notifyDoorComplete();
       }
       resetEnvelope();
     }
@@ -991,15 +994,10 @@
         vibrate(8);
         currentTier = tier;
         intensityBtns.forEach((b) => b.classList.toggle('active', b === btn));
-        if (isOpened) {
-          resetEnvelope();
-        }
+        if (isOpened) resetEnvelope();
       });
     });
 
-    /* ============================================================
-       5. FLOATING GOLD DUST CANVAS (z-index: 0, pointer-events: none)
-       ============================================================ */
     function initDustCanvas() {
       const canvas = document.getElementById('dustCanvas');
       if (!canvas) return;
