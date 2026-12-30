@@ -2,1037 +2,809 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Le Salon Privé</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Le Salon Privé — Édition Intégrale</title>
   <style>
     :root {
-      --bg: #050304;
-      --bg-glow: #2a0712;
-      --surface: #0f070a;
-      --surface-2: #180b10;
-      --gold: #c9a24b;
-      --gold-light: #f0d799;
-      --blush: #d9a0a9;
-      --crimson: #5c1124;
-      --crimson-bright: #8f1d3a;
-      --text: #f3e8ea;
-      --muted: #b08f95;
-      --font-serif: Georgia, "Times New Roman", serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg-void: #050203;
+      --bg-salon: #120408;
+      --velvet-deep: #1a0309;
+      --velvet-crimson: #540f21;
+      --velvet-glow: #7a142e;
+      --gold-ivory: #fff3cf;
+      --gold-bright: #f0d799;
+      --gold-champagne: #c9a24b;
+      --gold-dark: #7a5c1d;
+      --gold-shadow: #2b1d07;
+      --ruby-glow: #b51f33;
+      --font-serif: "Didot", "Bodoni MT", "Cinzel", Georgia, "Times New Roman", serif;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100vh; min-height: 100dvh;
+      background-color: var(--bg-void); color: var(--gold-bright);
+      font-family: var(--font-serif); overflow-x: hidden;
+    }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(92, 17, 36, 0.45), transparent 55%),
-        radial-gradient(circle at 50% 100%, rgba(42, 7, 18, 0.6), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      overflow-x: hidden;
-    }
-
-    .app-wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-
-    /* En-tête éditorial */
-    header {
-      text-align: center;
-      margin-bottom: 26px;
       position: relative;
+      display: flex; flex-direction: column; align-items: center;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 8%, rgba(168, 92, 36, 0.14) 0%, rgba(92, 17, 36, 0.30) 44%, transparent 74%),
+        radial-gradient(ellipse 100% 55% at 50% 100%, #030102 20%, rgba(20, 4, 8, 0.94) 76%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 50%, var(--bg-void) 100%);
     }
 
-    .ornament {
-      color: var(--gold);
-      font-size: 1.1rem;
-      letter-spacing: 0.45em;
-      opacity: 0.85;
-      margin-bottom: 8px;
+    /* Atmosphère clair-obscur vénitienne */
+    .drapery {
+      position: fixed; top: 0; bottom: 0; width: 22vw; max-width: 130px;
+      pointer-events: none; z-index: 0; opacity: 0.72;
+    }
+    .drapery.left {
+      left: 0;
+      background: repeating-linear-gradient(90deg, rgba(5,1,2,0.96) 0%, rgba(64,11,24,0.56) 18%, rgba(92,17,36,0.26) 28%, rgba(16,3,6,0.92) 48%);
+      mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 100%);
+    }
+    .drapery.right {
+      right: 0;
+      background: repeating-linear-gradient(90deg, rgba(16,3,6,0.92) 0%, rgba(92,17,36,0.26) 20%, rgba(64,11,24,0.56) 30%, rgba(5,1,2,0.96) 48%);
+      mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(270deg, #000 0%, transparent 100%);
+    }
+    .candle-glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 16% 28%, rgba(240,180,96,0.09) 0%, transparent 34%),
+        radial-gradient(circle at 84% 24%, rgba(240,175,90,0.08) 0%, transparent 32%);
+      animation: candleFlicker 5.6s infinite ease-in-out alternate;
+    }
+    @keyframes candleFlicker {
+      0% { opacity: 0.72; } 50% { opacity: 0.98; } 100% { opacity: 0.76; }
     }
 
-    h1 {
+    /* Barre supérieure ultra-discrète */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px;
+      padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+      pointer-events: none;
+    }
+    .topbar-group {
+      display: flex; align-items: center; gap: 8px;
+      pointer-events: auto;
+    }
+    .topbar-btn {
+      pointer-events: auto;
+      background: rgba(14, 4, 8, 0.85);
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      color: var(--gold-bright);
       font-family: var(--font-serif);
-      font-weight: 400;
-      font-size: clamp(1.9rem, 5vw, 2.8rem);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin: 0 0 8px;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer;
+      backdrop-filter: blur(6px);
+      white-space: nowrap;
+      transition: border-color 0.2s, background 0.2s, color 0.2s, opacity 0.2s;
+    }
+    .topbar-btn:hover { border-color: var(--gold-ivory); background: rgba(201, 162, 75, 0.18); }
+    .topbar-btn.active {
+      border-color: var(--gold-ivory);
+      background: rgba(181, 31, 51, 0.45);
+      color: var(--gold-ivory);
     }
 
-    .subtitle {
+    /* Bouton note de musique minimaliste */
+    .music-note-btn {
+      pointer-events: auto;
+      width: 34px; height: 34px; padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      background: rgba(14, 4, 8, 0.85);
+      color: var(--gold-bright);
       font-family: var(--font-serif);
-      font-style: italic;
-      color: var(--blush);
-      font-size: 0.98rem;
-      margin: 0;
+      font-size: 17px; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      opacity: 0.52;
+      transition: opacity 0.2s, border-color 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .music-note-btn:hover {
+      border-color: var(--gold-ivory);
       opacity: 0.9;
     }
-
-    /* Barre de retour dans les jeux */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+    .music-note-btn.playing {
+      opacity: 1;
+      color: var(--gold-ivory);
+      border-color: var(--gold-ivory);
+      background: rgba(201, 162, 75, 0.2);
+      box-shadow: 0 0 12px rgba(240, 215, 153, 0.3);
     }
 
-    .btn-back {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-family: var(--font-serif);
-      letter-spacing: 0.08em;
-      font-size: 0.88rem;
-      cursor: pointer;
+    .hidden { display: none !important; }
+
+    /* Vues */
+    .view {
+      position: relative; z-index: 5;
+      width: 100%; max-width: 980px; min-height: 100vh;
+      padding: 68px 14px 48px;
+      display: flex; flex-direction: column; align-items: center;
+      animation: fadeIn 0.4s ease;
     }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    .view-title {
-      font-family: var(--font-serif);
-      color: var(--gold-light);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-size: 1.05rem;
-      margin: 0;
+    /* ===== LE PACTE ===== */
+    .pact-wrap {
+      width: 100%; max-width: 500px; margin-top: 10px;
+      background: rgba(18, 8, 12, 0.93);
+      border: 1px solid rgba(201, 162, 75, 0.38);
+      border-radius: 18px; padding: 28px 22px 26px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.8), inset 0 0 40px rgba(201,162,75,0.05);
     }
-
-    .view { display: none; animation: fadeIn 0.35s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-    /* Galerie des 8 Portes Voûtées */
-    .doors-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+    .pact-ornament {
+      text-align: center; color: var(--gold-champagne); font-size: 11px;
+      letter-spacing: 0.35em; text-transform: uppercase; margin-bottom: 6px;
     }
-
-    @media (max-width: 780px) {
-      .doors-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .pact-title {
+      text-align: center; margin: 0 0 8px; font-size: 28px;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-ivory); font-weight: normal;
     }
-
-    .door-card {
-      position: relative;
-      height: 210px;
-      perspective: 900px;
-      cursor: pointer;
+    .pact-sub {
+      text-align: center; color: rgba(240,215,153,0.72); font-size: 14px;
+      font-style: italic; margin: 0 0 18px; line-height: 1.5;
     }
-
-    .door-frame {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 90px 90px 8px 8px;
-      border: 1px solid var(--gold);
-      background: radial-gradient(circle at 50% 60%, rgba(201, 162, 75, 0.28), rgba(92, 17, 36, 0.7) 55%, #070305);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7), inset 0 0 18px rgba(201, 162, 75, 0.18);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .pact-steps { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .pact-dot { width: 36px; height: 2px; background: rgba(201,162,75,0.22); transition: background 0.3s; }
+    .pact-dot.active { background: var(--gold-ivory); }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block; font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold-champagne); margin-bottom: 6px;
     }
-
-    .door-leaf {
-      position: absolute;
-      top: 0;
-      width: 50%;
-      height: 100%;
-      background: linear-gradient(160deg, #1b0b11, #0b0507 65%, #16090d);
-      border-bottom: 2px solid rgba(201, 162, 75, 0.3);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 2;
+    .field input, .field textarea, .field select {
+      width: 100%; background: rgba(8,4,6,0.88);
+      border: 1px solid rgba(201,162,75,0.32); border-radius: 10px;
+      color: var(--gold-ivory); font-family: var(--font-serif); font-size: 15px;
+      padding: 11px 13px; outline: none; user-select: text;
     }
-
-    .door-leaf.left {
-      left: 0;
-      transform-origin: left center;
-      border-right: 1px solid rgba(201, 162, 75, 0.35);
-    }
-
-    .door-leaf.right {
-      right: 0;
-      transform-origin: right center;
-      border-left: 1px solid rgba(201, 162, 75, 0.35);
-    }
-
-    .door-handle {
-      position: absolute;
-      top: 56%;
-      width: 6px;
-      height: 16px;
-      border-radius: 3px;
-      background: linear-gradient(var(--gold-light), var(--gold));
-      box-shadow: 0 0 6px rgba(240, 215, 153, 0.5);
-    }
-    .door-leaf.left .door-handle { right: 8px; }
-    .door-leaf.right .door-handle { left: 8px; }
-
-    .door-card:hover .door-leaf.left,
-    .door-card.opening .door-leaf.left { transform: rotateY(-78deg); }
-    .door-card:hover .door-leaf.right,
-    .door-card.opening .door-leaf.right { transform: rotateY(78deg); }
-
-    .door-plaque {
-      position: relative;
-      z-index: 3;
-      text-align: center;
-      padding: 12px 10px;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-
-    .door-card.opening .door-plaque { opacity: 0; }
-
-    .door-num {
-      font-family: var(--font-serif);
-      font-size: 0.78rem;
-      letter-spacing: 0.28em;
-      color: var(--gold);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .door-icon {
-      font-size: 1.55rem;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .door-name {
-      font-family: var(--font-serif);
-      font-size: 0.96rem;
-      letter-spacing: 0.06em;
-      color: var(--gold-light);
-      display: block;
-    }
-
-    /* Panneaux génériques des jeux */
-    .panel {
-      background: linear-gradient(180deg, rgba(24, 11, 16, 0.94), rgba(11, 5, 8, 0.96));
-      border: 1px solid rgba(201, 162, 75, 0.5);
-      outline: 1px solid rgba(201, 162, 75, 0.18);
-      outline-offset: -6px;
-      border-radius: 14px;
-      padding: 24px 18px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-    }
-
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--gold-ivory); }
+    .field textarea { resize: vertical; min-height: 62px; }
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #16090c;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 26px;
-      font-family: var(--font-serif);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-size: 0.88rem;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(201, 162, 75, 0.25);
+      width: 100%; padding: 14px 18px; margin-top: 8px; border-radius: 999px;
+      border: 1px solid var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(201,162,75,0.28), rgba(90,14,22,0.5));
+      color: var(--gold-ivory); font-family: var(--font-serif); font-size: 13px;
+      letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
     }
-
-    .btn-gold:active { transform: scale(0.97); }
-
     .btn-ghost {
-      background: rgba(92, 17, 36, 0.35);
-      border: 1px solid rgba(217, 160, 169, 0.45);
-      color: var(--blush);
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      margin: 4px;
+      width: 100%; padding: 10px 16px; margin-top: 10px; border-radius: 999px;
+      border: 1px solid rgba(201,162,75,0.3);
+      background: transparent; color: var(--gold-bright);
+      font-family: var(--font-serif); font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--gold-ivory); background: rgba(201,162,75,0.08); }
+    .handoff-box { text-align: center; padding: 18px 8px; }
+    .handoff-seal {
+      width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%;
+      border: 1px solid var(--gold-bright);
+      background: radial-gradient(circle, #9e1b28, #540f21 68%, #210609);
+      display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--gold-ivory);
     }
 
-    .btn-ghost.active {
-      background: var(--crimson);
-      border-color: var(--gold);
-      color: var(--gold-light);
+    /* ===== CORRIDOR VÉNITIEN (PORTAIL) ===== */
+    .corridor-header { text-align: center; margin-bottom: 18px; }
+    .ornament-divider {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-bottom: 6px; color: var(--gold-champagne); font-size: 0.9rem; letter-spacing: 0.32em;
+    }
+    .ornament-divider::before, .ornament-divider::after {
+      content: ""; width: 36px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-champagne), transparent); opacity: 0.72;
+    }
+    .corridor-header h1 {
+      margin: 0; font-size: clamp(1.55rem, 5.5vw, 2.4rem); font-weight: 400;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      background: linear-gradient(180deg, var(--gold-ivory), var(--gold-bright) 50%, var(--gold-champagne));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .portal-players {
+      margin-top: 6px; font-size: 13px; font-style: italic; color: rgba(240,215,153,0.72); letter-spacing: 0.06em;
     }
 
-    .result-box {
-      margin: 18px auto 0;
-      padding: 14px 16px;
-      max-width: 480px;
-      border-top: 1px solid rgba(201, 162, 75, 0.35);
-      border-bottom: 1px solid rgba(201, 162, 75, 0.35);
-      font-family: var(--font-serif);
-      font-size: 1.15rem;
-      color: var(--gold-light);
-      min-height: 52px;
+    /* Barre hors-porte : Pile ou Face */
+    .quick-bar {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 24px;
+    }
+    .quick-btn {
+      background: linear-gradient(135deg, rgba(84,15,33,0.55), rgba(18,6,10,0.88));
+      border: 1px solid rgba(201,162,75,0.55);
+      color: var(--gold-ivory); font-family: var(--font-serif);
+      font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 10px 18px; border-radius: 999px; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.7);
+    }
+
+    /* Grille des 10 portes vénitiennes */
+    .doors-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px; width: 100%;
+    }
+    @media (min-width: 780px) {
+      .doors-grid { grid-template-columns: repeat(5, 1fr); gap: 26px 18px; }
+    }
+    .door-slot {
+      position: relative; display: flex; flex-direction: column; align-items: center;
+      cursor: pointer; perspective: 1100px;
+    }
+    .door-arch-frame {
+      position: relative; width: 100%; aspect-ratio: 3 / 4.35;
+      border-radius: 999px 999px 6px 6px; padding: 5px;
+      background: linear-gradient(160deg, var(--gold-ivory) 0%, var(--gold-bright) 18%, var(--gold-champagne) 48%, var(--gold-dark) 82%, var(--gold-shadow) 100%);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.94), 0 0 22px rgba(201,162,75,0.14);
+    }
+    .door-cavity {
+      position: relative; width: 100%; height: 100%;
+      border-radius: 999px 999px 3px 3px; overflow: hidden;
+      background: radial-gradient(ellipse at 50% 58%, rgba(255,235,180,0.94) 0%, rgba(201,162,75,0.62) 32%, rgba(92,17,36,0.85) 74%, #090305 100%);
       display: flex;
-      align-items: center;
-      justify-content: center;
+    }
+    .door-leaf {
+      position: relative; width: 50%; height: 100%;
+      background: linear-gradient(175deg, #1b070e 0%, #0b0406 48%, #15060b 100%);
+      border-bottom: 2px solid rgba(201,162,75,0.35);
+      transition: transform 0.9s cubic-bezier(0.22, 0.82, 0.28, 1);
+    }
+    .door-leaf.left { transform-origin: left center; border-right: 1px solid rgba(240,215,153,0.48); }
+    .door-leaf.right { transform-origin: right center; border-left: 1px solid rgba(240,215,153,0.48); }
+    .leaf-panel {
+      position: absolute; top: 48%; bottom: 8%; left: 16%; right: 16%;
+      border: 1px solid rgba(201,162,75,0.24); border-radius: 2px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.42), rgba(42,7,18,0.24));
+    }
+    .brass-ring-handle {
+      position: absolute; top: 62%; width: 13px; height: 13px; border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+    }
+    .door-leaf.left .brass-ring-handle { right: 6px; }
+    .door-leaf.right .brass-ring-handle { left: 6px; }
+    .door-nameplate {
+      position: absolute; top: 12%; left: 50%; transform: translateX(-50%);
+      width: 84%; padding: 7px 4px 8px; border-radius: 24px 24px 6px 6px;
+      background: linear-gradient(180deg, rgba(24,7,12,0.96), rgba(10,3,5,0.98));
+      border: 1px solid rgba(201,162,75,0.72); text-align: center; z-index: 6;
+    }
+    .plate-num { display: block; font-size: 0.65rem; letter-spacing: 0.24em; color: var(--gold-champagne); margin-bottom: 2px; }
+    .plate-arcana { display: block; font-size: 0.7rem; color: var(--gold-ivory); line-height: 1.15; }
+    .plate-sub { display: block; font-size: 0.6rem; font-style: italic; color: rgba(240,215,153,0.68); margin-top: 2px; }
+
+    /* Vue iframe plein écran pour chaque porte originale */
+    #frameView {
+      position: fixed; inset: 0; z-index: 80; background: #050203;
+    }
+    #gameFrame {
+      width: 100%; height: 100%; border: none; display: block;
     }
 
-    /* 1. DÉS 3D */
-    .dice-stage {
-      display: flex;
-      justify-content: center;
-      gap: 32px;
-      margin: 28px 0 34px;
-      perspective: 900px;
-      flex-wrap: wrap;
+    /* ===== PANNEAU SETTINGS & GAME MASTER ===== */
+    .gm-panel {
+      width: 100%; max-width: 720px; margin-top: 10px;
+      background: rgba(16, 7, 10, 0.95);
+      border: 1px solid rgba(201, 162, 75, 0.42);
+      border-radius: 18px; padding: 24px 20px 28px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.85);
     }
-
-    .die-scene { width: 120px; height: 120px; cursor: pointer; }
-    .cube {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.9s cubic-bezier(0.2, 0.85, 0.25, 1);
+    .gm-section {
+      border-top: 1px solid rgba(201, 162, 75, 0.2);
+      padding-top: 16px; margin-top: 18px;
     }
-
-    .face {
-      position: absolute;
-      width: 120px;
-      height: 120px;
-      border-radius: 16px;
-      border: 1.5px solid var(--gold);
-      background: radial-gradient(circle at 30% 30%, #2a0a14, #0d0508 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 10px;
-      font-family: var(--font-serif);
-      font-size: 1rem;
-      color: var(--gold-light);
-      box-shadow: inset 0 0 18px rgba(201, 162, 75, 0.16);
+    .gm-section h3 {
+      margin: 0 0 12px; font-size: 14px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold-bright); font-weight: normal;
     }
-    .f-front  { transform: rotateY(0deg) translateZ(60px); }
-    .f-back   { transform: rotateY(180deg) translateZ(60px); }
-    .f-right  { transform: rotateY(90deg) translateZ(60px); }
-    .f-left   { transform: rotateY(-90deg) translateZ(60px); }
-    .f-top    { transform: rotateX(90deg) translateZ(60px); }
-    .f-bottom { transform: rotateX(-90deg) translateZ(60px); }
-
-    /* 2. ROUE */
-    .wheel-wrap {
-      position: relative;
-      width: min(320px, 82vw);
-      height: min(320px, 82vw);
-      margin: 14px auto 20px;
+    .gm-grid-2 {
+      display: grid; grid-template-columns: 1fr; gap: 12px;
     }
-    .wheel-pointer {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0; height: 0;
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 24px solid var(--gold-light);
-      z-index: 5;
-      filter: drop-shadow(0 2px 4px #000);
+    @media (min-width: 600px) {
+      .gm-grid-2 { grid-template-columns: 1fr 1fr; }
     }
-    #wheelCanvas { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--gold); }
-
-    /* 3. TICKETS A GRATTER */
-    .scratch-wrap {
-      position: relative;
-      width: min(340px, 88vw);
-      height: 180px;
-      margin: 18px auto;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
-      overflow: hidden;
-      background: radial-gradient(circle, #330c18, #110509);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      color: var(--gold-light);
-      user-select: none;
+    .gm-row {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    #scratchCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: crosshair;
+    .gm-door-item {
+      display: grid; grid-template-columns: 42px 1fr 1fr; gap: 8px; align-items: center;
+      margin-bottom: 8px;
     }
-
-    /* 4. MACHINE A SOUS */
-    .slots-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 520px;
-      margin: 20px auto;
+    .gm-door-num {
+      text-align: center; font-size: 13px; color: var(--gold-champagne);
+      border: 1px solid rgba(201,162,75,0.3); border-radius: 8px; padding: 9px 4px;
     }
-    .slot-reel {
-      border: 1.5px solid var(--gold);
-      background: #0b0407;
-      border-radius: 10px;
-      padding: 20px 8px;
-      font-family: var(--font-serif);
-      color: var(--gold-light);
-      font-size: 1rem;
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .gm-door-item input {
+      width: 100%; background: rgba(8,4,6,0.88);
+      border: 1px solid rgba(201,162,75,0.28); border-radius: 8px;
+      color: var(--gold-ivory); font-family: var(--font-serif); font-size: 13px;
+      padding: 8px 10px; user-select: text;
     }
-
-    /* 5. TAROT MYSTERE */
-    .tarot-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      max-width: 540px;
-      margin: 18px auto;
+    .audio-bar {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: rgba(8,4,6,0.65); border: 1px solid rgba(201,162,75,0.24);
+      border-radius: 12px; padding: 12px 14px;
     }
-    @media (max-width: 520px) { .tarot-grid { grid-template-columns: 1fr; max-width: 220px; } }
-
-    .tarot-slot {
-      aspect-ratio: 2 / 3.2;
-      perspective: 900px;
-      cursor: pointer;
+    .audio-bar input[type="range"] {
+      flex: 1; min-width: 110px; accent-color: var(--gold-champagne);
     }
-    .tarot-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .tarot-slot.flipped .tarot-inner { transform: rotateY(180deg); }
-
-    .tarot-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 10px;
-      border: 1.5px solid var(--gold);
-      outline: 1px solid rgba(201, 162, 75, 0.3);
-      outline-offset: -5px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      text-align: center;
-      background: radial-gradient(circle, #2a0a14, #090406);
-      overflow: hidden;
-    }
-    .tarot-front { transform: rotateY(180deg); justify-content: space-between; }
-    .tarot-num { font-family: var(--font-serif); color: var(--gold); font-size: 0.85rem; letter-spacing: 0.2em; }
-    .tarot-img { width: 100%; max-height: 130px; object-fit: contain; border-radius: 6px; margin: 6px 0; }
-    .tarot-name { font-family: var(--font-serif); color: var(--gold-light); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
-    .tarot-mission { font-size: 0.78rem; color: var(--blush); line-height: 1.3; margin-top: 4px; }
-
-    /* 6. SABLIER */
-    .timer-display {
-      font-family: var(--font-serif);
-      font-size: 3.6rem;
-      color: var(--gold-light);
-      letter-spacing: 0.08em;
-      margin: 18px 0;
-    }
-
-    /* 7. COFFRE A PIEGE */
-    .trap-score {
-      font-family: var(--font-serif);
-      font-size: 2.2rem;
-      color: var(--gold-light);
-      margin: 10px 0 18px;
+    .gm-note {
+      font-size: 12px; font-style: italic; color: rgba(240,215,153,0.62); margin-top: 6px;
     }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <header id="mainHeader">
-      <div class="ornament">✦ ☽ ✦</div>
+  <div class="drapery left"></div>
+  <div class="drapery right"></div>
+  <div class="candle-glow"></div>
+
+  <!-- Lecteur audio d'ambiance persistant -->
+  <audio id="ambientAudio" loop preload="auto"></audio>
+
+  <header class="topbar">
+    <div class="topbar-group">
+      <button id="btnBack" class="topbar-btn hidden" type="button">← Portail</button>
+    </div>
+    <div class="topbar-group">
+      <button id="btnAudioQuick" class="music-note-btn" type="button" title="Musique d'ambiance" aria-label="Activer ou couper la musique">♪</button>
+      <button id="btnSettings" class="topbar-btn" type="button" onclick="window.openSettings()">⚙ Settings / GM</button>
+    </div>
+  </header>
+
+  <!-- ===== 1. LE PACTE ===== -->
+  <section id="viewPact" class="view">
+    <div class="pact-wrap">
+      <div class="pact-ornament">Avant d’ouvrir les portes</div>
+      <h1 class="pact-title">Le Pacte</h1>
+      <p class="pact-sub">
+        Chacun confie son rôle et ses envies secrètes à l’abri des regards. Les réponses restent sur cet appareil.
+      </p>
+      <div class="pact-steps">
+        <div id="dot1" class="pact-dot active"></div>
+        <div id="dot2" class="pact-dot"></div>
+      </div>
+
+      <form id="pactForm">
+        <div class="field">
+          <label id="lblName" for="pName">Prénom du Joueur I</label>
+          <input id="pName" type="text" maxlength="28" placeholder="Ex. : Simon" required>
+        </div>
+        <div class="field">
+          <label for="pRole">1 · Ton rôle secret ce soir</label>
+          <input id="pRole" type="text" maxlength="100" placeholder="Ex. : le maître du jeu, l’inconnu masqué…" required>
+        </div>
+        <div class="field">
+          <label for="pScene">2 · La scène ou l’ambiance qui te fait fantasmer</label>
+          <input id="pScene" type="text" maxlength="120" placeholder="Ex. : un bal masqué, une suite d’hôtel…" required>
+        </div>
+        <div class="field">
+          <label for="pTrigger">3 · Un geste ou mot qui te fait perdre le contrôle</label>
+          <input id="pTrigger" type="text" maxlength="120" placeholder="Ex. : un ordre murmuré à l’oreille…" required>
+        </div>
+        <button class="btn-gold" type="submit">Sceller mes secrets</button>
+      </form>
+
+      <div id="pactHandoff" class="handoff-box hidden">
+        <div class="handoff-seal">❦</div>
+        <p id="handoffText" style="font-size:17px; color:var(--gold-ivory); margin-bottom:10px;"></p>
+        <p style="font-size:14px; color:rgba(240,215,153,0.72); font-style:italic; margin-bottom:22px;">
+          Passez maintenant l’appareil sans lire ce qui vient d’être scellé.
+        </p>
+        <button id="btnNextPlayer" class="btn-gold" type="button">Joueur II — à ton tour</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. CORRIDOR VÉNITIEN (PORTAIL) ===== -->
+  <section id="viewPortal" class="view hidden">
+    <div class="corridor-header">
+      <div class="ornament-divider">✦ ☽ ✦</div>
       <h1>Le Salon Privé</h1>
-      <p class="subtitle">Huit portes vers le hasard, le désir et l'inconnu</p>
-    </header>
+      <div id="portalPlayers" class="portal-players"></div>
+    </div>
 
-    <!-- ACCUEIL : LES 8 PORTES -->
-    <section id="view-home" class="view active">
-      <div class="doors-grid" id="doorsGrid"></div>
-    </section>
+    <!-- Hors-porte : Le Pile ou Face (Bo5) -->
+    <div class="quick-bar">
+      <button class="quick-btn" type="button" onclick="openGame('Le_Salon_Privé___VI___The_Chariot.html')">
+        ☀ / ☾ Hors-porte · Pile ou Face (Bo5)
+      </button>
+    </div>
 
-    <!-- I. DES DU DESIR -->
-    <section id="view-dice" class="view">
-      <div class="topbar">
-        <button class="btn-back" onclick="goHome()">← Le Salon</button>
-        <h2 class="view-title">I · Les Dés</h2>
-      </div>
-      <div class="panel">
-        <div>
-          <button class="btn-ghost active" onclick="setDiceMode('doux', this)">Doux</button>
-          <button class="btn-ghost" onclick="setDiceMode('sensuel', this)">Sensuel</button>
-          <button class="btn-ghost" onclick="setDiceMode('coquin', this)">Coquin</button>
-        </div>
-        <div class="dice-stage">
-          <div class="die-scene" onclick="rollDice()">
-            <div class="cube" id="cube1">
-              <div class="face f-front" id="c1-front">Embrasser</div>
-              <div class="face f-back">Masser</div>
-              <div class="face f-right">Caresser</div>
-              <div class="face f-left">Souffler</div>
-              <div class="face f-top">Effleurer</div>
-              <div class="face f-bottom">Murmurer</div>
-            </div>
-          </div>
-          <div class="die-scene" onclick="rollDice()">
-            <div class="cube" id="cube2">
-              <div class="face f-front" id="c2-front">Cou</div>
-              <div class="face f-back">Lèvres</div>
-              <div class="face f-right">Dos</div>
-              <div class="face f-left">Nuque</div>
-              <div class="face f-top">Épaules</div>
-              <div class="face f-bottom">Oreille</div>
-            </div>
-          </div>
-        </div>
-        <button class="btn-gold" onclick="rollDice()">Lancer les dés</button>
-        <div class="result-box" id="diceResult">Touchez un dé ou le bouton</div>
-      </div>
-    </section>
+    <div class="doors-grid" id="doorsGrid"></div>
+  </section>
 
-    <!-- II. ROUE DU CHAOS -->
-    <section id="view-wheel" class="view">
-      <div class="topbar">
-        <button class="btn-back" onclick="goHome()">← Le Salon</button>
-        <h2 class="view-title">II · La Roue</h2>
-      </div>
-      <div class="panel">
-        <div class="wheel-wrap">
-          <div class="wheel-pointer"></div>
-          <canvas id="wheelCanvas" width="420" height="420"></canvas>
-        </div>
-        <button class="btn-gold" onclick="spinWheel()">Tourner la roue</button>
-        <div class="result-box" id="wheelResult">12 destins en attente…</div>
-      </div>
-    </section>
-
-    <!-- III. TICKETS A GRATTER -->
-    <section id="view-scratch" class="view">
-      <div class="topbar">
-        <button class="btn-back" onclick="goHome()">← Le Salon</button>
-        <h2 class="view-title">III · Tickets</h2>
-      </div>
-      <div class="panel">
-        <div class="scratch-wrap">
-          <span id="scratchSecret">Surprise…</span>
-          <canvas id="scratchCanvas" width="340" height="180"></canvas>
-        </div>
-        <button class="btn-gold" onclick="resetScratch()">Nouveau ticket</button>
-      </div>
-    </section>
-
-    <!-- IV. MACHINE A SOUS -->
-    <section id="view-slots" class="view">
-      <div class="topbar">
-        <button class="btn-back" onclick="goHome()">← Le Salon</button>
-        <h2 class="view-title">IV · La Machine</h2>
-      </div>
-      <div class="panel">
-        <div class="slots-grid">
-          <div class="slot-reel" id="slot1">✦</div>
-          <div class="slot-reel" id="slot2">✦</div>
-          <div class="slot-reel" id="slot3">✦</div>
-        </div>
-        <button class="btn-gold" onclick="pullSlots()">Tirer le levier</button>
-        <div class="result-box" id="slotsResult">Action · Zone · Durée</div>
-      </div>
-    </section>
-
-    <!-- V. TAROT MYSTERE -->
-    <section id="view-tarot" class="view">
-      <div class="topbar">
-        <button class="btn-back" onclick="goHome()">← Le Salon</button>
-        <h2 class="view-title">V · Le Tarot</h2>
-      </div>
-      <div class="panel">
-        <div class="tarot-grid" id="tarotGrid"></div>
-        <button class="btn-gold" onclick="dealTarot()">Nouveau tirage</button>
-      </div>
-    </section>
-
-    <!-- VI. SABLIER -->
-    <section id="view-timer" class="view">
-      <div class="topbar">
-        <button class="btn-back" onclick="goHome()">← Le Salon</button>
-        <h2 class="view-title">VI · Le Sablier</h2>
-      </div>
-      <div class="panel">
-        <div>
-          <button class="btn-ghost" onclick="setTimer(30)">30 s</button>
-          <button class="btn-ghost active" onclick="setTimer(60)">1 min</button>
-          <button class="btn-ghost" onclick="setTimer(120)">2 min</button>
-          <button class="btn-ghost" onclick="setTimer(300)">5 min</button>
-        </div>
-        <div class="timer-display" id="timerDisplay">01:00</div>
-        <button class="btn-gold" onclick="toggleTimer()" id="timerBtn">Démarrer</button>
-        <button class="btn-ghost" onclick="drawConstraint()">Contrainte</button>
-        <div class="result-box" id="timerConstraint">Prêt pour « 1 minute pour… »</div>
-      </div>
-    </section>
-
-    <!-- VII. COFFRE A PIEGE -->
-    <section id="view-trap" class="view">
-      <div class="topbar">
-        <button class="btn-back" onclick="goHome()">← Le Salon</button>
-        <h2 class="view-title">VII · Le Coffre</h2>
-      </div>
-      <div class="panel">
-        <div class="trap-score" id="trapScore">+0 pts</div>
-        <button class="btn-gold" onclick="pressTrap()" id="trapBtn">Ouvrir un verrou (+2)</button>
-        <button class="btn-ghost" onclick="resetTrap()">Réinitialiser</button>
-        <div class="result-box" id="trapResult">Qui déclenchera le piège ?</div>
-      </div>
-    </section>
-
-    <!-- VIII. ACTION OU VERITE -->
-    <section id="view-truth" class="view">
-      <div class="topbar">
-        <button class="btn-back" onclick="goHome()">← Le Salon</button>
-        <h2 class="view-title">VIII · Confessions</h2>
-      </div>
-      <div class="panel">
-        <div>
-          <button class="btn-gold" onclick="drawTruth('action')">Action</button>
-          <button class="btn-ghost active" onclick="drawTruth('verite')">Vérité</button>
-        </div>
-        <div class="result-box" id="truthResult">Choisissez votre destin</div>
-      </div>
-    </section>
+  <!-- ===== 3. IFRAME PLEIN ÉCRAN (GARDE 100% DU CODE D'ORIGINE) ===== -->
+  <div id="frameView" class="hidden">
+    <iframe id="gameFrame" title="Le Salon Privé"></iframe>
   </div>
 
-  <script>
-    /* ============================================================
-       CONFIGURATION — MODIFIE TOUT ICI FACILEMENT
-       ============================================================ */
-    const CONFIG = {
-      doors: [
-        { id: 'dice',    num: 'I',    icon: '◈', name: 'Les Dés' },
-        { id: 'wheel',   num: 'II',   icon: '✺', name: 'La Roue' },
-        { id: 'scratch', num: 'III',  icon: '✧', name: 'Tickets' },
-        { id: 'slots',   num: 'IV',   icon: '❖', name: 'La Machine' },
-        { id: 'tarot',   num: 'V',    icon: '☾', name: 'Le Tarot' },
-        { id: 'timer',   num: 'VI',   icon: '⧗', name: 'Le Sablier' },
-        { id: 'trap',    num: 'VII',  icon: '⚿', name: 'Le Coffre' },
-        { id: 'truth',   num: 'VIII', icon: '♡', name: 'Confessions' }
-      ],
+  <!-- ===== 4. SETTINGS & MODE GAME MASTER ===== -->
+  <section id="viewSettings" class="view hidden">
+    <div class="gm-panel">
+      <div class="pact-ornament">Contrôle absolu du Salon</div>
+      <h2 class="pact-title" style="font-size:24px;">Settings &amp; Game Master</h2>
+      <p class="pact-sub" style="margin-bottom:10px;">
+        Modifie librement les joueurs, les secrets du Pacte, les titres des portes et la musique d’ambiance.
+      </p>
 
-      dice: {
-        doux: {
-          actions: ['Embrasser', 'Caresser', 'Masser', 'Effleurer', 'Murmurer', 'Regarder'],
-          zones:   ['Lèvres', 'Cou', 'Épaules', 'Mains', 'Nuque', 'Dos']
-        },
-        sensuel: {
-          actions: ['Embrasser', 'Souffler', 'Masser', 'Lécher', 'Effleurer', 'Déshabiller'],
-          zones:   ['Oreille', 'Cou', 'Creux des reins', 'Cuisses', 'Poitrine', 'Nuque']
-        },
-        coquin: {
-          actions: ['Mordiller', 'Embrasser', 'Fouetter doucement', 'Lécher', 'Caresser', 'Attacher'],
-          zones:   ['Cou', 'Fesses', 'Cuisses', 'Torse', 'Bas du dos', 'Yeux bandés']
-        }
-      },
+      <!-- Musique d'ambiance -->
+      <div class="gm-section">
+        <h3>♪ Musique d’ambiance</h3>
+        <div class="field">
+          <label for="gmAudioFile">Importer un fichier audio local (MP3 / M4A / WAV / OGG)</label>
+          <input id="gmAudioFile" type="file" accept="audio/*" />
+        </div>
+        <div class="field">
+          <label for="gmAudioUrl">Ou coller l’URL d’un flux / fichier audio</label>
+          <input id="gmAudioUrl" type="url" placeholder="https://.../ambiance.mp3" />
+        </div>
+        <div class="audio-bar">
+          <button id="gmAudioToggle" class="topbar-btn" type="button">Lire / Couper</button>
+          <span style="font-size:12px; color:var(--gold-champagne);">Volume</span>
+          <input id="gmVolume" type="range" min="0" max="1" step="0.02" value="0.45" />
+          <span id="gmVolLabel" style="font-size:12px; min-width:34px;">45%</span>
+        </div>
+        <div class="gm-note">
+          La musique reste active en continu même lorsque tu navigues entre les portes. Un fichier local est chargé pour la session en cours.
+        </div>
+      </div>
 
-      wheelSegments: [
-        'Inversion des couleurs',
-        '+5 points bonus',
-        'Échange de cartes',
-        'Gage immédiat',
-        'Lancer de dés',
-        'Rejoue un tour',
-        'Points doublés',
-        '-5 points',
-        'Donne un ordre',
-        'Vérité cachée',
-        'Silence 2 min',
-        'JOKER libre'
-      ],
-
-      scratchRewards: [
-        'Bon pour un massage de 5 min',
-        '+10 points bonus immédiats',
-        'Droit de veto sur un gage',
-        'L’adversaire choisit la prochaine chanson',
-        'Un verre ou une gourmandise offerte',
-        'Double tes points au prochain pli'
-      ],
-
-      slots: {
-        actions: ['Embrasser', 'Masser', 'Caresser', 'Murmurer', 'Effleurer', 'Mordiller'],
-        zones:   ['Cou', 'Dos', 'Oreille', 'Mains', 'Épaules', 'Lèvres'],
-        durees:  ['30 sec', '1 min', '2 min', 'Doucement', 'Les yeux fermés', 'Au ralenti']
-      },
-
-      timerConstraints: [
-        'Sans utiliser les mains',
-        'En gardant le contact visuel',
-        'En chuchotant uniquement',
-        'Les yeux bandés / fermés',
-        'Au ralenti absolu'
-      ],
-
-      truths: {
-        action: [
-          'Chuchote une envie à l’oreille de ton partenaire.',
-          'Fais un massage des épaules pendant 1 minute.',
-          'Enlève un accessoire ou une épaisseur au choix.',
-          'Embrasse lentement le dos de la main de l’autre.'
-        ],
-        verite: [
-          'Quel est ton premier souvenir qui te fait sourire à nous deux ?',
-          'Quelle est la chose la plus audacieuse que tu aimerais tenter ?',
-          'Quel détail physique chez l’autre te fait craquer à coup sûr ?',
-          'Si on partait demain soir sans prévenir, où irions-nous ?'
-        ]
-      },
-
-      // Quand tu ajouteras tes PNG dans le dossier images/, ils s’afficheront tout seuls ici
-      tarotBackImage: 'images/dos.png',
-      tarotArcana: [
-        { num: '0',    name: 'The Fool',       img: 'images/00-fool.png' },
-        { num: 'I',    name: 'The Magician',   img: 'images/01-magician.png' },
-        { num: 'II',   name: 'High Priestess', img: 'images/02-priestess.png' },
-        { num: 'III',  name: 'The Empress',    img: 'images/03-empress.png' },
-        { num: 'IV',   name: 'The Emperor',    img: 'images/04-emperor.png' },
-        { num: 'V',    name: 'Hierophant',     img: 'images/05-hierophant.png' },
-        { num: 'VI',   name: 'The Lovers',     img: 'images/06-lovers.png' },
-        { num: 'VII',  name: 'The Chariot',    img: 'images/07-chariot.png' },
-        { num: 'VIII', name: 'Strength',       img: 'images/08-strength.png' },
-        { num: 'IX',   name: 'The Hermit',     img: 'images/09-hermit.png' },
-        { num: 'X',    name: 'The Wheel',      img: 'images/10-wheel.png' },
-        { num: 'XI',   name: 'Justice',        img: 'images/11-justice.png' },
-        { num: 'XII',  name: 'Hanged Man',     img: 'images/12-hanged.png' },
-        { num: 'XIII', name: 'Death',          img: 'images/13-death.png' },
-        { num: 'XIV',  name: 'Temperance',     img: 'images/14-temperance.png' },
-        { num: 'XV',   name: 'The Devil',      img: 'images/15-devil.png' },
-        { num: 'XVI',  name: 'The Tower',      img: 'images/16-tower.png' },
-        { num: 'XVII', name: 'The Star',       img: 'images/17-star.png' },
-        { num: 'XVIII',name: 'The Moon',       img: 'images/18-moon.png' },
-        { num: 'XIX',  name: 'The Sun',        img: 'images/19-sun.png' },
-        { num: 'XX',   name: 'Judgement',      img: 'images/20-judgement.png' },
-        { num: 'XXI',  name: 'The World',      img: 'images/21-world.png' }
-      ],
-      tarotMissions: [
-        'Privilège : donne un ordre pour le prochain tour.',
-        'Veto : annule l’effet d’une carte quand tu veux.',
-        'Bonus : +5 points immédiats dans ta cagnotte.',
-        'Mystère : lance les dés en secret.',
-        'Échange : vole 1 carte au hasard chez l’autre.',
-        'Douceur : 1 minute de calme ou de massage.'
-      ]
-    };
-
-    /* ============================================================
-       NAVIGATION & PORTES
-       ============================================================ */
-    const doorsGrid = document.getElementById('doorsGrid');
-    CONFIG.doors.forEach(d => {
-      const el = document.createElement('div');
-      el.className = 'door-card';
-      el.innerHTML = `
-        <div class="door-frame">
-          <div class="door-leaf left"><span class="door-handle"></span></div>
-          <div class="door-leaf right"><span class="door-handle"></span></div>
-          <div class="door-plaque">
-            <span class="door-num">${d.num}</span>
-            <span class="door-icon">${d.icon}</span>
-            <span class="door-name">${d.name}</span>
+      <!-- Édition manuelle des joueurs (Game Master) -->
+      <div class="gm-section">
+        <h3>♛ Game Master — Joueurs &amp; Secrets</h3>
+        <div class="gm-grid-2">
+          <div>
+            <div class="field"><label for="gmP1Name">Joueur I — Prénom</label><input id="gmP1Name" type="text" placeholder="Simon" /></div>
+            <div class="field"><label for="gmP1Role">Rôle secret</label><input id="gmP1Role" type="text" /></div>
+            <div class="field"><label for="gmP1Scene">Scène / ambiance</label><input id="gmP1Scene" type="text" /></div>
+            <div class="field"><label for="gmP1Trigger">Geste / mot déclencheur</label><input id="gmP1Trigger" type="text" /></div>
           </div>
-        </div>`;
-      el.onclick = () => {
-        el.classList.add('opening');
-        setTimeout(() => {
-          el.classList.remove('opening');
-          openView(d.id);
-        }, 420);
-      };
-      doorsGrid.appendChild(el);
+          <div>
+            <div class="field"><label for="gmP2Name">Joueur II — Prénom</label><input id="gmP2Name" type="text" placeholder="Stéphanie" /></div>
+            <div class="field"><label for="gmP2Role">Rôle secret</label><input id="gmP2Role" type="text" /></div>
+            <div class="field"><label for="gmP2Scene">Scène / ambiance</label><input id="gmP2Scene" type="text" /></div>
+            <div class="field"><label for="gmP2Trigger">Geste / mot déclencheur</label><input id="gmP2Trigger" type="text" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Édition manuelle des portes (Game Master) -->
+      <div class="gm-section">
+        <h3>🗝 Game Master — Intitulés des 10 portes</h3>
+        <div id="gmDoorsList"></div>
+      </div>
+
+      <div class="gm-row" style="margin-top:20px;">
+        <button id="gmSaveBtn" class="btn-gold" type="button" style="flex:1;">Enregistrer &amp; Ouvrir le Portail</button>
+      </div>
+      <div class="gm-row" style="margin-top:10px;">
+        <button id="gmBackPactBtn" class="btn-ghost" type="button" style="flex:1;">Retour à Le Pacte</button>
+        <button id="gmResetAllBtn" class="btn-ghost" type="button" style="flex:1; border-color:rgba(181,31,51,0.55); color:#f2b8bf;">Réinitialiser tout</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const STORAGE_KEY = 'le_salon_prive_pact_v1';
+    const DOORS_KEY = 'le_salon_prive_doors_v1';
+    const AUDIO_KEY = 'le_salon_prive_audio_v1';
+
+    const DEFAULT_DOORS = [
+      { num: 'I',    arcana: 'The Magician',        sub: 'Les Dés',                file: 'Le_Salon_Privé___I___The_Magician.html' },
+      { num: 'II',   arcana: 'Wheel of Fortune',    sub: 'La Roue',                file: 'Le_Salon_Privé___II___Wheel_of_Fortune.html' },
+      { num: 'III',  arcana: 'The Empress',         sub: 'Tickets à gratter',      file: '' },
+      { num: 'IV',   arcana: 'The Devil',           sub: 'La Machine à sous 3D',   file: 'Le_Salon_Privé___Édition_Clair-Obscur.html' },
+      { num: 'V',    arcana: 'The Lovers',          sub: 'Strip-Poker',            file: 'Le_Salon_Privé___V___The_Lovers.html' },
+      { num: 'VI',   arcana: 'Temperance',          sub: 'Le Sablier',             file: '' },
+      { num: 'VII',  arcana: 'Strength',            sub: 'La Force · Dessins',     file: 'Le_Salon_Privé___VII___La_Force.html' },
+      { num: 'VIII', arcana: 'The Moon',            sub: 'Confessions',            file: 'Le_Salon_Privé___VIII___La_Lune.html' },
+      { num: 'IX',   arcana: 'Le Tarot de l’Ombre', sub: 'Tirage 3 lames',         file: 'Le_Salon_Privé___IX___Le_Tarot_de_l_Ombre.html' },
+      { num: 'X',    arcana: 'Le Calice',           sub: 'Roulette Russe',         file: 'Le_Salon_Privé___X___Le_Calice.html' }
+    ];
+
+    let players = [null, null];
+    let doors = DEFAULT_DOORS.map(d => ({ ...d }));
+    let pactStep = 0;
+
+    const viewPact = document.getElementById('viewPact');
+    const viewPortal = document.getElementById('viewPortal');
+    const viewSettings = document.getElementById('viewSettings');
+    const frameView = document.getElementById('frameView');
+    const gameFrame = document.getElementById('gameFrame');
+
+    const btnBack = document.getElementById('btnBack');
+    const btnSettings = document.getElementById('btnSettings');
+    const btnAudioQuick = document.getElementById('btnAudioQuick');
+    const ambientAudio = document.getElementById('ambientAudio');
+
+    /* ===== PERSISTANCE ===== */
+    function loadAll() {
+      try {
+        const rawP = localStorage.getItem(STORAGE_KEY);
+        if (rawP) {
+          const p = JSON.parse(rawP);
+          if (Array.isArray(p) && p[0] && p[1]) players = p;
+        }
+        const rawD = localStorage.getItem(DOORS_KEY);
+        if (rawD) {
+          const d = JSON.parse(rawD);
+          if (Array.isArray(d) && d.length === DEFAULT_DOORS.length) {
+            doors = d.map((item, i) => ({ ...DEFAULT_DOORS[i], ...item }));
+          }
+        }
+        const rawA = localStorage.getItem(AUDIO_KEY);
+        if (rawA) {
+          const a = JSON.parse(rawA);
+          if (typeof a.volume === 'number') {
+            ambientAudio.volume = a.volume;
+            document.getElementById('gmVolume').value = a.volume;
+            document.getElementById('gmVolLabel').textContent = `${Math.round(a.volume * 100)}%`;
+          }
+          if (a.url) {
+            document.getElementById('gmAudioUrl').value = a.url;
+            ambientAudio.src = a.url;
+          }
+        } else {
+          ambientAudio.volume = 0.45;
+        }
+      } catch (_) {}
+      return Boolean(players[0] && players[1]);
+    }
+
+    function savePact() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(players)); } catch (_) {}
+    }
+    function saveDoors() {
+      try { localStorage.setItem(DOORS_KEY, JSON.stringify(doors)); } catch (_) {}
+    }
+    function saveAudioPrefs(url, volume) {
+      try { localStorage.setItem(AUDIO_KEY, JSON.stringify({ url, volume })); } catch (_) {}
+    }
+
+    /* ===== AUDIO D'AMBIANCE (Note de musique On / Off) ===== */
+    function updateAudioBtn() {
+      const playing = !ambientAudio.paused && Boolean(ambientAudio.src);
+      btnAudioQuick.classList.toggle('playing', playing);
+      btnAudioQuick.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+
+    function toggleAmbientAudio() {
+      if (!ambientAudio.src) {
+        const url = document.getElementById('gmAudioUrl').value.trim();
+        if (url) {
+          ambientAudio.src = url;
+        } else {
+          window.openSettings();
+          return;
+        }
+      }
+      if (ambientAudio.paused) {
+        ambientAudio.play().then(updateAudioBtn).catch(() => updateAudioBtn());
+      } else {
+        ambientAudio.pause();
+        updateAudioBtn();
+      }
+    }
+
+    btnAudioQuick.onclick = toggleAmbientAudio;
+    document.getElementById('gmAudioToggle').onclick = toggleAmbientAudio;
+
+    document.getElementById('gmAudioFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objUrl = URL.createObjectURL(file);
+      ambientAudio.src = objUrl;
+      ambientAudio.play().then(updateAudioBtn).catch(() => updateAudioBtn());
     });
 
-    function openView(id) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + id).classList.add('active');
-      document.getElementById('mainHeader').style.display = id === 'home' ? 'block' : 'none';
-      if (id === 'wheel') drawWheel(wheelAngle);
-      if (id === 'scratch') resetScratch();
-      if (id === 'tarot') dealTarot();
+    document.getElementById('gmAudioUrl').addEventListener('change', (e) => {
+      const url = e.target.value.trim();
+      if (url) {
+        ambientAudio.src = url;
+        saveAudioPrefs(url, ambientAudio.volume);
+      }
+    });
+
+    document.getElementById('gmVolume').addEventListener('input', (e) => {
+      const v = parseFloat(e.target.value);
+      ambientAudio.volume = v;
+      document.getElementById('gmVolLabel').textContent = `${Math.round(v * 100)}%`;
+      saveAudioPrefs(document.getElementById('gmAudioUrl').value.trim(), v);
+    });
+
+    /* ===== NAVIGATION ===== */
+    function showView(name) {
+      viewPact.classList.toggle('hidden', name !== 'pact');
+      viewPortal.classList.toggle('hidden', name !== 'portal');
+      viewSettings.classList.toggle('hidden', name !== 'settings');
+      frameView.classList.toggle('hidden', name !== 'game');
+      btnBack.classList.toggle('hidden', name !== 'game' && name !== 'settings');
+      btnSettings.classList.toggle('hidden', name === 'settings');
+      if (name === 'portal') {
+        const n1 = (players[0] && players[0].name) || 'Simon';
+        const n2 = (players[1] && players[1].name) || 'Stéphanie';
+        document.getElementById('portalPlayers').textContent = `${n1} & ${n2} — le pacte est scellé`;
+        renderDoors();
+        gameFrame.src = 'about:blank';
+      }
     }
 
-    function goHome() { openView('home'); }
+    window.openSettings = function() {
+      showView('settings');
+      window.scrollTo(0, 0);
+      try {
+        populateGMForm();
+      } catch (err) {
+        console.error('Erreur Settings:', err);
+      }
+    };
 
-    /* ============================================================
-       1. DES 3D
-       ============================================================ */
-    let diceMode = 'doux';
-    let rot1 = 0, rot2 = 0;
+    window.openGame = function(file) {
+      if (!file) {
+        alert('Cette porte (fichier HTML dédié) sera ajoutée dès que tu me fourniras son fichier.');
+        return;
+      }
+      gameFrame.src = file;
+      showView('game');
+    };
 
-    function setDiceMode(mode, btn) {
-      diceMode = mode;
-      btn.parentElement.querySelectorAll('.btn-ghost').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    btnBack.onclick = () => {
+      if (!viewSettings.classList.contains('hidden')) {
+        showView(players[0] && players[1] ? 'portal' : 'pact');
+      } else {
+        showView('portal');
+      }
+    };
+    document.getElementById('gmBackPactBtn').onclick = () => {
+      pactStep = 0;
+      document.getElementById('pactForm').classList.remove('hidden');
+      document.getElementById('pactHandoff').classList.add('hidden');
+      renderPactStep();
+      showView('pact');
+    };
+
+    /* ===== LE PACTE ===== */
+    function renderPactStep() {
+      document.getElementById('lblName').textContent = `Prénom du Joueur ${pactStep === 0 ? 'I' : 'II'}`;
+      document.getElementById('pName').placeholder = pactStep === 0 ? 'Ex. : Simon' : 'Ex. : Stéphanie';
+      document.getElementById('dot1').classList.toggle('active', pactStep === 0);
+      document.getElementById('dot2').classList.toggle('active', pactStep === 1);
+      const ex = players[pactStep];
+      document.getElementById('pName').value = ex ? ex.name : '';
+      document.getElementById('pRole').value = ex ? ex.role : '';
+      document.getElementById('pScene').value = ex ? ex.scene : '';
+      document.getElementById('pTrigger').value = ex ? ex.trigger : '';
     }
 
-    function rollDice() {
-      const pool = CONFIG.dice[diceMode];
-      const a = pool.actions[Math.floor(Math.random() * pool.actions.length)];
-      const z = pool.zones[Math.floor(Math.random() * pool.zones.length)];
-      rot1 += 720;
-      rot2 += 720;
-      document.getElementById('cube1').style.transform = `rotateX(${rot1}deg) rotateY(${rot1}deg)`;
-      document.getElementById('cube2').style.transform = `rotateX(${rot2}deg) rotateY(-${rot2}deg)`;
-      setTimeout(() => {
-        document.getElementById('c1-front').textContent = a;
-        document.getElementById('c2-front').textContent = z;
-        document.getElementById('diceResult').textContent = `${a} · ${z}`;
-      }, 450);
-    }
+    document.getElementById('pactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      players[pactStep] = {
+        name: document.getElementById('pName').value.trim(),
+        role: document.getElementById('pRole').value.trim(),
+        scene: document.getElementById('pScene').value.trim(),
+        trigger: document.getElementById('pTrigger').value.trim()
+      };
+      if (pactStep === 0) {
+        document.getElementById('pactForm').classList.add('hidden');
+        document.getElementById('handoffText').textContent = `Les secrets de ${players[0].name} sont scellés.`;
+        document.getElementById('pactHandoff').classList.remove('hidden');
+      } else {
+        savePact();
+        showView('portal');
+      }
+    });
 
-    /* ============================================================
-       2. ROUE DU CHAOS
-       ============================================================ */
-    const wheelCanvas = document.getElementById('wheelCanvas');
-    const wctx = wheelCanvas.getContext('2d');
-    let wheelAngle = 0;
+    document.getElementById('btnNextPlayer').onclick = () => {
+      pactStep = 1;
+      document.getElementById('pactHandoff').classList.add('hidden');
+      document.getElementById('pactForm').classList.remove('hidden');
+      renderPactStep();
+    };
 
-    function drawWheel(angle) {
-      const items = CONFIG.wheelSegments;
-      const arc = (2 * Math.PI) / items.length;
-      const cx = wheelCanvas.width / 2;
-      const cy = wheelCanvas.height / 2;
-      const r = cx - 8;
-      wctx.clearRect(0, 0, wheelCanvas.width, wheelCanvas.height);
+    /* ===== GAME MASTER ===== */
+    function populateGMForm() {
+      const p1 = players[0] || { name: '', role: '', scene: '', trigger: '' };
+      const p2 = players[1] || { name: '', role: '', scene: '', trigger: '' };
+      document.getElementById('gmP1Name').value = p1.name || '';
+      document.getElementById('gmP1Role').value = p1.role || '';
+      document.getElementById('gmP1Scene').value = p1.scene || '';
+      document.getElementById('gmP1Trigger').value = p1.trigger || '';
+      document.getElementById('gmP2Name').value = p2.name || '';
+      document.getElementById('gmP2Role').value = p2.role || '';
+      document.getElementById('gmP2Scene').value = p2.scene || '';
+      document.getElementById('gmP2Trigger').value = p2.trigger || '';
 
-      items.forEach((label, i) => {
-        const a = angle + i * arc;
-        wctx.beginPath();
-        wctx.moveTo(cx, cy);
-        wctx.arc(cx, cy, r, a, a + arc);
-        wctx.fillStyle = i % 2 === 0 ? '#2b0914' : '#12060a';
-        wctx.fill();
-        wctx.strokeStyle = 'rgba(201,162,75,0.55)';
-        wctx.lineWidth = 1.5;
-        wctx.stroke();
-
-        wctx.save();
-        wctx.translate(cx, cy);
-        wctx.rotate(a + arc / 2);
-        wctx.textAlign = 'right';
-        wctx.fillStyle = '#f0d799';
-        wctx.font = '13px Georgia, serif';
-        wctx.fillText(label.slice(0, 20), r - 14, 4);
-        wctx.restore();
+      const list = document.getElementById('gmDoorsList');
+      if (!list) return;
+      list.innerHTML = '';
+      doors.forEach((d, i) => {
+        const row = document.createElement('div');
+        row.className = 'gm-door-item';
+        const arcana = String(d.arcana || '').replace(/"/g, '&quot;');
+        const sub = String(d.sub || '').replace(/"/g, '&quot;');
+        row.innerHTML = `
+          <div class="gm-door-num">${d.num}</div>
+          <input type="text" data-di="${i}" data-field="arcana" value="${arcana}" aria-label="Arcane ${d.num}" />
+          <input type="text" data-di="${i}" data-field="sub" value="${sub}" aria-label="Sous-titre ${d.num}" />
+        `;
+        list.appendChild(row);
       });
     }
 
-    function spinWheel() {
-      const extra = (Math.PI * 2 * (4 + Math.random() * 3)) + Math.random() * Math.PI * 2;
-      const start = wheelAngle;
-      const target = start + extra;
-      const duration = 2600;
-      const t0 = performance.now();
+    document.getElementById('gmSaveBtn').onclick = () => {
+      players[0] = {
+        name: document.getElementById('gmP1Name').value.trim() || 'Simon',
+        role: document.getElementById('gmP1Role').value.trim(),
+        scene: document.getElementById('gmP1Scene').value.trim(),
+        trigger: document.getElementById('gmP1Trigger').value.trim()
+      };
+      players[1] = {
+        name: document.getElementById('gmP2Name').value.trim() || 'Stéphanie',
+        role: document.getElementById('gmP2Role').value.trim(),
+        scene: document.getElementById('gmP2Scene').value.trim(),
+        trigger: document.getElementById('gmP2Trigger').value.trim()
+      };
+      savePact();
 
-      function step(now) {
-        const p = Math.min((now - t0) / duration, 1);
-        const ease = 1 - Math.pow(1 - p, 3);
-        wheelAngle = start + (target - start) * ease;
-        drawWheel(wheelAngle);
-        if (p < 1) requestAnimationFrame(step);
-        else {
-          const items = CONFIG.wheelSegments;
-          const arc = (2 * Math.PI) / items.length;
-          const norm = (((-wheelAngle - Math.PI / 2) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-          const idx = Math.floor(norm / arc) % items.length;
-          document.getElementById('wheelResult').textContent = items[idx];
+      document.querySelectorAll('#gmDoorsList input').forEach(inp => {
+        const idx = parseInt(inp.dataset.di, 10);
+        const field = inp.dataset.field;
+        if (!Number.isNaN(idx) && doors[idx]) {
+          doors[idx][field] = inp.value.trim();
         }
-      }
-      requestAnimationFrame(step);
-    }
+      });
+      saveDoors();
+      showView('portal');
+    };
 
-    /* ============================================================
-       3. TICKETS A GRATTER
-       ============================================================ */
-    const sCanvas = document.getElementById('scratchCanvas');
-    const sctx = sCanvas.getContext('2d');
-    let scratching = false;
+    document.getElementById('gmResetAllBtn').onclick = () => {
+      if (!confirm('Effacer tout le Pacte, les réglages audio et restaurer les titres des portes ?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(DOORS_KEY);
+      localStorage.removeItem(AUDIO_KEY);
+      players = [null, null];
+      doors = DEFAULT_DOORS.map(d => ({ ...d }));
+      ambientAudio.pause();
+      ambientAudio.removeAttribute('src');
+      updateAudioBtn();
+      pactStep = 0;
+      renderPactStep();
+      showView('pact');
+    };
 
-    function resetScratch() {
-      const list = CONFIG.scratchRewards;
-      document.getElementById('scratchSecret').textContent = list[Math.floor(Math.random() * list.length)];
-      sctx.globalCompositeOperation = 'source-over';
-      const grad = sctx.createLinearGradient(0, 0, sCanvas.width, sCanvas.height);
-      grad.addColorStop(0, '#c9a24b');
-      grad.addColorStop(0.5, '#f0d799');
-      grad.addColorStop(1, '#9c7829');
-      sctx.fillStyle = grad;
-      sctx.fillRect(0, 0, sCanvas.width, sCanvas.height);
-      sctx.fillStyle = '#24140a';
-      sctx.font = 'italic 18px Georgia, serif';
-      sctx.textAlign = 'center';
-      sctx.fillText('Grattez pour révéler', sCanvas.width / 2, sCanvas.height / 2 + 6);
-    }
-
-    function scratchAt(e) {
-      if (!scratching) return;
-      const rect = sCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      const x = ((clientX - rect.left) / rect.width) * sCanvas.width;
-      const y = ((clientY - rect.top) / rect.height) * sCanvas.height;
-      sctx.globalCompositeOperation = 'destination-out';
-      sctx.beginPath();
-      sctx.arc(x, y, 22, 0, Math.PI * 2);
-      sctx.fill();
-    }
-
-    sCanvas.addEventListener('pointerdown', e => { scratching = true; scratchAt(e); });
-    window.addEventListener('pointerup', () => scratching = false);
-    sCanvas.addEventListener('pointermove', scratchAt);
-    sCanvas.addEventListener('touchstart', e => { scratching = true; scratchAt(e); }, { passive: true });
-    sCanvas.addEventListener('touchmove', scratchAt, { passive: true });
-    sCanvas.addEventListener('touchend', () => scratching = false);
-
-    /* ============================================================
-       4. MACHINE A SOUS
-       ============================================================ */
-    function pullSlots() {
-      const a = CONFIG.slots.actions[Math.floor(Math.random() * CONFIG.slots.actions.length)];
-      const z = CONFIG.slots.zones[Math.floor(Math.random() * CONFIG.slots.zones.length)];
-      const d = CONFIG.slots.durees[Math.floor(Math.random() * CONFIG.slots.durees.length)];
-      document.getElementById('slot1').textContent = a;
-      document.getElementById('slot2').textContent = z;
-      document.getElementById('slot3').textContent = d;
-      document.getElementById('slotsResult').textContent = `${a} · ${z} · ${d}`;
-    }
-
-    /* ============================================================
-       5. TAROT MYSTERE
-       ============================================================ */
-    function dealTarot() {
-      const grid = document.getElementById('tarotGrid');
+    /* ===== PORTES ===== */
+    function renderDoors() {
+      const grid = document.getElementById('doorsGrid');
       grid.innerHTML = '';
-      const pool = [...CONFIG.tarotArcana].sort(() => Math.random() - 0.5).slice(0, 3);
-      pool.forEach(card => {
-        const mission = CONFIG.tarotMissions[Math.floor(Math.random() * CONFIG.tarotMissions.length)];
+      doors.forEach(d => {
         const slot = document.createElement('div');
-        slot.className = 'tarot-slot';
+        slot.className = 'door-slot';
         slot.innerHTML = `
-          <div class="tarot-inner">
-            <div class="tarot-face tarot-back">
-              <img class="tarot-img" src="${CONFIG.tarotBackImage}" alt="" onerror="this.style.display='none'" />
-              <span style="color:var(--gold);font-family:var(--font-serif);letter-spacing:.2em;">✦ ☾ ✦</span>
-            </div>
-            <div class="tarot-face tarot-front">
-              <span class="tarot-num">${card.num}</span>
-              <img class="tarot-img" src="${card.img}" alt="${card.name}" onerror="this.style.display='none'" />
-              <div>
-                <div class="tarot-name">${card.name}</div>
-                <div class="tarot-mission">${mission}</div>
+          <div class="door-arch-frame">
+            <div class="door-cavity">
+              <div class="door-leaf left"><div class="leaf-panel"></div><span class="brass-ring-handle"></span></div>
+              <div class="door-leaf right"><div class="leaf-panel"></div><span class="brass-ring-handle"></span></div>
+              <div class="door-nameplate">
+                <span class="plate-num">${d.num}</span>
+                <span class="plate-arcana">${d.arcana}</span>
+                <span class="plate-sub">${d.sub}</span>
               </div>
             </div>
           </div>`;
-        slot.onclick = () => slot.classList.toggle('flipped');
+        slot.onclick = () => openGame(d.file);
         grid.appendChild(slot);
       });
     }
 
-    /* ============================================================
-       6. SABLIER
-       ============================================================ */
-    let timerSeconds = 60;
-    let timerInterval = null;
-
-    function updateTimerText() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
-      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-    }
-
-    function setTimer(sec) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerSeconds = sec;
-      document.getElementById('timerBtn').textContent = 'Démarrer';
-      updateTimerText();
-    }
-
-    function toggleTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        document.getElementById('timerBtn').textContent = 'Reprendre';
-        return;
-      }
-      document.getElementById('timerBtn').textContent = 'Pause';
-      timerInterval = setInterval(() => {
-        if (timerSeconds > 0) {
-          timerSeconds--;
-          updateTimerText();
-        } else {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          document.getElementById('timerBtn').textContent = 'Terminé';
-          document.getElementById('timerConstraint').textContent = 'Temps écoulé ✦';
-        }
-      }, 1000);
-    }
-
-    function drawConstraint() {
-      const c = CONFIG.timerConstraints[Math.floor(Math.random() * CONFIG.timerConstraints.length)];
-      document.getElementById('timerConstraint').textContent = c;
-    }
-
-    /* ============================================================
-       7. COFFRE A PIEGE
-       ============================================================ */
-    let trapPts = 0;
-    let trapDead = false;
-
-    function pressTrap() {
-      if (trapDead) return;
-      if (Math.random() < 0.22 + trapPts * 0.015) {
-        trapDead = true;
-        document.getElementById('trapResult').textContent = `PIÈGE DÉCLENCHÉ ! Tu perds les ${trapPts} pts en jeu.`;
-        document.getElementById('trapBtn').disabled = true;
-      } else {
-        trapPts += 2;
-        document.getElementById('trapScore').textContent = `+${trapPts} pts`;
-        document.getElementById('trapResult').textContent = 'Le verrou cède… continue ou arrête-toi !';
-      }
-    }
-
-    function resetTrap() {
-      trapPts = 0;
-      trapDead = false;
-      document.getElementById('trapScore').textContent = '+0 pts';
-      document.getElementById('trapBtn').disabled = false;
-      document.getElementById('trapResult').textContent = 'Qui déclenchera le piège ?';
-    }
-
-    /* ============================================================
-       8. ACTION OU VERITE
-       ============================================================ */
-    function drawTruth(type) {
-      const list = CONFIG.truths[type];
-      document.getElementById('truthResult').textContent = list[Math.floor(Math.random() * list.length)];
-    }
-
-    drawWheel(0);
+    if (loadAll()) showView('portal');
+    else { renderPactStep(); showView('pact'); }
+    updateAudioBtn();
   </script>
 </body>
 </html>
