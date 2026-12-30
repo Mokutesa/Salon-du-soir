@@ -42,9 +42,6 @@
       overflow: hidden;
     }
 
-    /* ============================================================
-       1. VENETIAN CHIAROSCURO & GOLD-VEINED BLACK MARBLE TABLE
-       ============================================================ */
     body {
       position: relative;
       display: flex;
@@ -132,7 +129,6 @@
       z-index: 30;
     }
 
-    /* Minimal audio toggle button */
     .audio-btn {
       position: fixed;
       top: max(14px, env(safe-area-inset-top));
@@ -157,9 +153,6 @@
       color: var(--blush);
     }
 
-    /* ============================================================
-       2. MAIN SCENE & STRICT MINIMALIST HEADER
-       ============================================================ */
     .scene {
       position: relative;
       z-index: 10;
@@ -197,9 +190,6 @@
       padding-left: 0.26em;
     }
 
-    /* ============================================================
-       3. VENETIAN MASK STAGE (Eyes Wide Shut)
-       ============================================================ */
     .mask-stage {
       position: relative;
       z-index: 12;
@@ -223,7 +213,6 @@
         drop-shadow(0 0 28px rgba(240, 215, 153, 0.22));
     }
 
-    /* Layer 1 (Bottom): Deep obsidian/crimson velvet recessed layer with engraved dare */
     .mask-base-svg {
       position: absolute;
       inset: 0;
@@ -266,7 +255,6 @@
         0 0 22px rgba(240, 215, 153, 0.58);
     }
 
-    /* Layer 2 (Middle): SCRATCHABLE ivory porcelain lower face canvas */
     #scratchCanvas {
       position: absolute;
       inset: 0;
@@ -285,7 +273,6 @@
       pointer-events: none;
     }
 
-    /* Layer 3 (Top): FIXED, non-scratchable ornate antique-gold upper mask */
     .mask-upper-svg {
       position: absolute;
       inset: 0;
@@ -295,9 +282,6 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       4. SINGLE MINIMAL BUTTON
-       ============================================================ */
     .btn-new {
       position: relative;
       z-index: 15;
@@ -312,24 +296,27 @@
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.82), inset 0 0 14px rgba(201, 162, 75, 0.12);
-      transition: transform 0.14s ease, border-color 0.2s ease;
+      transition: transform 0.14s ease, border-color 0.2s ease, opacity 0.25s ease;
       touch-action: manipulation;
     }
     .btn-new:active {
       transform: scale(0.95);
       border-color: var(--gold-ivory);
     }
+    .btn-new:disabled {
+      opacity: 0.45;
+      cursor: default;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
-  <!-- Non-blocking Venetian chiaroscuro background layers -->
   <div class="drapery left"></div>
   <div class="drapery right"></div>
   <div class="candle-glow"></div>
   <canvas id="dustCanvas"></canvas>
   <canvas id="flakesCanvas"></canvas>
 
-  <!-- Minimal audio toggle button -->
   <button class="audio-btn" id="audioBtn" type="button" aria-label="Audio">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -344,7 +331,6 @@
     </header>
 
     <div class="mask-stage" id="maskStage">
-      <!-- LAYER 1: Recessed obsidian/crimson velvet cavity behind the lower face -->
       <svg class="mask-base-svg" viewBox="0 0 400 475" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="velvetCavity" cx="50%" cy="56%" r="54%">
@@ -361,13 +347,9 @@
         />
       </svg>
 
-      <!-- Engraved sensual dare text revealed beneath the porcelain face -->
       <div class="dare-layer" id="dareText"></div>
-
-      <!-- LAYER 2: Scratchable ivory porcelain lower face canvas -->
       <canvas id="scratchCanvas"></canvas>
 
-      <!-- LAYER 3: FIXED, non-scratchable antique-gold upper half-mask -->
       <svg class="mask-upper-svg" viewBox="0 0 400 475" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="goldMaskBase" x1="10%" y1="5%" x2="90%" y2="85%">
@@ -403,7 +385,6 @@
           </filter>
         </defs>
 
-        <!-- Main sculpted antique-gold upper half-mask -->
         <g filter="url(#maskShadow)">
           <path
             d="M 52 146
@@ -421,13 +402,11 @@
             stroke-width="3.2"
           />
 
-          <!-- Specular nasal & brow highlight -->
           <path
             d="M 162 110 C 178 138, 182 198, 200 226 C 218 198, 222 138, 238 110 C 218 124, 182 124, 162 110 Z"
             fill="url(#noseBridgeHighlight)"
           />
 
-          <!-- Ornate baroque scalloped filigree border around the entire upper mask -->
           <path
             d="M 52 146
                C 50 96, 86 58, 128 60
@@ -446,7 +425,6 @@
             opacity="0.72"
           />
 
-          <!-- Lower ornate braided gold rim hugging the upper nose bridge -->
           <path
             d="M 68 236
                Q 92 272, 120 278
@@ -472,14 +450,12 @@
             stroke-dasharray="5 9"
           />
 
-          <!-- Central baroque brow medallion / crest -->
           <g transform="translate(200, 96)">
             <path d="M 0 -22 C 14 -14, 24 -4, 18 10 C 12 22, 0 28, 0 28 C 0 28, -12 22, -18 10 C -24 -4, -14 -14, 0 -22 Z" fill="url(#goldMaskBase)" stroke="#fff1c2" stroke-width="1.2" />
             <path d="M 0 -13 C 8 -8, 12 -2, 8 8 C 5 14, 0 18, 0 18 C 0 18, -5 14, -8 8 C -12 -2, -8 -8, 0 -13 Z" fill="none" stroke="#5a3d0c" stroke-width="1.2" />
             <circle cx="0" cy="2" r="3.4" fill="#fff4d4" />
           </g>
 
-          <!-- Hollow almond eye openings -->
           <path
             d="M 96 178 C 114 148, 152 146, 176 174 C 154 202, 118 202, 96 178 Z"
             fill="url(#eyeShadow)"
@@ -492,7 +468,6 @@
             stroke="#5c3e0d"
             stroke-width="2.2"
           />
-          <!-- Subtle inner gold rim reflection around eyes -->
           <path d="M 102 180 C 122 199, 152 198, 172 178" fill="none" stroke="rgba(255,242,200,0.5)" stroke-width="1.2" />
           <path d="M 228 178 C 248 198, 278 199, 298 180" fill="none" stroke="rgba(255,242,200,0.5)" stroke-width="1.2" />
         </g>
@@ -503,17 +478,35 @@
   </main>
 
   <script>
-    /* Curated sensual, bold French dares formatted concisely to fit the lower face contour */
-    const DARES = [
-      "Un massage lent de la nuque, les yeux fermés.",
-      "Embrasser son cou jusqu'au premier frisson.",
-      "Murmurer un secret audacieux à son oreille.",
-      "Retirer un vêtement sans quitter son regard.",
-      "Deux minutes de baisers profonds, mains interdites.",
-      "Effleurer ses lèvres sans encore l'embrasser.",
-      "Laisser l'autre bander tes yeux ce soir.",
-      "Décrire en un souffle ce que tu désires."
-    ];
+    const DOOR_NUM = 'III';
+    const THRESHOLDS_KEY = 'le_salon_prive_thresholds_v1';
+
+    const DARES_BY_PACE = {
+      'slow-burn': [
+        "Un massage lent de la nuque, les yeux fermés.",
+        "Effleurer ses lèvres sans encore l'embrasser.",
+        "Laisser l'autre bander tes yeux ce soir.",
+        "Décrire en un souffle ce que tu désires.",
+        "Murmurer un secret audacieux à son oreille."
+      ],
+      'fast-cut': [
+        "Retirer un vêtement sans quitter son regard.",
+        "Embrasser son cou jusqu'au premier frisson.",
+        "Deux minutes de baisers profonds, mains interdites.",
+        "Décrire en un souffle ce que tu désires.",
+        "Murmurer un secret audacieux à son oreille."
+      ],
+      'balanced': [
+        "Un massage lent de la nuque, les yeux fermés.",
+        "Embrasser son cou jusqu'au premier frisson.",
+        "Murmurer un secret audacieux à son oreille.",
+        "Retirer un vêtement sans quitter son regard.",
+        "Deux minutes de baisers profonds, mains interdites.",
+        "Effleurer ses lèvres sans encore l'embrasser.",
+        "Laisser l'autre bander tes yeux ce soir.",
+        "Décrire en un souffle ce que tu désires."
+      ]
+    };
 
     const maskStage = document.getElementById('maskStage');
     const dareText = document.getElementById('dareText');
@@ -524,6 +517,14 @@
     const newTicketBtn = document.getElementById('newTicketBtn');
     const audioBtn = document.getElementById('audioBtn');
 
+    let salonConfig = {
+      thresholds: { defaultThreshold: 3, perDoor: {} },
+      pactEngine: { pace: 'balanced' }
+    };
+    let ticketsRevealed = 0;
+    let doorCompletedSent = false;
+    let doorSealed = false;
+
     let lastDareIndex = -1;
     let isDrawing = false;
     let isRevealed = false;
@@ -532,9 +533,48 @@
     let scratchMoves = 0;
     let lastVibrateMs = 0;
 
+    try {
+      const rawTh = localStorage.getItem(THRESHOLDS_KEY);
+      if (rawTh) {
+        const parsed = JSON.parse(rawTh);
+        if (parsed && typeof parsed === 'object') salonConfig.thresholds = parsed;
+      }
+    } catch (_) {}
+
+    function getTargetRounds() {
+      const perDoor = salonConfig?.thresholds?.perDoor?.[DOOR_NUM];
+      const def = salonConfig?.thresholds?.defaultThreshold;
+      const n = Number.parseInt(perDoor ?? def ?? 3, 10);
+      return Number.isNaN(n) ? 3 : Math.max(1, Math.min(20, n));
+    }
+
+    function notifyDoorComplete() {
+      if (doorCompletedSent) return;
+      doorCompletedSent = true;
+      doorSealed = true;
+      newTicketBtn.disabled = true;
+      newTicketBtn.textContent = 'Scellée';
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          doorNum: DOOR_NUM,
+          roundsDone: ticketsRevealed,
+          targetRounds: getTargetRounds()
+        }, '*');
+      } catch (_) {}
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'GAME_MASTER_CONFIG') return;
+      salonConfig = { ...salonConfig, ...data };
+      if (ticketsRevealed >= getTargetRounds()) {
+        notifyDoorComplete();
+      }
+    });
+
     /* ============================================================
        1. WEB AUDIO API — WARM PINK-NOISE PORCELAIN/CHALK FRICTION
-          Immediate iOS Safari unlock + seamless auto-reveal fade-out
        ============================================================ */
     let audioEnabled = true;
     let audioCtx = null;
@@ -598,7 +638,6 @@
         src.buffer = createPinkNoiseBuffer(ctx, 2.5);
         src.loop = true;
 
-        // Warm matte porcelain / thick paper friction (1200-2400 Hz, low Q 0.9)
         const bp = ctx.createBiquadFilter();
         bp.type = 'bandpass';
         bp.frequency.setValueAtTime(1650, ctx.currentTime);
@@ -658,7 +697,6 @@
       } catch (e) {}
     }
 
-    /* Smoothly sustain and fade out the friction across the 0.9s auto-reveal dissolution */
     function fadeOutFrictionForReveal() {
       try {
         clearTimeout(frictionDecayTimer);
@@ -688,7 +726,6 @@
       } catch (e) {}
     }
 
-    /* Eagerly unlock iOS audio on the very first touch anywhere on the document */
     document.addEventListener('pointerdown', () => {
       unlockAudio();
       initFrictionStream();
@@ -709,7 +746,7 @@
     });
 
     /* ============================================================
-       2. SCRATCHABLE IVORY PORCELAIN LOWER FACE (400 x 475 viewBox)
+       2. SCRATCHABLE IVORY PORCELAIN LOWER FACE
        ============================================================ */
     const VB_W = 400;
     const VB_H = 475;
@@ -729,12 +766,14 @@
     }
 
     function pickNextDare() {
-      let idx = Math.floor(Math.random() * DARES.length);
-      if (DARES.length > 1 && idx === lastDareIndex) {
-        idx = (idx + 1) % DARES.length;
+      const pace = salonConfig?.pactEngine?.pace || 'balanced';
+      const pool = DARES_BY_PACE[pace] || DARES_BY_PACE.balanced;
+      let idx = Math.floor(Math.random() * pool.length);
+      if (pool.length > 1 && idx === lastDareIndex) {
+        idx = (idx + 1) % pool.length;
       }
       lastDareIndex = idx;
-      return DARES[idx];
+      return pool[idx];
     }
 
     function paintPorcelainLowerFace() {
@@ -753,11 +792,9 @@
       sCtx.clearRect(0, 0, scratchCanvas.width, scratchCanvas.height);
       sCtx.scale(scaleX, scaleY);
 
-      // Strictly clip to the lower porcelain face contour beneath the gold mask
       traceLowerFacePath(sCtx);
       sCtx.clip();
 
-      // Pale ivory porcelain base shading
       const faceGrad = sCtx.createRadialGradient(200, 318, 18, 200, 340, 155);
       faceGrad.addColorStop(0.0, '#fff9ed');
       faceGrad.addColorStop(0.45, '#f2e6cf');
@@ -766,7 +803,6 @@
       sCtx.fillStyle = faceGrad;
       sCtx.fillRect(0, 200, VB_W, 275);
 
-      // Soft sculpted cheek shadow along the jawline
       const jawShadow = sCtx.createLinearGradient(62, 340, 338, 340);
       jawShadow.addColorStop(0.0, 'rgba(62, 42, 18, 0.36)');
       jawShadow.addColorStop(0.18, 'rgba(62, 42, 18, 0)');
@@ -775,7 +811,6 @@
       sCtx.fillStyle = jawShadow;
       sCtx.fillRect(0, 200, VB_W, 275);
 
-      // Delicate lower nose tip & nostrils beneath the gold rim
       const noseTip = sCtx.createRadialGradient(200, 286, 4, 200, 290, 30);
       noseTip.addColorStop(0, 'rgba(255,252,244,0.92)');
       noseTip.addColorStop(1, 'rgba(170,142,102,0)');
@@ -790,7 +825,6 @@
       sCtx.ellipse(215, 302, 7.5, 4.2, -0.25, 0, Math.PI * 2);
       sCtx.fill();
 
-      // Subtle sculpted porcelain lips
       sCtx.strokeStyle = 'rgba(110, 82, 48, 0.42)';
       sCtx.lineWidth = 2.4;
       sCtx.lineCap = 'round';
@@ -807,7 +841,6 @@
       sCtx.quadraticCurveTo(200, 357, 158, 352);
       sCtx.fill();
 
-      // Subtle porcelain highlight on the chin
       const chinGrad = sCtx.createRadialGradient(200, 398, 4, 200, 398, 36);
       chinGrad.addColorStop(0, 'rgba(255, 250, 238, 0.72)');
       chinGrad.addColorStop(1, 'rgba(255, 250, 238, 0)');
@@ -898,7 +931,7 @@
     }
 
     /* ============================================================
-       4. SCRATCH INTERACTION (STRICTLY ON LOWER PORCELAIN FACE)
+       4. SCRATCH INTERACTION
        ============================================================ */
     function getPointerPos(e) {
       const rect = scratchCanvas.getBoundingClientRect();
@@ -962,7 +995,6 @@
           else cleared++;
         }
 
-        // Compare against approximate porcelain lower-face pixel ratio (~0.52 of bounding box)
         const totalFaceEstimate = (remaining + cleared) * 0.52;
         const scratchedEstimate = Math.max(0, totalFaceEstimate - remaining);
         const ratio = scratchedEstimate / Math.max(1, totalFaceEstimate);
@@ -973,12 +1005,17 @@
           maskStage.classList.add('revealed');
           fadeOutFrictionForReveal();
           vibrate([15, 32, 12]);
+
+          ticketsRevealed += 1;
+          if (ticketsRevealed >= getTargetRounds()) {
+            notifyDoorComplete();
+          }
         }
       } catch (e) {}
     }
 
     function onStart(e) {
-      if (isRevealed) return;
+      if (isRevealed || doorSealed) return;
       unlockAudio();
       initFrictionStream();
       const pos = getPointerPos(e);
@@ -993,7 +1030,7 @@
     }
 
     function onMove(e) {
-      if (!isDrawing || isRevealed) return;
+      if (!isDrawing || isRevealed || doorSealed) return;
       e.preventDefault();
       const pos = getPointerPos(e);
       const dist = Math.hypot(pos.x - lastPoint.x, pos.y - lastPoint.y);
@@ -1032,8 +1069,8 @@
     window.addEventListener('pointerup', onEnd);
     window.addEventListener('pointercancel', onEnd);
 
-    /* Completely SILENT New Ticket transition */
     newTicketBtn.addEventListener('click', () => {
+      if (doorSealed) return;
       vibrate(10);
       maskStage.classList.add('swapping');
       setTimeout(() => {
@@ -1043,7 +1080,7 @@
     });
 
     /* ============================================================
-       5. SUBTLE FLOATING GOLD DUST PARTICLES (z-index: 0)
+       5. SUBTLE FLOATING GOLD DUST PARTICLES
        ============================================================ */
     function initDustCanvas() {
       const canvas = document.getElementById('dustCanvas');
