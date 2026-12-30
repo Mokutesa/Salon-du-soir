@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Le Salon Privé — Édition Intégrale</title>
   <style>
     :root {
@@ -73,28 +73,28 @@
     .topbar-group { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
     .topbar-btn {
       pointer-events: auto;
-      background: rgba(14, 4, 8, 0.9);
-      border: 1px solid rgba(201, 162, 75, 0.5);
+      background: rgba(14, 4, 8, 0.92);
+      border: 1px solid rgba(201, 162, 75, 0.52);
       color: var(--gold-bright);
       font-family: var(--font-serif);
       font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
       padding: 8px 13px; border-radius: 999px; cursor: pointer;
       backdrop-filter: blur(6px); white-space: nowrap;
     }
-    .topbar-btn:hover { border-color: var(--gold-ivory); background: rgba(201, 162, 75, 0.2); }
+    .topbar-btn:hover { border-color: var(--gold-ivory); background: rgba(201, 162, 75, 0.22); }
 
     .music-note-btn {
       pointer-events: auto;
       width: 34px; height: 34px; padding: 0; border-radius: 50%;
-      border: 1px solid rgba(201, 162, 75, 0.5);
-      background: rgba(14, 4, 8, 0.9); color: var(--gold-bright);
+      border: 1px solid rgba(201, 162, 75, 0.52);
+      background: rgba(14, 4, 8, 0.92); color: var(--gold-bright);
       font-family: var(--font-serif); font-size: 17px; line-height: 1;
       display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; backdrop-filter: blur(6px); opacity: 0.6;
+      cursor: pointer; backdrop-filter: blur(6px); opacity: 0.65;
     }
     .music-note-btn.playing {
       opacity: 1; color: var(--gold-ivory); border-color: var(--gold-ivory);
-      background: rgba(201, 162, 75, 0.22); box-shadow: 0 0 12px rgba(240, 215, 153, 0.3);
+      background: rgba(201, 162, 75, 0.24); box-shadow: 0 0 12px rgba(240, 215, 153, 0.3);
     }
 
     .hidden { display: none !important; }
@@ -109,9 +109,9 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .pact-wrap {
-      width: 100%; max-width: 560px; margin-top: 10px;
-      background: rgba(18, 8, 12, 0.95);
-      border: 1px solid rgba(201, 162, 75, 0.42);
+      width: 100%; max-width: 580px; margin-top: 10px;
+      background: rgba(18, 8, 12, 0.96);
+      border: 1px solid rgba(201, 162, 75, 0.44);
       border-radius: 18px; padding: 26px 20px 26px;
       box-shadow: 0 24px 70px rgba(0,0,0,0.85), inset 0 0 40px rgba(201,162,75,0.05);
     }
@@ -125,8 +125,8 @@
     .field { margin-bottom: 16px; }
     .field label { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-champagne); margin-bottom: 7px; }
     .field input, .field select, .field textarea {
-      width: 100%; background: rgba(8,4,6,0.95);
-      border: 1px solid rgba(201,162,75,0.42); border-radius: 10px;
+      width: 100%; background: rgba(8,4,6,0.96);
+      border: 1px solid rgba(201,162,75,0.45); border-radius: 10px;
       color: var(--gold-ivory); font-family: var(--font-serif); font-size: 14px;
       padding: 11px 13px; outline: none;
     }
@@ -137,29 +137,30 @@
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
       margin-bottom: 8px;
     }
-    @media (min-width: 500px) { .sin-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 520px) { .sin-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .sin-pill {
       text-align: left; padding: 8px 10px; border-radius: 10px;
-      border: 1px solid rgba(201,162,75,0.28);
-      background: rgba(12,5,8,0.85); color: var(--gold-bright);
+      border: 1px solid rgba(201,162,75,0.3);
+      background: rgba(12,5,8,0.88); color: var(--gold-bright);
       font-family: var(--font-serif); font-size: 12px; cursor: pointer;
       display: flex; flex-direction: column; gap: 2px;
     }
-    .sin-pill:hover { border-color: rgba(240,215,153,0.65); }
+    .sin-pill:hover { border-color: rgba(240,215,153,0.7); }
     .sin-pill.active {
       border-color: var(--gold-ivory);
-      background: linear-gradient(135deg, rgba(122,20,46,0.65), rgba(201,162,75,0.22));
+      background: linear-gradient(135deg, rgba(122,20,46,0.7), rgba(201,162,75,0.24));
       color: var(--gold-ivory);
-      box-shadow: 0 0 12px rgba(240,215,153,0.18);
+      box-shadow: 0 0 12px rgba(240,215,153,0.2);
     }
-    .sin-pill-sub { font-size: 10px; opacity: 0.78; font-style: italic; line-height: 1.25; }
+    .sin-pill-sub { font-size: 10px; opacity: 0.8; font-style: italic; line-height: 1.25; }
 
-    .field-hint { font-size: 12px; font-style: italic; color: rgba(240,215,153,0.72); margin-top: 5px; line-height: 1.35; }
+    .field-hint { font-size: 12px; font-style: italic; color: rgba(240,215,153,0.74); margin-top: 6px; line-height: 1.35; }
+    .diag-bar { font-size: 11px; color: rgba(240,215,153,0.62); text-align: center; margin-top: 10px; }
 
     .btn-gold {
       width: 100%; padding: 14px 18px; margin-top: 8px; border-radius: 999px;
       border: 1px solid var(--gold-champagne);
-      background: linear-gradient(135deg, rgba(201,162,75,0.3), rgba(90,14,22,0.58));
+      background: linear-gradient(135deg, rgba(201,162,75,0.32), rgba(90,14,22,0.62));
       color: var(--gold-ivory); font-family: var(--font-serif); font-size: 13px;
       letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
     }
@@ -338,6 +339,7 @@
         </div>
 
         <button class="btn-gold" type="submit">Sceller mes secrets</button>
+        <div id="diagBar" class="diag-bar"></div>
       </form>
 
       <div id="pactHandoff" class="handoff-box hidden">
@@ -507,15 +509,14 @@
     const AUDIO_KEY = 'le_salon_prive_audio_v1';
     const CUSTOM_TEXTS_KEY = 'le_salon_prive_custom_texts_v1';
 
-    // Échelle fetish Dominant (7) -> Soumis (1)
     const SINS = [
-      { id: 'wrath',    label: 'Colère',     dominance: 7, roleTitle: 'L’Étincelle',     roleHint: 'Intensité sèche, rupture de rythme, provocation courte.', place: 'La Forge en Clair-Obscur', placeHint: 'Braises, métal, chocs secs et cadence vive.', trigger: 'Un claquement sec (doigts ou paume) + ordre bref', triggerHint: 'Décharge sèche qui coupe la parole.', doorBias: ['I', 'IV', 'X'] },
-      { id: 'pride',    label: 'Orgueil',    dominance: 6, roleTitle: 'Le Souverain',    roleHint: 'Exigence, posture haute, refus de céder le premier.', place: 'La Galerie des Miroirs', placeHint: 'Dorures, reflet obsédant, mise en scène statutaire.', trigger: '« À genoux, sans un mot »', triggerHint: 'Soumission théâtrale qui impose le respect.', doorBias: ['I', 'IX', 'X'] },
-      { id: 'lust',     label: 'Luxure',     dominance: 5, roleTitle: 'L’Aimant',        roleHint: 'Proximité immédiate, désir assumé, attraction directe.', place: 'L’Alcôve de Velours', placeHint: 'Tentures pourpres, chaleur immédiate sans détour.', trigger: 'Un baiser retenu contre la nuque', triggerHint: 'Contact refusé au dernier millimètre.', doorBias: ['V', 'II', 'IV'] },
-      { id: 'greed',    label: 'Avarice',    dominance: 4, roleTitle: 'Le Gardien',     roleHint: 'Rétention, marchandage, ne lâcher qu’au compte-gouttes.', place: 'Le Coffre des Reliques', placeHint: 'Caveau discret, clés comptées, tension de rareté.', trigger: 'Compter à voix basse (« Un… deux… ») puis couper court', triggerHint: 'Contrôle par la frustration calculée.', doorBias: ['IX', 'V', 'II'] },
-      { id: 'envy',     label: 'Envie',      dominance: 3, roleTitle: 'Le Guetteur',     roleHint: 'Convoitise, rivalité douce, vouloir ce que l’autre retient.', place: 'Le Balcon d’Observatoire', placeHint: 'Surplomb, lorgnette, regard jeté sur ce qui résiste.', trigger: '« Montre-moi ce que tu caches »', triggerHint: 'Regard qui réclame l’exclusivité.', doorBias: ['VIII', 'IX', 'II'] },
-      { id: 'sloth',    label: 'Paresse',    dominance: 2, roleTitle: 'L’Alanguissement',roleHint: 'Lenteur, abandon calculé, faire faire à l’autre.', place: 'La Suite des Songes', placeHint: 'Draps lourds, pénombre, temps étiré.', trigger: 'Un soupir lent en détournant le regard', triggerHint: 'Abandon calculé qui oblige l’autre à mener.', doorBias: ['VIII', 'V', 'I'] },
-      { id: 'gluttony', label: 'Gourmandise',dominance: 1, roleTitle: 'L’Insatiable',    roleHint: 'Enchaînement, appétit de répétition, ne jamais s’arrêter.', place: 'Le Cabinet des Délices', placeHint: 'Table d’apparat, épices, refus de la limite.', trigger: '« Encore. Pas fini. »', triggerHint: 'Relance immédiate qui fait monter la fièvre.', doorBias: ['II', 'IV', 'X'] }
+      { id: 'wrath',    label: 'Colère',     dominance: 7, roleTitle: 'L’Étincelle',      roleHint: 'Intensité sèche, rupture de rythme, provocation courte.', place: 'La Forge en Clair-Obscur', placeHint: 'Braises, métal, chocs secs et cadence vive.', trigger: 'Un claquement sec (doigts ou paume) + ordre bref', triggerHint: 'Décharge sèche qui coupe la parole.', doorBias: ['I', 'IV', 'X'] },
+      { id: 'pride',    label: 'Orgueil',    dominance: 6, roleTitle: 'Le Souverain',     roleHint: 'Exigence, posture haute, refus de céder le premier.', place: 'La Galerie des Miroirs', placeHint: 'Dorures, reflet obsédant, mise en scène statutaire.', trigger: '« À genoux, sans un mot »', triggerHint: 'Soumission théâtrale qui impose le respect.', doorBias: ['I', 'IX', 'X'] },
+      { id: 'lust',     label: 'Luxure',     dominance: 5, roleTitle: 'L’Aimant',         roleHint: 'Proximité immédiate, désir assumé, attraction directe.', place: 'L’Alcôve de Velours', placeHint: 'Tentures pourpres, chaleur immédiate sans détour.', trigger: 'Un baiser retenu contre la nuque', triggerHint: 'Contact refusé au dernier millimètre.', doorBias: ['V', 'II', 'IV'] },
+      { id: 'greed',    label: 'Avarice',    dominance: 4, roleTitle: 'Le Gardien',      roleHint: 'Rétention, marchandage, ne lâcher qu’au compte-gouttes.', place: 'Le Coffre des Reliques', placeHint: 'Caveau discret, clés comptées, tension de rareté.', trigger: 'Compter à voix basse (« Un… deux… ») puis couper court', triggerHint: 'Contrôle par la frustration calculée.', doorBias: ['IX', 'V', 'II'] },
+      { id: 'envy',     label: 'Envie',      dominance: 3, roleTitle: 'Le Guetteur',      roleHint: 'Convoitise, rivalité douce, vouloir ce que l’autre retient.', place: 'Le Balcon d’Observatoire', placeHint: 'Surplomb, lorgnette, regard jeté sur ce qui résiste.', trigger: '« Montre-moi ce que tu caches »', triggerHint: 'Regard qui réclame l’exclusivité.', doorBias: ['VIII', 'IX', 'II'] },
+      { id: 'sloth',    label: 'Paresse',    dominance: 2, roleTitle: 'L’Alanguissement', roleHint: 'Lenteur, abandon calculé, faire faire à l’autre.', place: 'La Suite des Songes', placeHint: 'Draps lourds, pénombre, temps étiré.', trigger: 'Un soupir lent en détournant le regard', triggerHint: 'Abandon calculé qui oblige l’autre à mener.', doorBias: ['VIII', 'V', 'I'] },
+      { id: 'gluttony', label: 'Gourmandise',dominance: 1, roleTitle: 'L’Insatiable',     roleHint: 'Enchaînement, appétit de répétition, ne jamais s’arrêter.', place: 'Le Cabinet des Délices', placeHint: 'Table d’apparat, épices, refus de la limite.', trigger: '« Encore. Pas fini. »', triggerHint: 'Relance immédiate qui fait monter la fièvre.', doorBias: ['II', 'IV', 'X'] }
     ];
 
     const SIN_MAP = Object.fromEntries(SINS.map(s => [s.id, s]));
@@ -568,36 +569,48 @@
         if (!el) return;
         const isRole = id.endsWith('Role');
         const isScene = id.endsWith('Scene');
-        el.innerHTML = SINS.map(s => {
-          const text = isRole
+        el.innerHTML = '';
+        SINS.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = isRole
             ? `${s.label} · ${s.roleTitle} (Dom ${s.dominance}/7)`
             : isScene
               ? `${s.place} (${s.label})`
               : `${s.trigger} (${s.label})`;
-          return `<option value="${s.id}">${text}</option>`;
-        }).join('');
+          el.appendChild(opt);
+        });
       });
 
       renderPills('pillsRole', 'pRole', s => `${s.label} · ${s.dominance}/7`, s => s.roleTitle);
       renderPills('pillsScene', 'pScene', s => s.label, s => s.place);
       renderPills('pillsTrigger', 'pTrigger', s => s.label, s => s.trigger);
+      updateDiagBar();
+    }
+
+    function updateDiagBar() {
+      const bar = document.getElementById('diagBar');
+      if (!bar) return;
+      const count = document.querySelectorAll('#pRole option, #pScene option, #pTrigger option').length;
+      bar.textContent = `7 péchés chargés · ${count} options actives · 343 profils/joueur`;
     }
 
     function renderPills(containerId, selectId, topFn, subFn) {
       const box = document.getElementById(containerId);
       const sel = document.getElementById(selectId);
       if (!box || !sel) return;
-      box.innerHTML = SINS.map(s => `
-        <button type="button" class="sin-pill ${sel.value === s.id ? 'active' : ''}" data-sin="${s.id}">
-          <span>${topFn(s)}</span>
-          <span class="sin-pill-sub">${subFn(s)}</span>
-        </button>
-      `).join('');
-      box.querySelectorAll('.sin-pill').forEach(btn => {
+      box.innerHTML = '';
+      SINS.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `sin-pill ${sel.value === s.id ? 'active' : ''}`;
+        btn.dataset.sin = s.id;
+        btn.innerHTML = `<span>${topFn(s)}</span><span class="sin-pill-sub">${subFn(s)}</span>`;
         btn.addEventListener('click', () => {
-          sel.value = btn.dataset.sin;
-          sel.dispatchEvent(new Event('change'));
+          sel.value = s.id;
+          syncPactUI();
         });
+        box.appendChild(btn);
       });
     }
 
@@ -787,4 +800,207 @@
       }
     }
 
-    window.openSettings = function
+    window.openSettings = function() { showView('settings'); window.scrollTo(0, 0); populateGMForm(); };
+    window.openGame = function(file) { if (!file) { alert('Aucune fiche HTML rattachée à cette porte pour l’instant.'); return; } gameFrame.src = file; showView('game'); };
+    btnBack.onclick = () => showView(!viewSettings.classList.contains('hidden') ? (players[0] && players[1] ? 'portal' : 'pact') : 'portal');
+    document.getElementById('gmBackPactBtn').onclick = () => {
+      pactStep = 0;
+      document.getElementById('pactForm').classList.remove('hidden');
+      document.getElementById('pactHandoff').classList.add('hidden');
+      renderPactStep();
+      showView('pact');
+    };
+
+    function renderPactStep() {
+      document.getElementById('lblName').textContent = `Prénom du Joueur ${pactStep === 0 ? 'I' : 'II'}`;
+      document.getElementById('pName').placeholder = pactStep === 0 ? 'Ex. : Simon' : 'Ex. : Stéphanie';
+      document.getElementById('dot1').classList.toggle('active', pactStep === 0);
+      document.getElementById('dot2').classList.toggle('active', pactStep === 1);
+      const ex = players[pactStep];
+      document.getElementById('pName').value = ex ? ex.name : '';
+      document.getElementById('pRole').value = (ex && ex.roleSinId) || (pactStep === 0 ? 'pride' : 'sloth');
+      document.getElementById('pScene').value = (ex && ex.placeSinId) || (pactStep === 0 ? 'pride' : 'sloth');
+      document.getElementById('pTrigger').value = (ex && ex.triggerSinId) || (pactStep === 0 ? 'pride' : 'sloth');
+      syncPactUI();
+    }
+
+    document.getElementById('pactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      players[pactStep] = normalizePlayer({
+        name: document.getElementById('pName').value.trim(),
+        roleSinId: document.getElementById('pRole').value,
+        placeSinId: document.getElementById('pScene').value,
+        triggerSinId: document.getElementById('pTrigger').value
+      }, pactStep === 0 ? 'Simon' : 'Stéphanie');
+      if (pactStep === 0) {
+        document.getElementById('pactForm').classList.add('hidden');
+        document.getElementById('handoffText').textContent = `Les secrets de ${players[0].name} sont scellés.`;
+        document.getElementById('pactHandoff').classList.remove('hidden');
+      } else {
+        saveAll();
+        showView('portal');
+      }
+    });
+
+    document.getElementById('btnNextPlayer').onclick = () => {
+      pactStep = 1;
+      document.getElementById('pactHandoff').classList.add('hidden');
+      document.getElementById('pactForm').classList.remove('hidden');
+      renderPactStep();
+    };
+
+    function parseLines(id, fallback) {
+      const lines = document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
+      return lines.length ? lines : fallback;
+    }
+
+    function collectGMState() {
+      players[0] = normalizePlayer({ name: document.getElementById('gmP1Name').value.trim() || 'Simon', roleSinId: document.getElementById('gmP1Role').value, placeSinId: document.getElementById('gmP1Scene').value, triggerSinId: document.getElementById('gmP1Trigger').value }, 'Simon');
+      players[1] = normalizePlayer({ name: document.getElementById('gmP2Name').value.trim() || 'Stéphanie', roleSinId: document.getElementById('gmP2Role').value, placeSinId: document.getElementById('gmP2Scene').value, triggerSinId: document.getElementById('gmP2Trigger').value }, 'Stéphanie');
+      document.querySelectorAll('#gmDoorsList input').forEach(inp => {
+        const idx = parseInt(inp.dataset.di, 10);
+        if (!Number.isNaN(idx) && doors[idx]) doors[idx][inp.dataset.field] = inp.value.trim();
+      });
+      customTexts = {
+        diceActions: parseLines('gmDiceActions', DEFAULT_TEXTS.diceActions),
+        diceZones: parseLines('gmDiceZones', DEFAULT_TEXTS.diceZones),
+        wheelDares: parseLines('gmWheelDares', DEFAULT_TEXTS.wheelDares),
+        slotsR1: parseLines('gmSlotsR1', DEFAULT_TEXTS.slotsR1),
+        slotsR2: parseLines('gmSlotsR2', DEFAULT_TEXTS.slotsR2),
+        slotsR3: parseLines('gmSlotsR3', DEFAULT_TEXTS.slotsR3),
+        moonDouce: parseLines('gmMoonDouce', DEFAULT_TEXTS.moonDouce),
+        moonTroublante: parseLines('gmMoonTroublante', DEFAULT_TEXTS.moonTroublante),
+        moonSansFiltre: parseLines('gmMoonSansFiltre', DEFAULT_TEXTS.moonSansFiltre),
+        caliceWhispers: parseLines('gmCaliceWhispers', DEFAULT_TEXTS.caliceWhispers)
+      };
+      saveAll();
+    }
+
+    function populateGMForm() {
+      const p1 = normalizePlayer(players[0], 'Simon');
+      const p2 = normalizePlayer(players[1], 'Stéphanie');
+      document.getElementById('gmP1Name').value = p1.name;
+      document.getElementById('gmP1Role').value = p1.roleSinId;
+      document.getElementById('gmP1Scene').value = p1.placeSinId;
+      document.getElementById('gmP1Trigger').value = p1.triggerSinId;
+      document.getElementById('gmP2Name').value = p2.name;
+      document.getElementById('gmP2Role').value = p2.roleSinId;
+      document.getElementById('gmP2Scene').value = p2.placeSinId;
+      document.getElementById('gmP2Trigger').value = p2.triggerSinId;
+
+      const engine = computePactEngine();
+      document.getElementById('gmEngineSummary').innerHTML = `
+        <strong>Dynamique :</strong> ${engine.modeLabel} (Δ = ${engine.delta >= 0 ? '+' : ''}${engine.delta})<br>
+        <strong>Ordre conseillé :</strong> ${engine.order.join(' → ')} · <strong>Cadence :</strong> ${engine.pace}<br>
+        <strong>Déclencheurs actifs :</strong> ${engine.activeTriggers.map(t => `${t.player} (${t.label})`).join(' / ')}
+      `;
+
+      const list = document.getElementById('gmDoorsList');
+      list.innerHTML = '';
+      doors.forEach((d, i) => {
+        const row = document.createElement('div');
+        row.className = 'gm-door-item';
+        const safeFile = String(d.file || '').replace(/'/g, "\\'");
+        row.innerHTML = `
+          <div class="gm-door-num">${d.num}</div>
+          <input type="text" data-di="${i}" data-field="arcana" value="${String(d.arcana || '').replace(/"/g, '&quot;')}" />
+          <input type="text" data-di="${i}" data-field="sub" value="${String(d.sub || '').replace(/"/g, '&quot;')}" />
+          <button type="button" class="gm-open-btn" ${d.file ? '' : 'disabled'} onclick="openGame('${safeFile}')">Ouvrir</button>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById('gmDiceActions').value = customTexts.diceActions.join('\n');
+      document.getElementById('gmDiceZones').value = customTexts.diceZones.join('\n');
+      document.getElementById('gmWheelDares').value = customTexts.wheelDares.join('\n');
+      document.getElementById('gmSlotsR1').value = customTexts.slotsR1.join('\n');
+      document.getElementById('gmSlotsR2').value = customTexts.slotsR2.join('\n');
+      document.getElementById('gmSlotsR3').value = customTexts.slotsR3.join('\n');
+      document.getElementById('gmMoonDouce').value = customTexts.moonDouce.join('\n');
+      document.getElementById('gmMoonTroublante').value = customTexts.moonTroublante.join('\n');
+      document.getElementById('gmMoonSansFiltre').value = customTexts.moonSansFiltre.join('\n');
+      document.getElementById('gmCaliceWhispers').value = customTexts.caliceWhispers.join('\n');
+    }
+
+    document.getElementById('gmExportJson').onclick = () => {
+      collectGMState();
+      const payload = { version: 2, exportedAt: new Date().toISOString(), players, pactEngine: computePactEngine(), doors, customTexts, audio: { url: document.getElementById('gmAudioUrl').value.trim(), volume: ambientAudio.volume } };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'salon-prive-config.json';
+      a.click();
+      setStatus('Configuration exportée en JSON.');
+    };
+
+    document.getElementById('gmImportJsonFile').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (Array.isArray(data.players) && data.players.length === 2) players = [normalizePlayer(data.players[0], 'Simon'), normalizePlayer(data.players[1], 'Stéphanie')];
+          if (Array.isArray(data.doors) && data.doors.length === DEFAULT_DOORS.length) doors = data.doors.map((item, i) => ({ ...DEFAULT_DOORS[i], ...item }));
+          if (data.customTexts && typeof data.customTexts === 'object') customTexts = { ...JSON.parse(JSON.stringify(DEFAULT_TEXTS)), ...data.customTexts };
+          if (data.audio) {
+            if (typeof data.audio.volume === 'number') ambientAudio.volume = data.audio.volume;
+            if (data.audio.url) { document.getElementById('gmAudioUrl').value = data.audio.url; ambientAudio.src = data.audio.url; }
+            saveAudioPrefs(data.audio.url || '', ambientAudio.volume);
+          }
+          saveAll();
+          populateGMForm();
+          setStatus('Configuration JSON importée et sauvegardée.');
+        } catch (_) { setStatus('Fichier JSON invalide.'); }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('gmSaveBtn').onclick = () => { collectGMState(); showView('portal'); };
+    document.getElementById('gmResetAllBtn').onclick = () => {
+      if (!confirm('Effacer toutes les sauvegardes locales ?')) return;
+      [STORAGE_KEY, DOORS_KEY, AUDIO_KEY, CUSTOM_TEXTS_KEY].forEach(k => localStorage.removeItem(k));
+      players = [null, null];
+      doors = DEFAULT_DOORS.map(d => ({ ...d }));
+      customTexts = JSON.parse(JSON.stringify(DEFAULT_TEXTS));
+      ambientAudio.pause();
+      ambientAudio.removeAttribute('src');
+      updateAudioBtn();
+      pactStep = 0;
+      renderPactStep();
+      showView('pact');
+    };
+
+    function renderDoors() {
+      const engine = computePactEngine();
+      const orderRank = Object.fromEntries(engine.order.map((num, idx) => [num, idx + 1]));
+      const grid = document.getElementById('doorsGrid');
+      grid.innerHTML = '';
+      doors.forEach(d => {
+        const rank = orderRank[d.num];
+        const slot = document.createElement('div');
+        slot.className = `door-slot ${rank ? 'recommended' : ''}`;
+        slot.innerHTML = `
+          <div class="door-arch-frame">
+            <div class="door-cavity">
+              <div class="door-leaf left"><div class="leaf-panel"></div><span class="brass-ring-handle"></span></div>
+              <div class="door-leaf right"><div class="leaf-panel"></div><span class="brass-ring-handle"></span></div>
+              <div class="door-nameplate">
+                <span class="plate-num">${d.num}</span>
+                <span class="plate-arcana">${d.arcana}</span>
+              </div>
+            </div>
+          </div>
+          ${rank ? `<div class="door-step-badge">Étape ${rank}</div>` : ''}`;
+        slot.onclick = () => openGame(d.file);
+        grid.appendChild(slot);
+      });
+    }
+
+    populateSinSelects();
+    if (loadAll()) showView('portal');
+    else { renderPactStep(); showView('pact'); }
+    updateAudioBtn();
+  </script>
+</body>
+</html>
